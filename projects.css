@@ -213,13 +213,13 @@ body {
 }
 .tab-content:not(.hidden),
 #detail-haevichi:not(.hidden),
-#detail-byheydey:not(.hidden) {
+[role="tabpanel"]:not(.hidden) {
     animation: screenFadeIn 2s cubic-bezier(0.16, 1, 0.3, 1);
 }
 @media (prefers-reduced-motion: reduce) {
     .tab-content:not(.hidden),
     #detail-haevichi:not(.hidden),
-    #detail-byheydey:not(.hidden) {
+    [role="tabpanel"]:not(.hidden) {
         animation: none;
     }
 }
@@ -369,7 +369,7 @@ button {
 
 /* 프로젝트 상세: 개요 + 기능을 하나의 섹션 흐름으로 연결 */
 #detail-haevichi .page-section,
-#detail-byheydey .page-section {
+[role="tabpanel"] .page-section {
     min-height: auto;
     padding-bottom: 2rem;
 }
@@ -385,7 +385,7 @@ button {
 
 /* 프로젝트 상세 카드 사이가 답답하지 않도록 */
 #detail-haevichi,
-#detail-byheydey {
+[role="tabpanel"] {
     padding-bottom: 2rem;
 }
 
@@ -409,7 +409,7 @@ button {
    스냅 전환도 매끄럽게 이어집니다. */
 @media (min-width: 1024px) and (min-height: 560px) {
     #detail-haevichi .page-section,
-    #detail-byheydey .page-section {
+    [role="tabpanel"] .page-section {
         min-height: calc(100vh + 6rem);
         min-height: calc(100dvh + 6rem);
         padding-bottom: 2.5rem;
@@ -454,3 +454,10 @@ button {
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;
 }
+.work-tabs { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; width:100%; }
+.work-tabs button { font-size:14px; font-weight:600; border:1px solid #383838; background:#141414; color:#bcbcbc; border-radius:12px; padding:12px 4px; transition:background .2s,color .2s }
+.work-tabs button:hover {color:white; border-color:#888}
+.work-tabs button[aria-selected=true] {color:#101010;background:#fff}
+@media(min-width:1024px){.work-tabs{flex:0 0 53%}}
+@media(max-width:600px){.work-tabs{grid-template-columns:1fr 1fr}}
+[role=tabpanel] {word-break:keep-all}

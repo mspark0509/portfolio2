@@ -101,6 +101,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
 // ===== 프로젝트 소개 페이지 기능 =====
 const projectsData = {
+    kwangjuyo: {"title": "Kwangjuyo", "url": "https://kwangjuyo-portfolio.vercel.app/", "urlDisplay": "kwangjuyo-portfolio.vercel.app/"},
+    arcana: {"title": "ARCANA · The Oath of Rift", "url": "https://mspark0509.github.io/game/", "urlDisplay": "mspark0509.github.io/game/"},
+    indebox: {"title": "Indebox", "url": "https://indebox-portfolio-theta.vercel.app/", "urlDisplay": "indebox-portfolio-theta.vercel.app/"},
+    coupangplay: {"title": "Coupang Play", "url": "https://cupangplay-ott.vercel.app/", "urlDisplay": "cupangplay-ott.vercel.app/"},
     haevichi: {
         title: "Haevichi Hotel & Resort",
         url: "https://mspark0509.github.io/haevichi-test-server/",
@@ -120,25 +124,13 @@ function selectProjectDetail(projectKey) {
     currentActiveProject = projectKey;
     const data = projectsData[projectKey];
 
-    const btnHaevichi = document.getElementById('tab-btn-haevichi');
-    const btnByheydey = document.getElementById('tab-btn-byheydey');
-
-    if (projectKey === 'haevichi') {
-        btnHaevichi.setAttribute('aria-selected', 'true');
-        btnByheydey.setAttribute('aria-selected', 'false');
-        btnHaevichi.className = "px-6 py-3 rounded-xl border border-white bg-white text-black font-bold text-sm transition-all flex items-center gap-3 shadow-lg shadow-white/5";
-        btnByheydey.className = "px-6 py-3 rounded-xl border border-neutral-800 bg-neutral-900 text-neutral-400 font-medium text-sm hover:border-neutral-600 hover:text-white transition-all flex items-center gap-3";
-        document.getElementById('detail-haevichi').classList.remove('hidden');
-        document.getElementById('detail-byheydey').classList.add('hidden');
-    } else {
-        btnByheydey.setAttribute('aria-selected', 'true');
-        btnHaevichi.setAttribute('aria-selected', 'false');
-        btnByheydey.className = "px-6 py-3 rounded-xl border border-white bg-white text-black font-bold text-sm transition-all flex items-center gap-3 shadow-lg shadow-white/5";
-        btnHaevichi.className = "px-6 py-3 rounded-xl border border-neutral-800 bg-neutral-900 text-neutral-400 font-medium text-sm hover:border-neutral-600 hover:text-white transition-all flex items-center gap-3";
-        document.getElementById('detail-byheydey').classList.remove('hidden');
-        document.getElementById('detail-haevichi').classList.add('hidden');
-    }
-
+    document.querySelectorAll('.work-tabs button').forEach(btn => {
+        const active = btn.id === 'tab-btn-' + projectKey;
+        btn.setAttribute('aria-selected', String(active));
+        btn.tabIndex = active ? 0 : -1;
+        document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('hidden', !active);
+    });
+    window.dispatchEvent(new Event('projectchange'));
     document.getElementById('preview-title-badge').textContent = data.title;
     document.getElementById('preview-url-text').textContent = data.urlDisplay;
     document.getElementById('preview-url-link').href = data.url;
@@ -146,7 +138,8 @@ function selectProjectDetail(projectKey) {
 
     const iframe = document.getElementById('project-iframe');
     if (iframe && iframe.src !== data.url) {
-        iframe.src = data.url;
+        iframe.title = data.title + ' 실시간 미리보기';
+        iframe.contentWindow.location.replace(data.url);
     }
 }
 
@@ -172,9 +165,27 @@ function toggleFullscreenIframe() {
     window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-document.addEventListener('DOMContentLoaded', () => {
-    const hashProject = window.location.hash.replace('#', '');
-    selectProjectDetail(projectsData[hashProject] ? hashProject : 'haevichi');
-});
 
-// 우주 별 배경과 워프 효과는 stars.js(공통)에서 처리합니다.
+const buttons = Array.from(document.querySelectorAll('.work-tabs button'));
+buttons.forEach((btn, i) => {
+    btn.onclick = () => {
+        const key = btn.id.slice(8);
+        if (currentActiveProject === key) return;
+        history.pushState(null, '', '#' + key);
+        selectProjectDetail(key);
+    };
+    btn.onkeydown = e => {
+        const next = {ArrowLeft:i-1, ArrowRight:i+1, Home:0, End:buttons.length-1}[e.key];
+        if (next === undefined) return;
+        e.preventDefault();
+        const target = buttons[(next + buttons.length) % buttons.length];
+        target.focus();
+        target.click();
+    };
+});
+function readProject() {
+    const key = location.hash.slice(1);
+    selectProjectDetail(Object.hasOwn(projectsData, key) ? key : 'haevichi');
+}
+window.addEventListener('hashchange', readProject);
+readProject();

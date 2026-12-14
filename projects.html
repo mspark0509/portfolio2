@@ -9,46 +9,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>PORTFOLIO.DEV | 프로젝트 소개</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#0a0a0a',
-                        cardBg: '#121212',
-                        cardHover: '#1a1a1a',
-                        borderDark: '#262626',
-                        accentWhite: '#ffffff',
-                        subtleGray: '#a1a1aa'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace']
-                    },
-                    keyframes: {
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-                            '50%': { opacity: '0.8', transform: 'scale(1.05)' }
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' }
-                        },
-                        scanline: {
-                            '0%': { transform: 'translateY(-100%)' },
-                            '100%': { transform: 'translateY(1000%)' }
-                        }
-                    },
-                    animation: {
-                        'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
-                        'float': 'float 4s ease-in-out infinite',
-                        'scanline': 'scanline 8s linear infinite'
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./utilities.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -59,7 +20,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 
     <link href="./projects.css" rel="stylesheet" />
-    <link href="./planets.css?v=20261016-smooth2-smooth2" rel="stylesheet" />
+    <link href="./planets.css?v=20261214" rel="stylesheet" />
 </head>
 
 <body class="relative min-h-screen selection:bg-white selection:text-black">
@@ -85,24 +46,17 @@
                             프로젝트 상세 소개
                             및 실시간 미리보기</h1>
                         <p class="text-neutral-400 text-sm max-w-3xl">
-                            각 프로젝트의 인터랙티브 화면을 직접 확인하고, 구현에 사용된 핵심 기술 스택 및 개발 노하우를 확인해보세요.
+                            작품을 선택해 실제 사이트를 체험하고 아래에서 주요 기능을 살펴보세요.
                         </p>
                     </div>
-                    <!-- Project Selector Buttons -->
-                    <div class="flex flex-wrap items-center justify-center lg:justify-end gap-3">
-                        <button aria-controls="detail-haevichi" aria-selected="true"
-                            class="px-6 py-3 rounded-xl border border-white bg-white text-black font-bold text-sm transition-all flex items-center gap-3 shadow-lg shadow-white/5"
-                            id="tab-btn-haevichi" onclick="selectProjectDetail('haevichi')" role="tab" type="button">
-                            <i class="fa-solid fa-hotel text-xs"></i>
-                            <span>01. 해비치 호텔 &amp; 리조트</span>
-                        </button>
-                        <button aria-controls="detail-byheydey" aria-selected="false"
-                            class="px-6 py-3 rounded-xl border border-neutral-800 bg-neutral-900 text-neutral-400 font-medium text-sm hover:border-neutral-600 hover:text-white transition-all flex items-center gap-3"
-                            id="tab-btn-byheydey" onclick="selectProjectDetail('byheydey')" role="tab" type="button">
-                            <i class="fa-solid fa-couch text-xs"></i>
-                            <span>02. 바이헤이데이 (ByHeyDey)</span>
-                        </button>
-                    </div>
+                    <div class="work-tabs" role="tablist" aria-label="프로젝트 선택">
+<button type="button" role="tab" id="tab-btn-haevichi" aria-controls="detail-haevichi" aria-selected="true">01. 해비치</button>
+<button type="button" role="tab" id="tab-btn-byheydey" aria-controls="detail-byheydey" aria-selected="false">02. 바이헤이데이</button>
+<button type="button" id="tab-btn-coupangplay" role="tab" aria-controls="detail-coupangplay" aria-selected="false">03. 쿠팡플레이</button>
+<button type="button" id="tab-btn-indebox" role="tab" aria-controls="detail-indebox" aria-selected="false">04. 인디박스</button>
+<button type="button" id="tab-btn-arcana" role="tab" aria-controls="detail-arcana" aria-selected="false">05. 아르카나</button>
+<button type="button" id="tab-btn-kwangjuyo" role="tab" aria-controls="detail-kwangjuyo" aria-selected="false">06. 광주요</button>
+</div>
                 </div>
                 <div
                     class="glass-panel rounded-2xl overflow-hidden border border-neutral-800 flex flex-col mx-auto w-full max-w-7xl">
@@ -153,8 +107,8 @@
                                 class="w-full flex-1 min-h-0 rounded-xl overflow-hidden border border-neutral-800 shadow-2xl relative bg-black">
                                 <iframe class="absolute inset-0 w-full h-full border-0 bg-white" id="project-iframe"
                                     loading="lazy" referrerpolicy="strict-origin-when-cross-origin"
-                                    src="https://mspark0509.github.io/haevichi-test-server/"
-                                    title="해비치 또는 바이헤이데이 프로젝트 실시간 미리보기"></iframe>
+                                    
+                                    title="프로젝트 실시간 미리보기"></iframe>
                                 <!-- Overlay Note Banner in case of IFrame sandbox/X-Frame restrictions -->
                                 <div
                                     class="absolute bottom-4 right-4 z-20 glass-panel px-4 py-2 rounded-lg border border-neutral-700 flex items-center gap-3">
@@ -492,7 +446,51 @@
                     </div>
                 </div>
             </div>
-        </section>
+        
+ <div role="tabpanel" tabindex="0" aria-labelledby="tab-btn-coupangplay" id="detail-coupangplay" class="hidden">
+ <div class="page-section" id="coupangplay-overview">
+ <div class="glass-panel rounded-2xl overflow-hidden grid lg:grid-cols-2 items-center">
+ <img class="w-full" loading="lazy" src="images/coupangplay.webp" alt="쿠팡플레이 홈페이지">
+ <div class="p-8"><span class="kicker font-mono text-xs">// 03 · Coupang Play</span>
+ <h2 class="text-2xl text-white font-bold my-4">쿠팡플레이 · OTT 리뉴얼</h2><strong class="text-sm">팀 작업</strong>
+ <p class="text-neutral-300 leading-relaxed my-6">드라마와 영화, 키즈 콘텐츠를 한곳에서 탐색하고 짧은 클립으로 새로운 작품을 발견하는 OTT 서비스입니다.</p>
+ <a class="text-sm underline underline-offset-4" href="https://cupangplay-ott.vercel.app/" target="_blank" rel="noopener noreferrer">사이트 새 탭에서 보기 ↗</a></div></div>
+ <h3 class="text-xl text-white font-bold mt-10 mb-6">주요 화면과 기능</h3>
+ <div class="grid md:grid-cols-2 gap-6"><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">장르별 탐색</h4><p class="text-sm leading-relaxed text-neutral-300">드라마·예능·영화는 상단 메뉴로 분리하고, 홈에서는 인기 시리즈 TOP 20과 신규 공개작을 나란히 비교할 수 있도록 구성했습니다.</p></div><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">클립과 추천</h4><p class="text-sm leading-relaxed text-neutral-300">긴 시리즈를 정주행할 때와 짧은 영상을 가볍게 볼 때의 차이를 고려해 클립을 별도 메뉴와 홈 섹션으로 제공했습니다.</p></div></div>
+ </div></div>
+ <div role="tabpanel" tabindex="0" aria-labelledby="tab-btn-indebox" id="detail-indebox" class="hidden">
+ <div class="page-section" id="indebox-overview">
+ <div class="glass-panel rounded-2xl overflow-hidden grid lg:grid-cols-2 items-center">
+ <img class="w-full" loading="lazy" src="images/indebox.webp" alt="인디박스 홈페이지">
+ <div class="p-8"><span class="kicker font-mono text-xs">// 04 · Indebox</span>
+ <h2 class="text-2xl text-white font-bold my-4">인디박스 · 가구 쇼핑몰 리뉴얼</h2><strong class="text-sm">개인 작업</strong>
+ <p class="text-neutral-300 leading-relaxed my-6">추천 공간에서 마음에 드는 가구를 찾고, 크기와 색상을 비교한 뒤 주문까지 이어가는 가구 쇼핑몰입니다.</p>
+ <a class="text-sm underline underline-offset-4" href="https://indebox-portfolio-theta.vercel.app/" target="_blank" rel="noopener noreferrer">사이트 새 탭에서 보기 ↗</a></div></div>
+ <h3 class="text-xl text-white font-bold mt-10 mb-6">주요 화면과 기능</h3>
+ <div class="grid md:grid-cols-2 gap-6"><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">상품 탐색</h4><p class="text-sm leading-relaxed text-neutral-300">의자·테이블·소파 등 가구 종류로 메뉴를 나누고, 메인 추천 영역에서 제품의 쓰임과 가격을 확인한 뒤 상세 화면으로 이동하도록 했습니다.</p></div><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">옵션과 장바구니</h4><p class="text-sm leading-relaxed text-neutral-300">크기와 색상을 고르고 추가 상품을 조합할 때 수량과 금액을 함께 확인할 수 있습니다. 장바구니에 담은 뒤에는 선택 상태를 초기화해 중복 입력을 줄였습니다.</p></div></div>
+ </div></div>
+ <div role="tabpanel" tabindex="0" aria-labelledby="tab-btn-arcana" id="detail-arcana" class="hidden">
+ <div class="page-section" id="arcana-overview">
+ <div class="glass-panel rounded-2xl overflow-hidden grid lg:grid-cols-2 items-center">
+ <img class="w-full" loading="lazy" src="images/arcana.webp" alt="아르카나 홈페이지">
+ <div class="p-8"><span class="kicker font-mono text-xs">// 05 · ARCANA · The Oath of Rift</span>
+ <h2 class="text-2xl text-white font-bold my-4">아르카나 · 판타지 카드 게임</h2><strong class="text-sm">개인 작업</strong>
+ <p class="text-neutral-300 leading-relaxed my-6">판타지 카드 게임 ‘균열의 서약’을 소개하는 웹사이트입니다. 첫 화면의 캐릭터 일러스트에서 세계관과 게임 가이드로 이어집니다.</p>
+ <a class="text-sm underline underline-offset-4" href="https://mspark0509.github.io/game/" target="_blank" rel="noopener noreferrer">사이트 새 탭에서 보기 ↗</a></div></div>
+ <h3 class="text-xl text-white font-bold mt-10 mb-6">주요 화면과 기능</h3>
+ <div class="grid md:grid-cols-2 gap-6"><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">세계관과 첫 화면</h4><p class="text-sm leading-relaxed text-neutral-300">어두운 배경에 금빛 캐릭터를 크게 배치하고, 게임을 바로 시작하려는 방문자와 이야기를 먼저 읽으려는 방문자에게 각각 다른 진입 버튼을 제공합니다.</p></div><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">도감과 가이드</h4><p class="text-sm leading-relaxed text-neutral-300">몬스터 정보를 찾는 도감과 플레이 방법을 익히는 가이드를 분리했습니다. 새소식과 이벤트는 상단에서 바로 확인할 수 있습니다.</p></div></div>
+ </div></div>
+ <div role="tabpanel" tabindex="0" aria-labelledby="tab-btn-kwangjuyo" id="detail-kwangjuyo" class="hidden">
+ <div class="page-section" id="kwangjuyo-overview">
+ <div class="glass-panel rounded-2xl overflow-hidden grid lg:grid-cols-2 items-center">
+ <img class="w-full" loading="lazy" src="images/kwangjuyo.webp" alt="광주요 홈페이지">
+ <div class="p-8"><span class="kicker font-mono text-xs">// 06 · Kwangjuyo</span>
+ <h2 class="text-2xl text-white font-bold my-4">광주요 · 도자기 쇼핑몰 리뉴얼</h2><strong class="text-sm">팀 작업</strong>
+ <p class="text-neutral-300 leading-relaxed my-6">광주요의 도자기와 화요를 한곳에 담았습니다. 브랜드의 역사와 식탁 위 연출을 살펴보고 상품을 선택해 주문하는 쇼핑몰입니다.</p>
+ <a class="text-sm underline underline-offset-4" href="https://kwangjuyo-portfolio.vercel.app/" target="_blank" rel="noopener noreferrer">사이트 새 탭에서 보기 ↗</a></div></div>
+ <h3 class="text-xl text-white font-bold mt-10 mb-6">주요 화면과 기능</h3>
+ <div class="grid md:grid-cols-2 gap-6"><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">브랜드와 제품</h4><p class="text-sm leading-relaxed text-neutral-300">도자기를 빚고 문양을 그리는 장면으로 브랜드를 소개하고, 연혁에서 각 시기에 선보인 제품을 보여줍니다. 3D 쇼룸에서는 식탁 위 그릇의 크기와 조화를 살펴볼 수 있습니다.</p></div><div class="glass-panel p-8 rounded-2xl"><h4 class="text-lg font-bold text-white mb-3">주문과 마이페이지</h4><p class="text-sm leading-relaxed text-neutral-300">장바구니에서 선택한 상품과 수량을 주문 화면에 연결했습니다. 회원과 비회원의 입력 항목을 구분하고, 로그인한 사용자는 마이페이지에서 주문 내역을 확인할 수 있게 했습니다.</p></div></div>
+ </div></div></section>
     </main>
     <!-- Toast Notification Widget -->
     <div class="fixed bottom-6 right-6 z-50 glass-panel px-5 py-3 rounded-xl border border-neutral-700 text-xs text-white flex items-center gap-3 opacity-0 translate-y-4 pointer-events-none shadow-xl"
@@ -501,9 +499,9 @@
         <span id="toastMessage">성공적으로 전송되었습니다!</span>
     </div>
 
-    <script defer src="./stars.js?v=20261026-perf2"></script>
-    <script defer src="./planets.js?v=20261026-perf2"></script>
-    <script defer src="./projects.js"></script>
+    <script defer src="./stars.js?v=20261214"></script>
+    <script defer src="./planets.js?v=20261214"></script>
+    <script defer src="./projects.js?v=20261214"></script>
 </body>
 
 </html>

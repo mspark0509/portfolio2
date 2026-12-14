@@ -9,46 +9,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>PORTFOLIO.DEV | 메인 페이지</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#0a0a0a',
-                        cardBg: '#121212',
-                        cardHover: '#1a1a1a',
-                        borderDark: '#262626',
-                        accentWhite: '#ffffff',
-                        subtleGray: '#a1a1aa'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace']
-                    },
-                    keyframes: {
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-                            '50%': { opacity: '0.8', transform: 'scale(1.05)' }
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' }
-                        },
-                        scanline: {
-                            '0%': { transform: 'translateY(-100%)' },
-                            '100%': { transform: 'translateY(1000%)' }
-                        }
-                    },
-                    animation: {
-                        'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
-                        'float': 'float 4s ease-in-out infinite',
-                        'scanline': 'scanline 8s linear infinite'
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./utilities.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -58,7 +19,7 @@
     <!-- FontAwesome Icons -->
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
     <link href="./index.css?v=20261016-smooth2" rel="stylesheet" />
-    <link href="./planets.css?v=20261016-smooth2-smooth2" rel="stylesheet" />
+    <link href="./planets.css?v=20261214" rel="stylesheet" />
 </head>
 
 <body class="relative min-h-screen selection:bg-white selection:text-black">
@@ -100,7 +61,7 @@
   <span class="c-key">name</span>: <span class="c-str">"Minsu Park"</span>,
   <span class="c-key">role</span>: <span class="c-str">"React Developer"</span>,
   <span class="c-key">focus</span>: [<span class="c-str">"UI"</span>, <span class="c-str">"UX"</span>, <span class="c-str">"Responsive"</span>],
-  <span class="c-key">projects</span>: <span class="c-num">2</span>,
+  <span class="c-key">projects</span>: <span class="c-num">6</span>,
   <span class="c-key">status</span>: <span class="c-str">"open_to_work"</span>
 };</code></pre>
                     </div>
@@ -113,9 +74,7 @@
                     <h2 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4" id="heading-more">
                         Crafting Minimalist &amp; Interactive Web Experiences</h2>
                     <p class="text-neutral-400 text-sm max-w-3xl" style="word-break: keep-all;">
-                        웹의 디테일을 살리는 프론트엔드 개발자입니다. 리조트 브랜드 <span class="text-white font-medium">해비치(Haevichi)</span>와
-                        디자인 가구 브랜드 <span class="text-white font-medium">바이헤이데이(ByHeyDey)</span>의
-                        인터랙티브 웹사이트 프로젝트를 직접 기획하고 구현했습니다.
+                        사용자가 다음 행동을 쉽게 선택할 수 있는 화면을 만드는 프론트엔드 개발자 박민수입니다. 해비치와 바이헤이데이에서는 브랜드의 분위기를, 쿠팡플레이와 카드 게임에서는 선택에 따른 화면 변화를, 인디박스와 광주요에서는 상품 탐색부터 주문까지의 흐름을 고민했습니다.
                     </p>
                 </div>
                 <div class="mt-16">
@@ -127,17 +86,16 @@
                             <span class="text-xs font-mono kicker block mb-3">// PROJECTS</span>
                             <div class="text-white text-xl mb-4 font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-layer-group text-base text-neutral-400"></i>
-                                2 Flagship
+                                6 Projects
                             </div>
                             <p class="text-sm text-neutral-300 leading-relaxed font-light"
-                                style="word-break: keep-all;">해비치 호텔 &amp; 리조트와 바이헤이데이, 두 브랜드 웹사이트를 기획부터 퍼블리싱까지 직접
-                                구현했습니다.</p>
+                                style="word-break: keep-all;">브랜드 웹사이트, OTT, 쇼핑몰, 카드 게임을 포함한 개인·팀 프로젝트 6개를 소개합니다.</p>
                         </div>
                         <div class="glass-panel p-8 rounded-2xl border border-neutral-800 hover-glow">
                             <span class="text-xs font-mono kicker block mb-3">// RESPONSIVE</span>
                             <div class="text-white text-xl mb-4 font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-mobile-screen-button text-base text-neutral-400"></i>
-                                100% Mobile
+                                Responsive UI
                             </div>
                             <p class="text-sm text-neutral-300 leading-relaxed font-light"
                                 style="word-break: keep-all;">데스크탑, 타블렛, 모바일 어느 화면에서도 의도한 레이아웃이 유지되도록 Flex/Grid로 설계했습니다.
@@ -172,7 +130,7 @@
                         <i class="fa-solid fa-layer-group text-sm text-neutral-400"></i>
                         PROJECT SHOWCASE SPOTLIGHT
                     </h2>
-                    <span class="text-xs font-mono text-neutral-500">2 SELECTED WORKS</span>
+                    <span class="text-xs font-mono text-neutral-500">6 SELECTED WORKS</span>
                 </div>
                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
                     <!-- Showcase Card 1: Haevichi -->
@@ -318,7 +276,93 @@
                     </div>
                 </div>
             </div>
-        </section>
+        <div class="page-section space-y-12" id="showcase-03"><div class="flex items-center justify-between"><h2 class="text-2xl font-bold text-white">PROJECT SHOWCASE</h2><span class="text-xs font-mono kicker">03 — 04 / 06</span></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+ <article class="glass-panel rounded-2xl overflow-hidden hover-glow group flex flex-col justify-between">
+ <div><div class="bg-neutral-900 border-b border-neutral-800 p-4 flex items-center justify-between text-xs"><span class="font-mono kicker">// cupangplay-ott.vercel.app</span><span>팀 작업</span></div>
+ <a href="projects.html#coupangplay" class="relative block h-64 bg-neutral-950 overflow-hidden">
+ <img alt="쿠팡플레이 메인 화면" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" src="images/coupangplay.webp">
+ <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+ <div class="absolute bottom-4 left-6 text-white"><span class="text-xs font-mono">PROJECT 03</span><h3 class="text-2xl font-bold">쿠팡플레이</h3></div></a>
+ <div class="p-6"><p class="text-sm text-neutral-400 leading-relaxed mb-6">드라마와 영화, 키즈 콘텐츠를 한곳에서 탐색하고 짧은 클립으로 새로운 작품을 발견하는 OTT 서비스입니다.</p>
+ <div class="flex flex-wrap gap-2 mb-6"><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">OTT 리뉴얼</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">장르별 탐색</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">클립과 추천</span></div></div></div>
+ <!-- Card Actions Footer -->
+                        <div class="p-6 pt-0 flex items-center gap-3">
+                            <a class="btn-glow-sm flex-1 py-3 rounded-lg bg-white text-black font-semibold text-xs text-center hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
+                                href="projects.html#coupangplay">
+                                <i class="fa-solid fa-sliders text-xs"></i> 상세 분석 &amp; 미리보기
+                            </a>
+                            <a class="btn-glow-sm p-3 rounded-lg border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
+                                href="https://cupangplay-ott.vercel.app/" rel="noopener noreferrer"
+                                target="_blank" title="외부 사이트 열기">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+ <article class="glass-panel rounded-2xl overflow-hidden hover-glow group flex flex-col justify-between">
+ <div><div class="bg-neutral-900 border-b border-neutral-800 p-4 flex items-center justify-between text-xs"><span class="font-mono kicker">// indebox-portfolio-theta.vercel.app</span><span>개인 작업</span></div>
+ <a href="projects.html#indebox" class="relative block h-64 bg-neutral-950 overflow-hidden">
+ <img alt="인디박스 메인 화면" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" src="images/indebox.webp">
+ <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+ <div class="absolute bottom-4 left-6 text-white"><span class="text-xs font-mono">PROJECT 04</span><h3 class="text-2xl font-bold">인디박스</h3></div></a>
+ <div class="p-6"><p class="text-sm text-neutral-400 leading-relaxed mb-6">추천 공간에서 마음에 드는 가구를 찾고, 크기와 색상을 비교한 뒤 주문까지 이어가는 가구 쇼핑몰입니다.</p>
+ <div class="flex flex-wrap gap-2 mb-6"><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">가구 쇼핑몰 리뉴얼</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">상품 탐색</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">옵션과 장바구니</span></div></div></div>
+ <!-- Card Actions Footer -->
+                        <div class="p-6 pt-0 flex items-center gap-3">
+                            <a class="btn-glow-sm flex-1 py-3 rounded-lg bg-white text-black font-semibold text-xs text-center hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
+                                href="projects.html#indebox">
+                                <i class="fa-solid fa-sliders text-xs"></i> 상세 분석 &amp; 미리보기
+                            </a>
+                            <a class="btn-glow-sm p-3 rounded-lg border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
+                                href="https://indebox-portfolio-theta.vercel.app/" rel="noopener noreferrer"
+                                target="_blank" title="외부 사이트 열기">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article></div></div>
+<div class="page-section space-y-12" id="showcase-05"><div class="flex items-center justify-between"><h2 class="text-2xl font-bold text-white">PROJECT SHOWCASE</h2><span class="text-xs font-mono kicker">05 — 06 / 06</span></div><div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+ <article class="glass-panel rounded-2xl overflow-hidden hover-glow group flex flex-col justify-between">
+ <div><div class="bg-neutral-900 border-b border-neutral-800 p-4 flex items-center justify-between text-xs"><span class="font-mono kicker">// mspark0509.github.io/game</span><span>개인 작업</span></div>
+ <a href="projects.html#arcana" class="relative block h-64 bg-neutral-950 overflow-hidden">
+ <img alt="아르카나 메인 화면" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" src="images/arcana.webp">
+ <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+ <div class="absolute bottom-4 left-6 text-white"><span class="text-xs font-mono">PROJECT 05</span><h3 class="text-2xl font-bold">아르카나</h3></div></a>
+ <div class="p-6"><p class="text-sm text-neutral-400 leading-relaxed mb-6">판타지 카드 게임 ‘균열의 서약’을 소개하는 웹사이트입니다. 첫 화면의 캐릭터 일러스트에서 세계관과 게임 가이드로 이어집니다.</p>
+ <div class="flex flex-wrap gap-2 mb-6"><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">판타지 카드 게임</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">세계관과 첫 화면</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">도감과 가이드</span></div></div></div>
+ <!-- Card Actions Footer -->
+                        <div class="p-6 pt-0 flex items-center gap-3">
+                            <a class="btn-glow-sm flex-1 py-3 rounded-lg bg-white text-black font-semibold text-xs text-center hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
+                                href="projects.html#arcana">
+                                <i class="fa-solid fa-sliders text-xs"></i> 상세 분석 &amp; 미리보기
+                            </a>
+                            <a class="btn-glow-sm p-3 rounded-lg border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
+                                href="https://mspark0509.github.io/game/" rel="noopener noreferrer"
+                                target="_blank" title="외부 사이트 열기">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article>
+ <article class="glass-panel rounded-2xl overflow-hidden hover-glow group flex flex-col justify-between">
+ <div><div class="bg-neutral-900 border-b border-neutral-800 p-4 flex items-center justify-between text-xs"><span class="font-mono kicker">// kwangjuyo-portfolio.vercel.app</span><span>팀 작업</span></div>
+ <a href="projects.html#kwangjuyo" class="relative block h-64 bg-neutral-950 overflow-hidden">
+ <img alt="광주요 메인 화면" loading="lazy" decoding="async" class="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700" src="images/kwangjuyo.webp">
+ <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+ <div class="absolute bottom-4 left-6 text-white"><span class="text-xs font-mono">PROJECT 06</span><h3 class="text-2xl font-bold">광주요</h3></div></a>
+ <div class="p-6"><p class="text-sm text-neutral-400 leading-relaxed mb-6">광주요의 도자기와 화요를 한곳에 담았습니다. 브랜드의 역사와 식탁 위 연출을 살펴보고 상품을 선택해 주문하는 쇼핑몰입니다.</p>
+ <div class="flex flex-wrap gap-2 mb-6"><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">도자기 쇼핑몰 리뉴얼</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">브랜드와 제품</span><span class="text-xs px-2.5 py-1 rounded-md bg-neutral-900 border border-neutral-800 text-neutral-300">주문과 마이페이지</span></div></div></div>
+ <!-- Card Actions Footer -->
+                        <div class="p-6 pt-0 flex items-center gap-3">
+                            <a class="btn-glow-sm flex-1 py-3 rounded-lg bg-white text-black font-semibold text-xs text-center hover:bg-neutral-200 transition-colors flex items-center justify-center gap-2"
+                                href="projects.html#kwangjuyo">
+                                <i class="fa-solid fa-sliders text-xs"></i> 상세 분석 &amp; 미리보기
+                            </a>
+                            <a class="btn-glow-sm p-3 rounded-lg border border-neutral-800 text-neutral-300 hover:text-white hover:border-neutral-600 transition-colors"
+                                href="https://kwangjuyo-portfolio.vercel.app/" rel="noopener noreferrer"
+                                target="_blank" title="외부 사이트 열기">
+                                <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                            </a>
+                        </div>
+                    </article></div></div>
+</section>
         <!-- ========================================================================= -->
         <!-- ========================================================================= -->
         <!-- ========================================================================= -->
@@ -330,8 +374,8 @@
         <i class="fa-solid fa-circle-check text-emerald-400 text-sm"></i>
         <span id="toastMessage">성공적으로 전송되었습니다!</span>
     </div>
-    <script defer src="./stars.js?v=20261026-perf2"></script>
-    <script defer src="./planets.js?v=20261026-perf2"></script>
+    <script defer src="./stars.js?v=20261214"></script>
+    <script defer src="./planets.js?v=20261214"></script>
     <script defer="True" src="./index.js"></script>
 </body>
 

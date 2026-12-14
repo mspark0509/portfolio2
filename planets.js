@@ -118,7 +118,8 @@
         const diag = Math.hypot(vw, vh);
         const coverW = (diag * 1.08) / item.disc;          // 화면을 덮는 데 필요한 가로 크기
         // 이미지를 원본 해상도보다 크게 깔면 GPU 메모리만 늘고 화질은 그대로라서, 원본 크기까지만 깔고 나머지는 확대(scale)로 채웁니다.
-        const W = Math.min(coverW, item.nat);
+        const budget = 1600 * Math.sqrt(item.ar) / Math.min(2, window.devicePixelRatio || 1);
+        const W = Math.min(coverW, item.nat, budget);
         const F = coverW / W;                              // 최종 확대 배율 (1 이상)
         const H = W / item.ar;
 
@@ -420,6 +421,7 @@
 
         // 초기 위치를 한 번만 계산하고, 크기 변경/콘텐츠 재배치 때만 갱신합니다.
         refreshSectionCache();
+        window.addEventListener('projectchange', invalidateSectionCache);
         const mainForSectionCache = document.getElementById('main');
         let sectionResizeObserver = null;
         if (mainForSectionCache && 'ResizeObserver' in window) {
@@ -649,7 +651,7 @@
     /* ---------- 배경의 별처럼: 네 행성이 화면 가장자리를 따라 중심 기준 시계 방향(오른쪽 방향)으로 공전 ---------- */
     const BASE_OMEGA = Math.PI * 2 / 85;   // 기준 속도 (약 85초에 한 바퀴)
     const SPEED_BIAS = 0.2;                // 오른쪽 끝 = 1.2배, 왼쪽 끝 = 0.8배 (차이 1.5배)
-    const N = 4;                           // 궤도 모양: 위쪽에 모인 납작한 둥근 사각형
+    const N = 12;                           // 궤도 모양: 위쪽에 모인 납작한 둥근 사각형
     const deg = (v) => v * Math.PI / 180;
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
@@ -717,6 +719,10 @@
             lastT = 0;
             return;
         }
+        if (lastT && t - lastT < 1000 / 60 - .5) {
+            scheduleOrbitFrame();
+            return;
+        }
         const dt = lastT ? Math.min(0.1, (t - lastT) / 1000) : 0;
         lastT = t;
         const moving = !orbitFrozen && !travelling;
@@ -727,8 +733,8 @@
         const vh = window.innerHeight;
         const fs = cache.fs;
         // 궤도: 화면 화면 중앙 기준 큰 둥근 사각형 (위쪽은 오른쪽으로, 아래쪽은 왼쪽으로 돕니다)
-        const rx = vw / 2 - 5.6 * fs;
-        const ry = vh / 2 - 6.2 * fs;      // 위쪽 줄이 화면 맨 위에 바짝 붙도록
+        const rx = vw / 2 - 3.5 * fs;
+        const ry = vh / 2 - 3.45 * fs;      // 위쪽 줄이 화면 맨 위에 바짝 붙도록
         const cx = vw / 2;
         const cy = vh / 2;                 // 화면 중앙 기준으로 한 바퀴
         const geo = {};
@@ -769,8 +775,8 @@
             const g = geo[item.key];
             if (!g) return;
             const w8 = wobble[item.key];
-            const bx = Math.sin(tt * w8.fx * 6.283 + w8.px) * 0.9 * fs * amp;   // 좌우 둥둥
-            const by = Math.sin(tt * w8.fy * 6.283 + w8.py) * 1.3 * fs * amp;   // 위아래 둥둥
+            const bx = Math.sin(tt * w8.fx * 6.283 + w8.px) * 0.38 * fs * amp;   // 좌우 둥둥
+            const by = Math.sin(tt * w8.fy * 6.283 + w8.py) * 0.32 * fs * amp;   // 위아래 둥둥
             g.el.style.transform = `translate(${(g.x - g.w / 2 + bx).toFixed(1)}px, ${(g.y - g.h / 2 + by).toFixed(1)}px)`;
 
             // 이름표: 행성이 화면 아래쪽에 있으면 위쪽에, 화면 가장자리에서는 안쪽으로 밀어 항상 보이게
@@ -918,7 +924,7 @@
 
         // 프로젝트 소개 페이지: 프로젝트 탭을 바꾸면 보이는 섹션이 달라지므로 다시 만듭니다.
         const watch = new MutationObserver(queueRebuild);
-        document.querySelectorAll('#detail-haevichi, #detail-byheydey').forEach((el) => {
+        document.querySelectorAll('[role="tabpanel"]').forEach((el) => {
             watch.observe(el, { attributes: true, attributeFilter: ['class'] });
         });
 

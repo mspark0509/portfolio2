@@ -9,46 +9,7 @@
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
     <title>PORTFOLIO.DEV | 소감 & 자기소개서</title>
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        dark: '#0a0a0a',
-                        cardBg: '#121212',
-                        cardHover: '#1a1a1a',
-                        borderDark: '#262626',
-                        accentWhite: '#ffffff',
-                        subtleGray: '#a1a1aa'
-                    },
-                    fontFamily: {
-                        sans: ['Inter', 'Noto Sans KR', 'sans-serif'],
-                        mono: ['Fira Code', 'monospace']
-                    },
-                    keyframes: {
-                        pulseGlow: {
-                            '0%, 100%': { opacity: '0.4', transform: 'scale(1)' },
-                            '50%': { opacity: '0.8', transform: 'scale(1.05)' }
-                        },
-                        float: {
-                            '0%, 100%': { transform: 'translateY(0px)' },
-                            '50%': { transform: 'translateY(-8px)' }
-                        },
-                        scanline: {
-                            '0%': { transform: 'translateY(-100%)' },
-                            '100%': { transform: 'translateY(1000%)' }
-                        }
-                    },
-                    animation: {
-                        'pulse-glow': 'pulseGlow 6s ease-in-out infinite',
-                        'float': 'float 4s ease-in-out infinite',
-                        'scanline': 'scanline 8s linear infinite'
-                    }
-                }
-            }
-        }
-    </script>
+    <link rel="stylesheet" href="./utilities.css">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com" rel="preconnect" />
     <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
@@ -59,7 +20,7 @@
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
 
     <link href="./resume.css" rel="stylesheet" />
-<link href="./planets.css?v=20261016-smooth2-smooth2" rel="stylesheet"/>
+<link href="./planets.css?v=20261214" rel="stylesheet"/>
 </head>
 
 <body class="relative min-h-screen selection:bg-white selection:text-black">
@@ -85,7 +46,7 @@
                         소감 및
                         자기소개서</h1>
                     <p class="text-neutral-400 text-sm max-w-3xl">
-                        두 프로젝트를 직접 기획, 퍼블리싱, 구현하면서 경험한 기술적 성장 소감과 프론트엔드 개발자로서의 가치관을 담은 자기소개서입니다.
+                        브랜드 사이트부터 쇼핑몰, OTT, 카드 게임까지 여섯 프로젝트에서 고민한 화면 설계와 협업 경험을 소개합니다.
                     </p>
                 </div>
                 <!-- Part 1: Project Reflections (프로젝트 제작 소감) -->
@@ -109,23 +70,12 @@
                         <div class="glass-panel p-9 rounded-2xl border border-neutral-800 hover-glow">
                             <div class="text-white text-xl mb-4 font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-wand-magic-sparkles text-base text-neutral-400"></i>
-                                목적 있는 모션 (Purposeful Motion)
-                            </div>
-                            <p class="text-sm text-neutral-300 leading-relaxed font-light">
-                                단순히 화려하기만 한 애니메이션은 오히려 사용자의 집중을 방해한다는 점을 알게 되었습니다. 스크롤의 흐름과 마우스 호버 시 시선을 자연스럽게 이끌어주는
-                                적재적소의
-                                마이크로 인터랙션을 설계하는 유저 중심의 사고관을 정립했습니다.
-                            </p>
+                                선택에 대한 피드백</div><p class="text-sm text-neutral-300 leading-relaxed font-light">인디박스에서는 상품 옵션과 수량에 따라 금액이 어떻게 달라지는지, 카드 게임에서는 방금 선택한 카드가 어떤 결과로 이어지는지 바로 보여주는 데 집중했습니다. 두 작업을 하며 사용자가 다음 행동을 결정하는 순간에 필요한 정보를 먼저 배치하는 습관을 들였습니다.</p>
                         </div>
                         <div class="glass-panel p-9 rounded-2xl border border-neutral-800 hover-glow">
                             <div class="text-white text-xl mb-4 font-bold flex items-center gap-2">
                                 <i class="fa-solid fa-code-compare text-base text-neutral-400"></i>
-                                반응형웹 &amp; 성능 (Universal Design)
-                            </div>
-                            <p class="text-sm text-neutral-300 leading-relaxed font-light">
-                                데스크탑, 타블렛, 모바일 등 각기 다른 디스플레이 크기에서도 의도한 레이아웃이 정교하게 보존되도록 CSS Flex/Grid 파이프라인을 구축했습니다.
-                                cross-browser 이슈를 사전에 검증하며 단단한 퍼블리싱 기본기를 다졌습니다.
-                            </p>
+                                팀 작업과 일관성</div><p class="text-sm text-neutral-300 leading-relaxed font-light">쿠팡플레이와 광주요 리뉴얼에서는 여러 사람이 만든 화면이 하나의 서비스로 이어지는 경험을 했습니다. 특히 광주요의 장바구니와 주문 화면을 연결하면서 버튼 위치, 수량 표기, 모바일 여백처럼 페이지를 넘나드는 요소를 함께 점검했습니다.</p>
                         </div>
                     </div>
                 </div>
@@ -264,8 +214,8 @@
         <span id="toastMessage">성공적으로 전송되었습니다!</span>
     </div>
 
-    <script defer src="./stars.js?v=20261026-perf2"></script>
-<script defer src="./planets.js?v=20261026-perf2"></script>
+    <script defer src="./stars.js?v=20261214"></script>
+<script defer src="./planets.js?v=20261214"></script>
 <script defer src="./resume.js"></script>
 </body>
 </html>

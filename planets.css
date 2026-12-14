@@ -309,7 +309,7 @@ html.planet-reveal body > *:not(.planet-fly) { transition: opacity 1.2s ease; }
 }
 @media (min-width: 1024px) and (min-height: 560px) {
     #detail-haevichi .page-section,
-    #detail-byheydey .page-section {
+    [role="tabpanel"] .page-section {
         min-height: 100vh;
         min-height: 100dvh;
         padding-bottom: 2.5rem;
@@ -467,3 +467,14 @@ html.planet-reveal body > *:not(.planet-fly) { transition: opacity 1.2s ease; }
 
 /* 섹션 위 "// ..." 작은 설명: 메인 첫 화면(// portfolio.init())과 같은 민트색 */
 .kicker { color: #5eead4; }
+/* Keep orbiting links clear of project controls. */
+@media (min-width:768px) {
+ .planet--jupiter {--d:4.5rem}
+ .planet--saturn {--d:2.9rem}
+ .planet--uranus {--d:3rem}
+ .planet--mercury {--d:2.3rem}
+ #main {padding-inline:max(7rem - max(0px, (100vw - 80rem)/2), 2rem)}
+}
+@media(min-width:1024px){
+ #section-preview .bg-neutral-950.py-7 {height:clamp(420px,calc(100dvh - 355px),720px)}
+}
