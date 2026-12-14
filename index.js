@@ -10,7 +10,7 @@ function updateScrollProgress() {
     const winScroll = window.scrollY || document.documentElement.scrollTop;
     const height = document.documentElement.scrollHeight - window.innerHeight;
     const scrolled = height > 0 ? (winScroll / height) * 100 : 0;
-    progress.style.width = scrolled + '%';
+    progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrolled / 100)) + ')';
     scrollTicking = false;
 }
 

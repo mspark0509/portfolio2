@@ -478,3 +478,90 @@ html.planet-reveal body > *:not(.planet-fly) { transition: opacity 1.2s ease; }
 @media(min-width:1024px){
  #section-preview .bg-neutral-950.py-7 {height:clamp(420px,calc(100dvh - 355px),720px)}
 }
+
+/* Native scrolling keeps wheel, touch and keyboard input on the same path. */
+html { scroll-snap-type: none; }
+#scrollProgress {transform-origin:left; width:100% !important; transition:none; transform:scaleX(0)}
+.tab-content:not(.hidden), [role=tabpanel]:not(.hidden) {animation:portfolioFade .36s ease-out}
+@keyframes portfolioFade {from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce) {
+    html.scroll-smooth {scroll-behavior:auto}
+}
+
+/* Numbered orbit menu and section shortcuts */
+@media (min-width:768px) {
+ .planet--jupiter {--d:5.4rem}
+ .planet--saturn {--d:3.5rem}
+ .planet--uranus {--d:3.6rem}
+ .planet--mercury {--d:2.8rem}
+ .planet-label {color:#b2bbd1; font-variant-numeric:tabular-nums; white-space:pre; text-shadow:0 1px 5px #000}
+ .section-nav {
+    right:5px; z-index:46; padding:6px 0; gap:3px; border-radius:30px;
+    background:rgba(12,14,29,.94); border:1px solid #484963;
+    box-shadow:0 4px 18px #0006;
+ }
+ .section-star {width:40px; height:clamp(41px,6vh,50px); filter:drop-shadow(0 0 4px #9d8bff80)}
+ .section-star-shape {
+    width:27px; height:27px; background:#d4daff;
+    clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);
+    transition:transform .22s ease,background .22s ease;
+ }
+ .section-star.is-active {filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #b999ff) drop-shadow(0 0 12px #8e60ff)}
+ .section-star.is-active .section-star-shape {background:white; transform:scale(1.42)}
+
+ .section-star:not(.is-active):is(:hover,:focus-visible) .section-star-shape {background:#75ffec; transform:scale(1.24)}
+ .section-star::after {
+    content:attr(data-name); position:absolute;right:calc(100% + 12px); white-space:nowrap;
+    font:600 14px/1.45 'Noto Sans KR',sans-serif; color:white; padding:8px 14px;
+    border-radius:10px; border:1px solid #666184; background:#111323;
+    opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s;
+ }
+ .section-star:is(:hover,:focus-visible)::after {opacity:1;visibility:visible}
+ .section-star:not(.is-active):is(:hover,:focus-visible) {filter:drop-shadow(0 0 6px #75ffec)}
+}
+@media (min-width:768px) {
+ #main {
+    --orbit-space:max(0px, (100vw - 80rem)/2);
+    padding-left:max(2rem, 8.6rem - var(--orbit-space));
+    padding-right:max(2rem, 8.6rem + 48px - var(--orbit-space));
+ }
+ .planet-label {font-size:.88rem}
+}
+@media (min-width:768px) and (max-width:1023px) {
+ .planet-label {font-size:12px}
+ #main {padding-inline:120px 165px}
+}
+
+@media (min-width:768px) {
+ #main .page-section, #main .project-detail-spacer {padding-block:9rem}
+ #main #section-preview .bg-neutral-950.py-7 {height:clamp(300px,calc(100dvh - 29rem),720px)}
+}
+@media (min-width:1024px) {
+ #main .project-detail-spacer .grid {gap:1rem}
+ #main .project-detail-spacer .mb-10 {margin-bottom:1.5rem}
+ #main .project-detail-spacer .p-5 {padding:1rem}
+ #main [role=tabpanel] .page-section .gap-8 {gap:1rem}
+ #main [role=tabpanel] .page-section .p-8 {padding:1.25rem 2rem}
+ #main [role=tabpanel] .page-section .mb-6 {margin-bottom:1rem}
+}
+@media (min-width:1024px) {
+ #main .page-section.space-y-12 .h-64 {height:12rem}
+ #main .page-section.space-y-12 > :not(:first-child) {margin-top:2rem}
+ #main #section-preview > .flex:first-child {margin-bottom:1rem}
+ #main #section-preview .bg-neutral-950.py-7 {height:max(14rem,100dvh - 30rem);padding-block:1rem}
+ #main #section-preview .py-4 {padding-block:.5rem}
+ #main [role=tabpanel] .page-section .pb-3 {padding-bottom:.3rem}
+ #main [role=tabpanel] .page-section .pt-6 {padding-top:1rem}
+ #main #section-coverletter .mb-10 {margin-bottom:1rem}
+ #main #section-coverletter .p-6 {padding-block:.9rem}
+ #main #section-coverletter .space-y-4 > :not(:first-child) {margin-top:.9rem}
+}
+@media (min-width:1024px) and (max-width:1199px) {
+ #main #section-preview .bg-neutral-950.py-7 {height:max(14rem,100dvh - 34rem)}
+ #main .project-detail-spacer .p-7 {padding:1rem}
+ #main .project-detail-spacer .p-5 {padding:.75rem}
+}
+@media (min-width:1024px) {
+ #main #section-coverletter .mb-4 {margin-bottom:.45rem}
+ #main #section-coverletter .mb-2 {margin-bottom:.2rem}
+}

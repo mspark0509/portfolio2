@@ -15,7 +15,7 @@
     if (!ctx) return;
 
     const TAU = Math.PI * 2;
-    const MAX_DPR = 1.25;                 // 별은 작고 부드러워서 1.5배면 충분합니다 (2로 올리면 더 선명, 대신 무거움)
+    const MAX_DPR = 1;                 // 별은 작고 부드러워서 1배로 제한합니다 (2로 올리면 더 선명, 대신 무거움)
     const MOUSE_RADIUS = 300;
     const MOUSE_ATTRACT_MS = 30;         // 별이 마우스로 모여드는 속도(ms). 작을수록 더 빠르게 달라붙음
     const MOUSE_RELEASE_MS = 90;         // 마우스가 떠난 뒤 별이 제자리로 돌아가는 속도(ms)
@@ -26,7 +26,7 @@
     const WARP_GAIN = 1;               // 스크롤 속도 → 별 이동 속도 배율 (워프 강도)
     const WARP_MAX = 3;                  // 별 이동 속도 상한 (px/ms)
     const WARP_ATTACK = 90;              // 속도가 붙는 시간(ms)
-    const WARP_RELEASE = 380;            // 속도가 잦아드는 시간(ms)
+    const WARP_RELEASE = 190;            // 속도가 잦아드는 시간(ms)
     const STREAK_MS = 55;                // 꼬리 길이: 이 시간 동안 이동할 거리만큼
     const STREAK_MAX = 260;              // 꼬리 최대 길이(px)
     const WARP_EPS = 0.015;              // 이보다 느리면 정지 상태로 간주
@@ -55,7 +55,7 @@
     let resizeTimer = 0;
     let lastTs = performance.now();
     let lastRenderTs = 0;
-    const MIN_RENDER_INTERVAL = 1000 / 60; // 고주사율 화면에서도 별 캔버스는 최대 60fps로 렌더링
+    const MIN_RENDER_INTERVAL = 1000 / 30; // 고주사율 화면에서도 별 캔버스는 최대 30fps로 렌더링
     let lastScrollTs = lastTs;
     let lastScrollY = window.scrollY || 0;
     let warpV = 0;                       // 현재 별 이동 속도(px/ms, 화면 y 기준: 음수 = 위로)
@@ -157,7 +157,7 @@
     }
 
     function resizeStars() {
-        dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR);
+        dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR, Math.sqrt(2073600 / (innerWidth * innerHeight)));
         W = window.innerWidth;
         H = window.innerHeight;
         cx = W / 2;
@@ -174,7 +174,7 @@
 
         // 화면에 보이는 별 수를 기존 기준보다 약 300개 줄입니다.
         // 별밭은 화면 바깥까지 덮으므로 실제 배열에는 보이는 별보다 더 많이 생성됩니다.
-        const visible = Math.max(120, Math.min(W < 768 ? 230 : 650, Math.floor(W * H / 1450)));
+        const visible = Math.max(120, Math.min(W < 768 ? 210 : 480, Math.floor(W * H / 1450)));
         const count = Math.min(2400, Math.ceil(visible * (L * L) / (W * H)));
         const bigCount = Math.max(3, Math.round(count * 0.005));
 
@@ -312,12 +312,12 @@
         raf = requestAnimationFrame(frame);
         // 행성 전환으로 화면이 완전히 가려진 동안은 별을 그리지 않고, 전환 중에는 2프레임에 한 번만 그려 부담을 줄입니다.
         const cls = document.documentElement.classList;
-        if (cls.contains('planet-cover')) { lastTs = ts; return; }
+        if (cls.contains('planet-cover') || cls.contains('planet-arriving')) { lastTs = ts; return; }
         if (cls.contains('planet-travel') && (skip ^= 1)) { lastTs = ts; return; }
         // 120/144Hz 디스플레이에서 별 배경이 화면 주사율만큼 매번 수천 개를 다시 그리지 않도록
-        // 배경 렌더링만 60fps로 제한합니다. 페이지의 실제 스크롤/입력 주사율은 제한하지 않습니다.
+        // 배경 렌더링만 30fps로 제한합니다. 페이지의 실제 스크롤/입력 주사율은 제한하지 않습니다.
         const scrolling = window.scrollY !== lastScrollY || Math.abs(warpV) > WARP_EPS;
-        const interval = scrolling ? MIN_RENDER_INTERVAL : 1000 / 30;
+        const interval = scrolling ? MIN_RENDER_INTERVAL : 1000 / 20;
         if (lastRenderTs && ts - lastRenderTs < interval - 0.5) return;
         lastRenderTs = ts;
 
@@ -337,7 +337,7 @@
         lastScrollY = sy;
         lastScrollTs = ts;
 
-        // 정지 상태에서도 매 프레임(최대 60fps) 그려 회전과 마우스 효과가 끊기지 않게 합니다.
+        // 정지 상태에서도 매 프레임(최대 30fps) 그려 회전과 마우스 효과가 끊기지 않게 합니다.
         const dt = ts - lastTs;
         lastTs = ts;
         render(ts, dt, SPIN_SPEED * ts, warpV, true);

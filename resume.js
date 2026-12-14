@@ -11,7 +11,7 @@ function updateScrollProgress() {
     const root = document.documentElement;
     const height = root.scrollHeight - root.clientHeight;
     const scrolled = height > 0 ? ((window.scrollY || root.scrollTop) / height) * 100 : 0;
-    progress.style.width = scrolled + '%';
+    progress.style.transform = 'scaleX(' + Math.min(1, Math.max(0, scrolled / 100)) + ')';
     scrollProgressTicking = false;
 }
 window.addEventListener('scroll', () => {

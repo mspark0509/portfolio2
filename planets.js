@@ -7,10 +7,10 @@
     const IMG_DIR = './images/planets/';
     // 행성 크기: 메인 > 프로젝트 소개 > 자소서 > 문의 순서로 점점 작아집니다 (크기는 planets.css의 --d)
     const MENU = [
-        { key: 'main',     cls: 'planet--jupiter', label: '메인',          href: 'index.html',    img: 'jupiter', nat: 1600, ar: 1,      disc: 0.875 },
-        { key: 'projects', cls: 'planet--saturn',  label: '프로젝트 소개', href: 'projects.html', img: 'saturn',  nat: 2400, ar: 2.0339, disc: 0.4167 },
-        { key: 'resume',   cls: 'planet--uranus',  label: '소감 & 자소서', href: 'resume.html',   img: 'uranus',  nat: 1600, ar: 1,      disc: 0.875 },
-        { key: 'contact',  cls: 'planet--mercury', label: '문의하기',      href: 'contact.html',  img: 'mercury', nat: 1600, ar: 1,      disc: 0.875 }
+        { key: 'main',     cls: 'planet--jupiter', label: '01. 메인',          href: 'index.html',    img: 'jupiter', nat: 1600, ar: 1,      disc: 0.875 },
+        { key: 'projects', cls: 'planet--saturn',  label: '02. 프로젝트 소개', href: 'projects.html', img: 'saturn',  nat: 2400, ar: 2.0339, disc: 0.4167 },
+        { key: 'resume',   cls: 'planet--uranus',  label: '03. 소감 & 자소서', href: 'resume.html',   img: 'uranus',  nat: 1600, ar: 1,      disc: 0.875 },
+        { key: 'contact',  cls: 'planet--mercury', label: '04. 문의하기',      href: 'contact.html',  img: 'mercury', nat: 1600, ar: 1,      disc: 0.875 }
     ];
     const BY_KEY = Object.fromEntries(MENU.map((m) => [m.key, m]));
 
@@ -235,11 +235,11 @@
         const a = img.animate([
             { transform: `translate3d(0px, 0px, 0) scale(${fly._F})` },
             { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${s1})` }
-        ], { duration: 800, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' });
+        ], { duration: 1250, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' });
         // 멀어지며 현재 페이지 행성은 밝게, 나머지는 어둡게 자리 잡습니다.
         setTimeout(() => root.classList.remove('planet-cover'), 180);   // 화면이 밝아지기 시작하면 별 그리기 재개
         fly._dark.style.opacity = '0';
-        fly._dark.animate([{ opacity: 0 }, { opacity: lit ? 0 : 1 }], { duration: 800, easing: 'ease-in', fill: 'forwards' });
+        fly._dark.animate([{ opacity: 0 }, { opacity: lit ? 0 : 1 }], { duration: 1250, easing: 'ease-in', fill: 'forwards' });
 
         // 행성이 멀어지는 동안 화면이 다시 밝아집니다.
         fly._dim.animate([
@@ -283,7 +283,7 @@
         el.classList.add('is-flying');
         root.classList.add('planet-travel');
 
-        await orbit(fly, img, W, start, vw, vh, 1900);
+        await orbit(fly, img, W, start, vw, vh, 2500);
 
         if (item.href) {
             try { sessionStorage.setItem('planetArrive', item.key); } catch (_) {}
@@ -321,25 +321,8 @@
         const { fly, img, W } = makeFly(item);
         fly._dim.style.opacity = DARK;
         await whenReady(img, 650);
-        // 페이지 로딩(Tailwind 계산·폰트 등)이 끝난 뒤에 움직이기 시작해야 끊기지 않습니다. 너무 오래 걸리면 2.5초 뒤 그냥 시작.
-        await new Promise((resolve) => {
-            let settled = false;
-            let timeout = 0;
-            const cleanup = () => {
-                window.clearTimeout(timeout);
-                window.removeEventListener('load', onLoad);
-            };
-            const finish = () => {
-                if (settled) return;
-                settled = true;
-                cleanup();
-                resolve();
-            };
-            const onLoad = () => requestAnimationFrame(() => requestAnimationFrame(finish));
-            timeout = window.setTimeout(finish, 1000);
-            if (document.readyState === 'complete') onLoad();
-            else window.addEventListener('load', onLoad, { once: true });
-        });
+        // 외부 미리보기와 폰트를 기다리지 않고 행성이 준비되면 바로 전환합니다.
+        await new Promise(resolve => requestAnimationFrame(resolve));
         // 본문이 행성 뒤에서 천천히 나타나도록
         root.classList.add('planet-reveal');
         root.classList.remove('planet-arriving');
@@ -351,229 +334,6 @@
 
     // 뒤로가기(bfcache)로 돌아왔을 때 전환 상태를 깨끗이 되돌립니다.
     window.addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
-
-    /* ---------- 휠 섹션 이동: 별 배경의 워프와 맞춰 페이지 자체도 관성 있게 이동 ----------
-       기본 휠 스크롤은 브라우저/장치마다 즉시 이동하므로, 데스크톱에서는 한 번의 휠 입력을
-       다음 섹션 목표로 바꾸고 requestAnimationFrame 기반 easing으로 이동시킵니다. */
-    function setupSmoothSectionWheel() {
-        const desktopWheel = window.matchMedia('(min-width: 1024px)');
-        const originalScrollSnapType = root.style.scrollSnapType;
-        // 데스크톱에서는 JS가 섹션 이동을 직접 보간하므로 브라우저의 CSS scroll-snap과
-        // 동시에 동작하지 않게 합니다. 모바일/모션 감소 설정에서는 기존 네이티브 동작을 유지합니다.
-        const syncScrollSnapMode = () => {
-            root.style.scrollSnapType = (!reduce.matches && desktopWheel.matches)
-                ? 'none'
-                : originalScrollSnapType;
-        };
-        let rafId = 0;
-        let animating = false;
-        let targetIndex = -1;
-        let startTime = 0;
-        let startY = 0;
-        let endY = 0;
-        let duration = 300;
-        // 한 번의 휠 동작은 한 섹션만 이동합니다. 이동 중/관성 휠 입력은 버리고,
-        // 휠 입력이 잠잠해진 뒤에만 다음 동작을 받을 수 있도록 잠금 처리합니다.
-        let wheelLocked = false;
-        let unlockTimer = 0;
-        let lastWheelAt = 0;
-        const WHEEL_IDLE_MS = 170;
-
-        function scheduleWheelUnlock() {
-            clearTimeout(unlockTimer);
-            unlockTimer = setTimeout(() => {
-                if (animating) {
-                    scheduleWheelUnlock();
-                    return;
-                }
-                const idleFor = performance.now() - lastWheelAt;
-                if (idleFor < WHEEL_IDLE_MS) {
-                    scheduleWheelUnlock();
-                    return;
-                }
-                wheelLocked = false;
-            }, WHEEL_IDLE_MS);
-        }
-
-        // 섹션 목록과 위치를 휠 이벤트마다 다시 조회하면, 입력이 빠르게 연속될 때
-        // getBoundingClientRect()/offsetParent가 반복 실행되어 스타일/레이아웃 계산을 유발할 수 있습니다.
-        // 페이지 레이아웃이 바뀔 때만 캐시를 무효화하고, 다음 프레임에서 한 번 갱신합니다.
-        let sectionCache = { list: [], tops: [], dirty: true };
-        let sectionCacheRaf = 0;
-
-        function refreshSectionCache() {
-            const list = Array.from(document.querySelectorAll('#main .page-section, #main .project-detail-spacer'))
-                .filter((el) => el.offsetParent !== null && el.getBoundingClientRect().height > 0);
-            const maxY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
-            const tops = list.map((el) => Math.max(0, Math.min(el.getBoundingClientRect().top + window.scrollY, maxY)));
-            sectionCache = { list, tops, dirty: false };
-            return sectionCache;
-        }
-
-        function invalidateSectionCache() {
-            sectionCache.dirty = true;
-            if (sectionCacheRaf) return;
-            sectionCacheRaf = requestAnimationFrame(() => {
-                sectionCacheRaf = 0;
-                if (!animating) refreshSectionCache();
-            });
-        }
-
-        // 초기 위치를 한 번만 계산하고, 크기 변경/콘텐츠 재배치 때만 갱신합니다.
-        refreshSectionCache();
-        window.addEventListener('projectchange', invalidateSectionCache);
-        const mainForSectionCache = document.getElementById('main');
-        let sectionResizeObserver = null;
-        if (mainForSectionCache && 'ResizeObserver' in window) {
-            sectionResizeObserver = new ResizeObserver(invalidateSectionCache);
-            sectionResizeObserver.observe(mainForSectionCache);
-            sectionCache.list.forEach((el) => sectionResizeObserver.observe(el));
-        }
-        window.addEventListener('load', invalidateSectionCache, { once: true, passive: true });
-        if (document.fonts && document.fonts.ready) {
-            document.fonts.ready.then(invalidateSectionCache).catch(() => {});
-        }
-
-        function nearestIndex(tops, y) {
-            let idx = 0;
-            let distance = Infinity;
-            tops.forEach((top, i) => {
-                const d = Math.abs(top - y);
-                if (d < distance) { distance = d; idx = i; }
-            });
-            return idx;
-        }
-
-        function animateToIndex(list, tops, index) {
-            if (!list.length) return;
-            targetIndex = Math.max(0, Math.min(list.length - 1, index));
-            const nextY = tops[targetIndex];
-            const currentY = window.scrollY;
-            if (Math.abs(nextY - currentY) < 2) {
-                cancelAnimationFrame(rafId);
-                animating = false;
-                window.scrollTo(0, nextY);
-                scheduleWheelUnlock();
-                return;
-            }
-
-            cancelAnimationFrame(rafId);
-            startY = currentY;
-            endY = nextY;
-            startTime = performance.now();
-            // 반응은 즉시 시작하고, 거리가 멀어도 지나치게 느려지지 않게 제한합니다.
-            duration = Math.max(240, Math.min(340, Math.abs(endY - startY) * 0.34));
-            animating = true;
-
-            const frame = (now) => {
-                const t = Math.min(1, (now - startTime) / duration);
-                // 빠르게 출발하고 도착 직전에 부드럽게 감속
-                const eased = 1 - Math.pow(1 - t, 4);
-                window.scrollTo(0, startY + (endY - startY) * eased);
-                if (t < 1) {
-                    rafId = requestAnimationFrame(frame);
-                } else {
-                    window.scrollTo(0, endY);
-                    animating = false;
-                    targetIndex = -1;
-                    scheduleWheelUnlock();
-                }
-            };
-            rafId = requestAnimationFrame(frame);
-        }
-
-        const handleSectionWheel = (e) => {
-            // 이 핸들러는 데스크톱 커스텀 스크롤이 활성화된 경우에만 등록합니다.
-            // 모바일/모션 감소 환경에 passive:false 리스너를 남겨 브라우저 스크롤을 막지 않습니다.
-            if (e.ctrlKey || Math.abs(e.deltaY) <= Math.abs(e.deltaX) || Math.abs(e.deltaY) < 2) return;
-            if (e.target && e.target.closest('textarea, input, select, [data-native-wheel], .overflow-y-auto, .overflow-auto')) return;
-
-            // 애니메이션/휠 관성이 끝날 때까지 입력을 소비해 추가 섹션 점프를 막습니다.
-            if (wheelLocked) {
-                e.preventDefault();
-                lastWheelAt = performance.now();
-                scheduleWheelUnlock();
-                return;
-            }
-
-            const cached = sectionCache.dirty ? refreshSectionCache() : sectionCache;
-            const list = cached.list;
-            const tops = cached.tops;
-            if (list.length < 2) return;
-            const direction = e.deltaY > 0 ? 1 : -1;
-            const y = window.scrollY;
-
-            // 애니메이션 중에도 휠 방향을 즉시 반영해 목표를 갱신합니다.
-            const baseIndex = animating && targetIndex >= 0 ? targetIndex : nearestIndex(tops, y);
-            let nextIndex = baseIndex + direction;
-
-            // 위로 휠을 돌렸을 때 현재 섹션의 시작점에 아직 도달하지 않았다면
-            // 먼저 현재 섹션의 시작점으로 부드럽게 돌아갑니다.
-            if (!animating && direction < 0) {
-                const near = nearestIndex(tops, y);
-                if (y - tops[near] > 36) nextIndex = near;
-                else nextIndex = near - 1;
-            }
-            // 아래 방향은 다음 섹션으로 즉시 이동
-            nextIndex = Math.max(0, Math.min(list.length - 1, nextIndex));
-            if (nextIndex === baseIndex && !animating) return;
-
-            e.preventDefault();
-            wheelLocked = true;
-            lastWheelAt = performance.now();
-            animateToIndex(list, tops, nextIndex);
-            scheduleWheelUnlock();
-        };
-
-        let wheelListenerAttached = false;
-        function syncWheelMode() {
-            syncScrollSnapMode();
-            const shouldAttach = !reduce.matches && desktopWheel.matches;
-            if (shouldAttach && !wheelListenerAttached) {
-                window.addEventListener('wheel', handleSectionWheel, { passive: false });
-                wheelListenerAttached = true;
-            } else if (!shouldAttach && wheelListenerAttached) {
-                window.removeEventListener('wheel', handleSectionWheel);
-                wheelListenerAttached = false;
-                cancelAnimationFrame(rafId);
-                animating = false;
-                targetIndex = -1;
-                wheelLocked = false;
-                clearTimeout(unlockTimer);
-            }
-        }
-        syncWheelMode();
-        desktopWheel.addEventListener('change', syncWheelMode);
-        reduce.addEventListener('change', syncWheelMode);
-
-        window.addEventListener('keydown', (e) => {
-            if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(e.key)) {
-                cancelAnimationFrame(rafId);
-                animating = false;
-                targetIndex = -1;
-                wheelLocked = false;
-                clearTimeout(unlockTimer);
-            }
-        });
-        window.addEventListener('resize', () => {
-            syncWheelMode();
-            invalidateSectionCache();
-            if (animating) {
-                cancelAnimationFrame(rafId);
-                animating = false;
-                targetIndex = -1;
-                wheelLocked = false;
-                clearTimeout(unlockTimer);
-            }
-        }, { passive: true });
-
-        window.addEventListener('beforeunload', () => {
-            if (sectionCacheRaf) cancelAnimationFrame(sectionCacheRaf);
-            if (sectionResizeObserver) sectionResizeObserver.disconnect();
-            clearTimeout(unlockTimer);
-            cancelAnimationFrame(rafId);
-        }, { once: true });
-    }
 
     /* ---------- 별 섹션 네비 ---------- */
     let observer = null;
@@ -595,7 +355,88 @@
         });
     }
 
+    // One animation handles both section shortcuts and desktop wheel gestures.
+    let jumpFrame = 0, wheelTarget = null;
+    function stopJump() {
+        cancelAnimationFrame(jumpFrame);
+        jumpFrame = 0;
+        wheelTarget = null;
+    }
+    for (const type of ['touchstart','pointerdown','keydown','resize','pagehide']) {
+        window.addEventListener(type, stopJump, {passive:true});
+    }
+    function goToSection(section, wheel = false) {
+        stopJump();
+        const start = window.scrollY;
+        const end = Math.min(document.documentElement.scrollHeight - innerHeight,
+            typeof section === 'number' ? section : start + section.getBoundingClientRect().top);
+        const delta = end - start;
+        if (reduce.matches || Math.abs(delta) < 2) {
+            window.scrollTo({top:end, behavior:'instant'});
+            return;
+        }
+        if (wheel) wheelTarget = end;
+        const duration = wheel ? 640 : Math.min(1900, 1100 + 250 * Math.abs(delta) / innerHeight);
+        const begin = performance.now();
+        function step(now) {
+            const t = Math.min(1, Math.max(0, (now - begin) / duration));
+            window.scrollTo({top:start + delta * (1 - Math.cos(Math.PI*t))/2, behavior:'instant'});
+            jumpFrame = t < 1 ? requestAnimationFrame(step) : 0;
+        }
+        jumpFrame = requestAnimationFrame(step);
+    }
+    const desktop = matchMedia('(min-width: 1024px) and (min-height: 560px)');
+    let previousWheel = -Infinity;
+    let previousDirection = 0;
+    function sectionWheel(e) {
+        if (!desktop.matches || reduce.matches || e.ctrlKey || e.metaKey || e.shiftKey ||
+            Math.abs(e.deltaY) <= Math.abs(e.deltaX) || !e.cancelable ||
+            e.target.closest?.('input,textarea,select,[data-native-wheel],.overflow-y-auto,.overflow-auto')) return;
+        if (travelling || root.classList.contains('nav-open')) return;
+        const direction = Math.sign(e.deltaY);
+        const time = performance.now();
+        const continuing = direction === previousDirection && time - previousWheel < 110;
+        previousWheel = time;
+        previousDirection = direction;
+        e.preventDefault();
+        if (continuing && jumpFrame) return;
+        const y = window.scrollY;
+        const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
+        const stops = [0];
+        for (const section of sections) {
+            const r = section.getBoundingClientRect();
+            const top = Math.max(0,Math.round(y + r.top));
+            stops.push(Math.min(max,top));
+            // Oversized sections need intermediate stops so no paragraph is skipped.
+            const overflow = Math.round(r.height - innerHeight);
+            if (overflow > 80) {
+                const count = Math.ceil(overflow / (innerHeight * .8));
+                for (let i=1; i<=count; i++) stops.push(Math.min(max,top + overflow*i/count));
+            }
+        }
+        if (max - stops[stops.length-1] > 4) stops.push(max);
+        const target = (direction > 0 ? stops : stops.reverse()).find(v => direction*(v-y)>4);
+
+        if (jumpFrame && target === wheelTarget) return;
+        if (target !== undefined) goToSection(target,true);
+        else stopJump();
+    }
+
+    function syncWheel() {
+        window.removeEventListener('wheel',sectionWheel);
+        if (desktop.matches && !reduce.matches) window.addEventListener('wheel',sectionWheel,{passive:false});
+    }
+    desktop.addEventListener('change',syncWheel);
+    reduce.addEventListener('change',syncWheel);
+    syncWheel();
+    const sectionNames = {
+        'section-main':'첫 화면', 'section-more':'포트폴리오 소개',
+        'section-showcase':'해비치 · 바이헤이데이', 'showcase-03':'쿠팡플레이 · 광주요',
+        'showcase-05':'아르카나 · 인디박스','section-preview':'사이트 미리보기',
+        'section-reflections':'프로젝트 제작 소감','section-coverletter':'자기소개서'
+    };
     function buildSectionNav() {
+        stopJump();
         rebuildQueued = false;
 
         let nav = document.getElementById('sectionNav');
@@ -616,10 +457,12 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'section-star';
-            btn.setAttribute('aria-label', (i + 1) + '번째 섹션으로 이동');
+            const name = sectionNames[sec.id] || (sec.id.endsWith('-overview') ? '프로젝트 소개' : '주요 기능과 개발 과정');
+            btn.setAttribute('aria-label', name + ' 이동');
+            btn.dataset.name = name;
             btn.appendChild(span('section-star-shape'));
             btn.addEventListener('click', () => {
-                sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                goToSection(sec);
             });
             nav.appendChild(btn);
             return btn;
@@ -651,7 +494,7 @@
     /* ---------- 배경의 별처럼: 네 행성이 화면 가장자리를 따라 중심 기준 시계 방향(오른쪽 방향)으로 공전 ---------- */
     const BASE_OMEGA = Math.PI * 2 / 85;   // 기준 속도 (약 85초에 한 바퀴)
     const SPEED_BIAS = 0.2;                // 오른쪽 끝 = 1.2배, 왼쪽 끝 = 0.8배 (차이 1.5배)
-    const N = 12;                           // 궤도 모양: 위쪽에 모인 납작한 둥근 사각형
+    const N = 30;                           // 궤도 모양: 위쪽에 모인 납작한 둥근 사각형
     const deg = (v) => v * Math.PI / 180;
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
@@ -706,16 +549,16 @@
         orbitRaf = requestAnimationFrame(orbitFrame);
     }
 
-    function orbitFrame(t) {
+    function orbitFrame(t, initial = false) {
         orbitRaf = 0;
         if (document.hidden || compact.matches) { lastT = 0; return; }
         // 화면 전환 오버레이가 활성화되면 RAF 루프를 완전히 멈춥니다.
         // reset()/playArrival() 종료 시 조건을 확인해 다시 예약합니다.
         const transitionClasses = root.classList;
-        if (transitionClasses.contains('planet-travel') ||
+        if (!initial && (transitionClasses.contains('planet-travel') ||
             transitionClasses.contains('planet-cover') ||
             transitionClasses.contains('planet-arriving') ||
-            transitionClasses.contains('planet-reveal')) {
+            transitionClasses.contains('planet-reveal'))) {
             lastT = 0;
             return;
         }
@@ -733,9 +576,10 @@
         const vh = window.innerHeight;
         const fs = cache.fs;
         // 궤도: 화면 화면 중앙 기준 큰 둥근 사각형 (위쪽은 오른쪽으로, 아래쪽은 왼쪽으로 돕니다)
-        const rx = vw / 2 - 3.5 * fs;
+        const rail = sections.length > 1 ? 48 : 0;
+        const rx = (vw - rail) / 2 - 3.7 * fs;
         const ry = vh / 2 - 3.45 * fs;      // 위쪽 줄이 화면 맨 위에 바짝 붙도록
-        const cx = vw / 2;
+        const cx = (vw - rail) / 2;
         const cy = vh / 2;                 // 화면 중앙 기준으로 한 바퀴
         const geo = {};
         MENU.forEach((item) => {
@@ -783,7 +627,7 @@
             const key = item.key;
             const up = g.y > vh * 0.6;
             const half = (cache.lw[key] || 0) / 2 + 12;
-            const lx = Math.round(Math.min(Math.max(g.x, half), vw - half) - g.x);
+            const lx = Math.round(Math.min(Math.max(g.x, half), vw - rail - half) - g.x);
             const st = labelState[key] || (labelState[key] = { up: null, lx: null });
             if (st.up !== up) { st.up = up; g.el.classList.toggle('is-up', up); }
             if (st.lx !== lx) { st.lx = lx; g.el.style.setProperty('--lx', lx + 'px'); }
@@ -828,7 +672,7 @@
         sheet.addEventListener('click', (e) => {
             const a = e.target.closest('a');
             if (!a) { setOpen(false); return; }
-            if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); setOpen(false); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+            if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); setOpen(false); window.scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' }); }
         });
         document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
         window.addEventListener('resize', () => { if (window.innerWidth > 767) setOpen(false); });
@@ -838,86 +682,9 @@
         document.body.appendChild(btn);
     }
 
-    /* ---------- 맨 끝에서 더 스크롤하면 살짝 당겨졌다가 돌아오는 느낌 ---------- */
-    function setupBounce() {
-        const main = document.getElementById('main');
-        if (!main || reduce.matches) return;
-        const MAX = 64;                       // 최대로 당겨지는 거리(px)
-        // 배경(별 캔버스·은하·격자)도 함께 움직입니다. 멀리 있는 배경이라 조금 덜 움직여 깊이감을 줍니다.
-        const bgEls = Array.from(document.querySelectorAll('#stars, .galaxy-bg, .grid-bg'));
-        let raw = 0;                          // 누적 입력
-        let shown = 0;
-        let timer = 0;
-        let touchY = null;
-
-        const atBottom = () => window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2;
-        const atTop = () => window.scrollY <= 0;
-
-        function setAll(transition, v) {
-            const wc = v ? 'transform' : '';
-            main.style.willChange = wc;
-            bgEls.forEach((el) => { el.style.willChange = wc; });
-            main.style.transition = transition;
-            main.style.transform = v ? `translate3d(0, ${v.toFixed(1)}px, 0)` : '';
-            bgEls.forEach((el) => {
-                el.style.transition = transition;
-                el.style.transform = v ? `translate3d(0, ${(v * 0.6).toFixed(1)}px, 0)` : '';
-            });
-        }
-        function apply(v) {
-            shown = v;
-            setAll('none', v);
-        }
-        function release() {
-            raw = 0;
-            if (!shown) return;
-            // 살짝 넘쳤다가 돌아오는 탄성
-            setAll('transform .7s cubic-bezier(.34, 1.56, .64, 1)', 0);
-            shown = 0;
-        }
-        function pull(dir, amount) {
-            // dir: +1 = 아래로 더 내리려는 중(위로 당겨짐), -1 = 위로 더 올리려는 중(아래로 당겨짐)
-            raw = Math.max(0, raw + amount);
-            const v = MAX * (1 - Math.exp(-raw / (MAX * 2.4)));
-            apply(-dir * v);
-        }
-
-        window.addEventListener('wheel', (e) => {
-            if (travelling || e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
-            const dir = e.deltaY > 0 ? 1 : -1;
-            if ((dir > 0 && atBottom()) || (dir < 0 && atTop())) {
-                if (shown && Math.sign(shown) === dir) { /* 같은 방향으로 계속 당김 */ }
-                pull(dir, Math.abs(e.deltaY) * 0.6);
-                clearTimeout(timer);
-                timer = setTimeout(release, 110);
-            } else if (shown) {
-                clearTimeout(timer);
-                release();
-            }
-        }, { passive: true });
-
-        window.addEventListener('touchstart', (e) => { touchY = e.touches[0].clientY; raw = 0; }, { passive: true });
-        window.addEventListener('touchmove', (e) => {
-            if (travelling || touchY === null) return;
-            const y = e.touches[0].clientY;
-            const dy = touchY - y;                 // + = 손가락을 위로 (아래로 스크롤)
-            touchY = y;
-            const dir = dy > 0 ? 1 : -1;
-            if ((dir > 0 && atBottom()) || (dir < 0 && atTop())) {
-                pull(dir, Math.abs(dy) * 0.9);
-            } else if (shown) {
-                release();
-            }
-        }, { passive: true });
-        const end = () => { touchY = null; release(); };
-        window.addEventListener('touchend', end, { passive: true });
-        window.addEventListener('touchcancel', end, { passive: true });
-    }
-
     function init() {
         buildPlanets();
-        setupBounce();
-        setupSmoothSectionWheel();
+
         buildBurger();
         setupOrbit();
         buildSectionNav();
@@ -928,7 +695,11 @@
             watch.observe(el, { attributes: true, attributeFilter: ['class'] });
         });
 
-        if (root.classList.contains('planet-arriving')) playArrival();
+        if (root.classList.contains('planet-arriving')) {
+            cancelAnimationFrame(orbitRaf);
+            orbitFrame(performance.now(), true);
+            playArrival();
+        }
     }
 
     if (document.readyState === 'loading') {
