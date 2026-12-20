@@ -1,5 +1,5 @@
-// ===== 모서리 행성 메뉴 + 오른쪽 별 섹션 네비 + 행성 비행 전환 (모든 페이지 공통) =====
-// 행성: 목성(메인 로고) / 천왕성(프로젝트 소개) / 수성(소감&자소서) / 토성(문의하기)
+// 행성 메뉴와 섹션 이동
+// 행성: 목성(메인), 토성(프로젝트), 천왕성(자소서), 수성(문의)
 // - 지금 보고 있는 페이지의 행성은 왼쪽 위 모서리에서 불이 켜진 채로, 나머지는 어둡게 다른 모서리에 걸쳐 있습니다.
 // - 클릭하면 행성이 화면 주위를 한 바퀴 돌며 다가와 화면 전체로 확대된 뒤 페이지가 넘어갑니다.
 // - 도착한 페이지에서는 확대된 행성이 왼쪽 위 모서리로 물러나며 본문이 나타납니다.
@@ -7,10 +7,46 @@
     const IMG_DIR = './images/planets/';
     // 행성 크기: 메인 > 프로젝트 소개 > 자소서 > 문의 순서로 점점 작아집니다 (크기는 planets.css의 --d)
     const MENU = [
-        { key: 'main',     cls: 'planet--jupiter', label: '01. 메인',          href: 'index.html',    img: 'jupiter', nat: 1600, ar: 1,      disc: 0.875 },
-        { key: 'projects', cls: 'planet--saturn',  label: '02. 프로젝트 소개', href: 'projects.html', img: 'saturn',  nat: 2400, ar: 2.0339, disc: 0.4167 },
-        { key: 'resume',   cls: 'planet--uranus',  label: '03. 소감 & 자소서', href: 'resume.html',   img: 'uranus',  nat: 1600, ar: 1,      disc: 0.875 },
-        { key: 'contact',  cls: 'planet--mercury', label: '04. 문의하기',      href: 'contact.html',  img: 'mercury', nat: 1600, ar: 1,      disc: 0.875 }
+        {
+            key: 'main',
+            cls: 'planet--jupiter',
+            label: '01. 메인',
+            href: 'index.html',
+            img: 'jupiter',
+            nat: 1600,
+            ar: 1,
+            disc: 0.875
+        },
+        {
+            key: 'projects',
+            cls: 'planet--saturn',
+            label: '02. 프로젝트 소개',
+            href: 'projects.html',
+            img: 'saturn',
+            nat: 2400,
+            ar: 2.0339,
+            disc: 0.4167
+        },
+        {
+            key: 'resume',
+            cls: 'planet--uranus',
+            label: '03. 소감 & 자소서',
+            href: 'resume.html',
+            img: 'uranus',
+            nat: 1600,
+            ar: 1,
+            disc: 0.875
+        },
+        {
+            key: 'contact',
+            cls: 'planet--mercury',
+            label: '04. 문의하기',
+            href: 'contact.html',
+            img: 'mercury',
+            nat: 1600,
+            ar: 1,
+            disc: 0.875
+        }
     ];
     const BY_KEY = Object.fromEntries(MENU.map((m) => [m.key, m]));
 
@@ -20,10 +56,14 @@
     const root = document.documentElement;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
     const file = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-    const current = file === 'projects.html' ? 'projects'
-        : file === 'resume.html' ? 'resume'
-        : file === 'contact.html' ? 'contact'
-        : 'main';
+    const current =
+        file === 'projects.html'
+            ? 'projects'
+            : file === 'resume.html'
+              ? 'resume'
+              : file === 'contact.html'
+                ? 'contact'
+                : 'main';
 
     let travelling = false;
     const planetEls = {};
@@ -50,7 +90,9 @@
         const others = ['tr', 'br', 'bl'];
         const slots = {};
         slots[current] = 'tl';
-        MENU.filter((m) => m.key !== current).forEach((m, i) => { slots[m.key] = others[i]; });
+        MENU.filter((m) => m.key !== current).forEach((m, i) => {
+            slots[m.key] = others[i];
+        });
         return slots;
     }
 
@@ -109,18 +151,17 @@
         document.body.appendChild(nav);
     }
 
-
     /* ---------- 오버레이 만들기 ---------- */
     // 오버레이 이미지는 "화면을 덮는 최종 크기"로 만들어 두고 transform만 바꿉니다.
     function makeFly(item) {
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         const diag = Math.hypot(vw, vh);
-        const coverW = (diag * 1.08) / item.disc;          // 화면을 덮는 데 필요한 가로 크기
+        const coverW = (diag * 1.08) / item.disc; // 화면을 덮는 데 필요한 가로 크기
         // 이미지를 원본 해상도보다 크게 깔면 GPU 메모리만 늘고 화질은 그대로라서, 원본 크기까지만 깔고 나머지는 확대(scale)로 채웁니다.
-        const budget = 1600 * Math.sqrt(item.ar) / Math.min(2, window.devicePixelRatio || 1);
+        const budget = (1600 * Math.sqrt(item.ar)) / Math.min(2, window.devicePixelRatio || 1);
         const W = Math.min(coverW, item.nat, budget);
-        const F = coverW / W;                              // 최종 확대 배율 (1 이상)
+        const F = coverW / W; // 최종 확대 배율 (1 이상)
         const H = W / item.ar;
 
         const fly = document.createElement('div');
@@ -129,12 +170,12 @@
 
         // 밝은 행성 위에 어두운 행성을 한 장 더 겹치고, 그 투명도만 바꿔 "어두움 → 밝음"을 표현합니다.
         // (프레임마다 CSS filter를 바꾸면 큰 이미지를 매번 다시 그려서 렉이 걸립니다.)
-        const img = document.createElement('div');           // 이동/확대는 이 래퍼에만 적용
+        const img = document.createElement('div'); // 이동/확대는 이 래퍼에만 적용
         img.className = 'fly-wrap';
         img.style.width = W + 'px';
         img.style.height = H + 'px';
-        img.style.marginLeft = (-W / 2) + 'px';
-        img.style.marginTop = (-H / 2) + 'px';
+        img.style.marginLeft = -W / 2 + 'px';
+        img.style.marginTop = -H / 2 + 'px';
         // 메뉴 hover/focus로 준비한 이미지를 전환에도 재사용해 중복 이미지 디코딩을 줄입니다.
         const lit = planetImagePreloads.get(item.key) || new Image();
         lit.className = 'fly-img';
@@ -188,12 +229,12 @@
     const easeInOut = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
     /* ---------- 화면 주위를 한 바퀴 돌며 다가오기 ---------- */
-    const DARK = 0.82;   // 행성이 다가오며 화면이 어두워지는 정도
+    const DARK = 0.82; // 행성이 다가오며 화면이 어두워지는 정도
     function orbit(fly, img, W, start, vw, vh, duration) {
         return new Promise((resolve) => {
             const s0 = start.width / W;
-            const dx0 = (start.left + start.width / 2) - vw / 2;
-            const dy0 = (start.top + start.height / 2) - vh / 2;
+            const dx0 = start.left + start.width / 2 - vw / 2;
+            const dy0 = start.top + start.height / 2 - vh / 2;
             const r0 = Math.hypot(dx0, dy0) || 1;
             const a0 = Math.atan2(dy0, dx0);
             const t0 = performance.now();
@@ -206,7 +247,7 @@
                 const radius = r0 * (1 - sm(clamp01((p - 0.12) / 0.88)));
                 const z = sm(clamp01((p - 0.3) / 0.7));
                 const scale = s0 * Math.pow(fly._F / s0, Math.pow(z, 1.5));
-                const lit = sm(clamp01((p - 0.15) / 0.7));              // 다가오며 밝아짐
+                const lit = sm(clamp01((p - 0.15) / 0.7)); // 다가오며 밝아짐
                 const x = Math.cos(angle) * radius;
                 const y = Math.sin(angle) * radius;
                 img.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`;
@@ -229,31 +270,46 @@
         const vh = window.innerHeight;
         const r = el.getBoundingClientRect();
         const s1 = r.width / W;
-        const dx = (r.left + r.width / 2) - vw / 2;
-        const dy = (r.top + r.height / 2) - vh / 2;
+        const dx = r.left + r.width / 2 - vw / 2;
+        const dy = r.top + r.height / 2 - vh / 2;
 
-        const a = img.animate([
-            { transform: `translate3d(0px, 0px, 0) scale(${fly._F})` },
-            { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${s1})` }
-        ], { duration: 1250, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' });
+        const a = img.animate(
+            [
+                { transform: `translate3d(0px, 0px, 0) scale(${fly._F})` },
+                { transform: `translate3d(${dx}px, ${dy}px, 0) scale(${s1})` }
+            ],
+            { duration: 1250, easing: 'cubic-bezier(.5,0,.15,1)', fill: 'forwards' }
+        );
         // 멀어지며 현재 페이지 행성은 밝게, 나머지는 어둡게 자리 잡습니다.
-        setTimeout(() => root.classList.remove('planet-cover'), 180);   // 화면이 밝아지기 시작하면 별 그리기 재개
+        setTimeout(() => root.classList.remove('planet-cover'), 180); // 화면이 밝아지기 시작하면 별 그리기 재개
         fly._dark.style.opacity = '0';
-        fly._dark.animate([{ opacity: 0 }, { opacity: lit ? 0 : 1 }], { duration: 1250, easing: 'ease-in', fill: 'forwards' });
+        fly._dark.animate([{ opacity: 0 }, { opacity: lit ? 0 : 1 }], {
+            duration: 1250,
+            easing: 'ease-in',
+            fill: 'forwards'
+        });
 
         // 행성이 멀어지는 동안 화면이 다시 밝아집니다.
-        fly._dim.animate([
-            { opacity: DARK },
-            { opacity: 0 }
-        ], { duration: 420, easing: 'cubic-bezier(.1,.7,.3,1)', fill: 'forwards' });
+        fly._dim.animate([{ opacity: DARK }, { opacity: 0 }], {
+            duration: 420,
+            easing: 'cubic-bezier(.1,.7,.3,1)',
+            fill: 'forwards'
+        });
 
-        return a.finished.catch(() => {}).then(() => {
-            el.classList.remove('is-arriving', 'is-flying');
-            return new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
-        }).then(() => {
-            const fade = fly.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 180, fill: 'forwards' });
-            return fade.finished.catch(() => {});
-        }).then(() => fly.remove());
+        return a.finished
+            .catch(() => {})
+            .then(() => {
+                el.classList.remove('is-arriving', 'is-flying');
+                return new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
+            })
+            .then(() => {
+                const fade = fly.animate([{ opacity: 1 }, { opacity: 0 }], {
+                    duration: 180,
+                    fill: 'forwards'
+                });
+                return fade.finished.catch(() => {});
+            })
+            .then(() => fly.remove());
     }
 
     /* ---------- 클릭 ---------- */
@@ -270,8 +326,10 @@
         }
 
         if (reduce.matches) {
-            if (item.href) { location.href = item.href; }
-            else if (typeof window.openContactModal === 'function') { window.openContactModal(); }
+            if (item.href) {
+                location.href = item.href;
+            }
+
             return;
         }
 
@@ -286,28 +344,30 @@
         await orbit(fly, img, W, start, vw, vh, 2500);
 
         if (item.href) {
-            try { sessionStorage.setItem('planetArrive', item.key); } catch (_) {}
+            try {
+                sessionStorage.setItem('planetArrive', item.key);
+            } catch (_) {}
             location.href = item.href;
             // 이동이 오래 걸려도 화면은 행성으로 가득 찬 채 유지됩니다.
-        } else {
-            if (typeof window.openContactModal === 'function') window.openContactModal();
-            root.classList.remove('planet-travel');
-            await settle(fly, img, W, el, false);
-            reset();
         }
     }
 
     function reset() {
         travelling = false;
         root.classList.remove('planet-travel', 'planet-arriving', 'planet-reveal', 'planet-cover');
-        document.querySelectorAll('.planet.is-flying, .planet.is-arriving').forEach((p) => p.classList.remove('is-flying', 'is-arriving'));
+        document
+            .querySelectorAll('.planet.is-flying, .planet.is-arriving')
+            .forEach((p) => p.classList.remove('is-flying', 'is-arriving'));
         document.querySelectorAll('.planet-fly').forEach((f) => f.remove());
         scheduleOrbitFrame();
     }
 
     async function playArrival() {
         let key = null;
-        try { key = sessionStorage.getItem('planetArrive'); sessionStorage.removeItem('planetArrive'); } catch (_) {}
+        try {
+            key = sessionStorage.getItem('planetArrive');
+            sessionStorage.removeItem('planetArrive');
+        } catch (_) {}
         const item = key && BY_KEY[key];
         const el = item && planetEls[item.key];
         if (!item || !el || reduce.matches) {
@@ -322,7 +382,7 @@
         fly._dim.style.opacity = DARK;
         await whenReady(img, 650);
         // 외부 미리보기와 폰트를 기다리지 않고 행성이 준비되면 바로 전환합니다.
-        await new Promise(resolve => requestAnimationFrame(resolve));
+        await new Promise((resolve) => requestAnimationFrame(resolve));
         // 본문이 행성 뒤에서 천천히 나타나도록
         root.classList.add('planet-reveal');
         root.classList.remove('planet-arriving');
@@ -333,7 +393,9 @@
     }
 
     // 뒤로가기(bfcache)로 돌아왔을 때 전환 상태를 깨끗이 되돌립니다.
-    window.addEventListener('pageshow', (e) => { if (e.persisted) reset(); });
+    window.addEventListener('pageshow', (e) => {
+        if (e.persisted) reset();
+    });
 
     /* ---------- 별 섹션 네비 ---------- */
     let observer = null;
@@ -342,8 +404,9 @@
     let rebuildQueued = false;
 
     function visibleSections() {
-        return Array.from(document.querySelectorAll('#main .page-section, #main .project-detail-spacer'))
-            .filter((el) => el.offsetParent !== null);
+        return Array.from(
+            document.querySelectorAll('#main .page-section, #main .project-detail-spacer')
+        ).filter((el) => el.offsetParent !== null);
     }
 
     function setActive(index) {
@@ -356,31 +419,34 @@
     }
 
     // One animation handles both section shortcuts and desktop wheel gestures.
-    let jumpFrame = 0, wheelTarget = null;
+    let jumpFrame = 0,
+        wheelTarget = null;
     function stopJump() {
         cancelAnimationFrame(jumpFrame);
         jumpFrame = 0;
         wheelTarget = null;
     }
-    for (const type of ['touchstart','pointerdown','keydown','resize','pagehide']) {
-        window.addEventListener(type, stopJump, {passive:true});
+    for (const type of ['touchstart', 'pointerdown', 'keydown', 'resize', 'pagehide']) {
+        window.addEventListener(type, stopJump, { passive: true });
     }
     function goToSection(section, wheel = false) {
         stopJump();
         const start = window.scrollY;
-        const end = Math.min(document.documentElement.scrollHeight - innerHeight,
-            typeof section === 'number' ? section : start + section.getBoundingClientRect().top);
+        const end = Math.min(
+            document.documentElement.scrollHeight - innerHeight,
+            typeof section === 'number' ? section : start + section.getBoundingClientRect().top
+        );
         const delta = end - start;
         if (reduce.matches || Math.abs(delta) < 2) {
-            window.scrollTo({top:end, behavior:'instant'});
+            window.scrollTo({ top: end, behavior: 'instant' });
             return;
         }
         if (wheel) wheelTarget = end;
-        const duration = wheel ? 640 : Math.min(1900, 1100 + 250 * Math.abs(delta) / innerHeight);
+        const duration = wheel ? 640 : Math.min(1900, 1100 + (250 * Math.abs(delta)) / innerHeight);
         const begin = performance.now();
         function step(now) {
             const t = Math.min(1, Math.max(0, (now - begin) / duration));
-            window.scrollTo({top:start + delta * (1 - Math.cos(Math.PI*t))/2, behavior:'instant'});
+            window.scrollTo({ top: start + (delta * (1 - Math.cos(Math.PI * t))) / 2, behavior: 'instant' });
             jumpFrame = t < 1 ? requestAnimationFrame(step) : 0;
         }
         jumpFrame = requestAnimationFrame(step);
@@ -389,9 +455,17 @@
     let previousWheel = -Infinity;
     let previousDirection = 0;
     function sectionWheel(e) {
-        if (!desktop.matches || reduce.matches || e.ctrlKey || e.metaKey || e.shiftKey ||
-            Math.abs(e.deltaY) <= Math.abs(e.deltaX) || !e.cancelable ||
-            e.target.closest?.('input,textarea,select,[data-native-wheel],.overflow-y-auto,.overflow-auto')) return;
+        if (
+            !desktop.matches ||
+            reduce.matches ||
+            e.ctrlKey ||
+            e.metaKey ||
+            e.shiftKey ||
+            Math.abs(e.deltaY) <= Math.abs(e.deltaX) ||
+            !e.cancelable ||
+            e.target.closest?.('input,textarea,select,[data-native-wheel],.overflow-y-auto,.overflow-auto')
+        )
+            return;
         if (travelling || root.classList.contains('nav-open')) return;
         const direction = Math.sign(e.deltaY);
         const time = performance.now();
@@ -405,35 +479,40 @@
         const stops = [0];
         for (const section of sections) {
             const r = section.getBoundingClientRect();
-            const top = Math.max(0,Math.round(y + r.top));
-            stops.push(Math.min(max,top));
+            const top = Math.max(0, Math.round(y + r.top));
+            stops.push(Math.min(max, top));
             // Oversized sections need intermediate stops so no paragraph is skipped.
             const overflow = Math.round(r.height - innerHeight);
             if (overflow > 80) {
-                const count = Math.ceil(overflow / (innerHeight * .8));
-                for (let i=1; i<=count; i++) stops.push(Math.min(max,top + overflow*i/count));
+                const count = Math.ceil(overflow / (innerHeight * 0.8));
+                for (let i = 1; i <= count; i++) stops.push(Math.min(max, top + (overflow * i) / count));
             }
         }
-        if (max - stops[stops.length-1] > 4) stops.push(max);
-        const target = (direction > 0 ? stops : stops.reverse()).find(v => direction*(v-y)>4);
+        if (max - stops[stops.length - 1] > 4) stops.push(max);
+        const target = (direction > 0 ? stops : stops.reverse()).find((v) => direction * (v - y) > 4);
 
         if (jumpFrame && target === wheelTarget) return;
-        if (target !== undefined) goToSection(target,true);
+        if (target !== undefined) goToSection(target, true);
         else stopJump();
     }
 
     function syncWheel() {
-        window.removeEventListener('wheel',sectionWheel);
-        if (desktop.matches && !reduce.matches) window.addEventListener('wheel',sectionWheel,{passive:false});
+        window.removeEventListener('wheel', sectionWheel);
+        if (desktop.matches && !reduce.matches)
+            window.addEventListener('wheel', sectionWheel, { passive: false });
     }
-    desktop.addEventListener('change',syncWheel);
-    reduce.addEventListener('change',syncWheel);
+    desktop.addEventListener('change', syncWheel);
+    reduce.addEventListener('change', syncWheel);
     syncWheel();
     const sectionNames = {
-        'section-main':'첫 화면', 'section-more':'포트폴리오 소개',
-        'section-showcase':'해비치 · 바이헤이데이', 'showcase-03':'쿠팡플레이 · 광주요',
-        'showcase-05':'아르카나 · 인디박스','section-preview':'사이트 미리보기',
-        'section-reflections':'프로젝트 제작 소감','section-coverletter':'자기소개서'
+        'section-main': '첫 화면',
+        'section-more': '포트폴리오 소개',
+        'section-showcase': '해비치 · 바이헤이데이',
+        'showcase-03': '쿠팡플레이 · 광주요',
+        'showcase-05': '아르카나 · 인디박스',
+        'section-preview': '사이트 미리보기',
+        'section-reflections': '프로젝트 제작 소감',
+        'section-coverletter': '자기소개서'
     };
     function buildSectionNav() {
         stopJump();
@@ -457,7 +536,9 @@
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'section-star';
-            const name = sectionNames[sec.id] || (sec.id.endsWith('-overview') ? '프로젝트 소개' : '주요 기능과 개발 과정');
+            const name =
+                sectionNames[sec.id] ||
+                (sec.id.endsWith('-overview') ? '프로젝트 소개' : '주요 기능과 개발 과정');
             btn.setAttribute('aria-label', name + ' 이동');
             btn.dataset.name = name;
             btn.appendChild(span('section-star-shape'));
@@ -476,11 +557,14 @@
         });
         setActive(initial < 0 ? 0 : initial);
 
-        observer = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) setActive(sections.indexOf(entry.target));
-            });
-        }, { rootMargin: '-45% 0px -45% 0px' });
+        observer = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) setActive(sections.indexOf(entry.target));
+                });
+            },
+            { rootMargin: '-45% 0px -45% 0px' }
+        );
         sections.forEach((sec) => observer.observe(sec));
     }
 
@@ -490,48 +574,59 @@
         requestAnimationFrame(buildSectionNav);
     }
 
-
     /* ---------- 배경의 별처럼: 네 행성이 화면 가장자리를 따라 중심 기준 시계 방향(오른쪽 방향)으로 공전 ---------- */
-    const BASE_OMEGA = Math.PI * 2 / 85;   // 기준 속도 (약 85초에 한 바퀴)
-    const SPEED_BIAS = 0.2;                // 오른쪽 끝 = 1.2배, 왼쪽 끝 = 0.8배 (차이 1.5배)
-    const N = 30;                           // 궤도 모양: 위쪽에 모인 납작한 둥근 사각형
-    const deg = (v) => v * Math.PI / 180;
+    const BASE_OMEGA = (Math.PI * 2) / 85; // 기준 속도 (약 85초에 한 바퀴)
+    const SPEED_BIAS = 0.2; // 오른쪽 끝 = 1.2배, 왼쪽 끝 = 0.8배 (차이 1.5배)
+    const N = 30; // 궤도 모양: 위쪽에 모인 납작한 둥근 사각형
+    const deg = (v) => (v * Math.PI) / 180;
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
     const HOME = [deg(188), deg(243), deg(297), deg(352)];
     let orbitFrozen = root.classList.contains('planet-arriving');
-    let amp = orbitFrozen ? 0 : 1;         // 둥둥 흔들림 세기 (도착 안착 중에는 0)
+    let amp = orbitFrozen ? 0 : 1; // 둥둥 흔들림 세기 (도착 안착 중에는 0)
     let lastT = 0;
     let orbitRaf = 0;
     const theta = {};
-    let ring = [];                         // 궤도 순서(앞사람 = 다음 항목)
+    let ring = []; // 궤도 순서(앞사람 = 다음 항목)
     const wobble = {};
 
     function setupOrbit() {
         // 현재 페이지 행성은 "위 왼쪽" 자리에서 불이 켜진 채 시작합니다.
         const rest = MENU.map((m) => m.key).filter((k) => k !== current);
         const order = [rest[0], current, rest[1], rest[2]];
-        order.forEach((k, i) => { theta[k] = HOME[i]; });
+        order.forEach((k, i) => {
+            theta[k] = HOME[i];
+        });
         ring = order;
         MENU.forEach((m, i) => {
             wobble[m.key] = {
-                fx: 0.11 + i * 0.017, fy: 0.15 + i * 0.013,
-                px: i * 1.7, py: i * 2.3 + 1
+                fx: 0.11 + i * 0.017,
+                fy: 0.15 + i * 0.013,
+                px: i * 1.7,
+                py: i * 2.3 + 1
             };
         });
         measure();
-        window.addEventListener('resize', () => { measure(); scheduleOrbitFrame(); }, { passive: true });
+        window.addEventListener(
+            'resize',
+            () => {
+                measure();
+                scheduleOrbitFrame();
+            },
+            { passive: true }
+        );
         if (document.fonts && document.fonts.ready) document.fonts.ready.then(measure);
         window.addEventListener('load', measure, { once: true });
         document.addEventListener('visibilitychange', scheduleOrbitFrame);
-        if (typeof compact.addEventListener === 'function') compact.addEventListener('change', scheduleOrbitFrame);
+        if (typeof compact.addEventListener === 'function')
+            compact.addEventListener('change', scheduleOrbitFrame);
         scheduleOrbitFrame();
     }
 
     // 크기/글자 크기는 리사이즈 때만 다시 읽습니다 (매 프레임 레이아웃 계산 방지).
     const cache = { fs: 16, w: {}, h: {}, lw: {} };
     const labelState = {};
-    const compact = window.matchMedia('(max-width: 767px)');   // 모바일에서는 행성이 숨겨져 있으므로 계산 생략
+    const compact = window.matchMedia('(max-width: 767px)'); // 모바일에서는 행성이 숨겨져 있으므로 계산 생략
     function measure() {
         cache.fs = parseFloat(getComputedStyle(root).fontSize) || 16;
         MENU.forEach((m) => {
@@ -551,18 +646,24 @@
 
     function orbitFrame(t, initial = false) {
         orbitRaf = 0;
-        if (document.hidden || compact.matches) { lastT = 0; return; }
-        // 화면 전환 오버레이가 활성화되면 RAF 루프를 완전히 멈춥니다.
-        // reset()/playArrival() 종료 시 조건을 확인해 다시 예약합니다.
-        const transitionClasses = root.classList;
-        if (!initial && (transitionClasses.contains('planet-travel') ||
-            transitionClasses.contains('planet-cover') ||
-            transitionClasses.contains('planet-arriving') ||
-            transitionClasses.contains('planet-reveal'))) {
+        if (document.hidden || compact.matches) {
             lastT = 0;
             return;
         }
-        if (lastT && t - lastT < 1000 / 60 - .5) {
+        // 화면 전환 오버레이가 활성화되면 RAF 루프를 완전히 멈춥니다.
+        // reset()/playArrival() 종료 시 조건을 확인해 다시 예약합니다.
+        const transitionClasses = root.classList;
+        if (
+            !initial &&
+            (transitionClasses.contains('planet-travel') ||
+                transitionClasses.contains('planet-cover') ||
+                transitionClasses.contains('planet-arriving') ||
+                transitionClasses.contains('planet-reveal'))
+        ) {
+            lastT = 0;
+            return;
+        }
+        if (lastT && t - lastT < 1000 / 60 - 0.5) {
             scheduleOrbitFrame();
             return;
         }
@@ -578,9 +679,9 @@
         // 궤도: 화면 화면 중앙 기준 큰 둥근 사각형 (위쪽은 오른쪽으로, 아래쪽은 왼쪽으로 돕니다)
         const rail = sections.length > 1 ? 48 : 0;
         const rx = (vw - rail) / 2 - 3.7 * fs;
-        const ry = vh / 2 - 3.45 * fs;      // 위쪽 줄이 화면 맨 위에 바짝 붙도록
+        const ry = vh / 2 - 3.45 * fs; // 위쪽 줄이 화면 맨 위에 바짝 붙도록
         const cx = (vw - rail) / 2;
-        const cy = vh / 2;                 // 화면 중앙 기준으로 한 바퀴
+        const cy = vh / 2; // 화면 중앙 기준으로 한 바퀴
         const geo = {};
         MENU.forEach((item) => {
             const el = planetEls[item.key];
@@ -589,11 +690,15 @@
             const h = cache.h[item.key];
             const d = w * item.disc;
             const a = theta[item.key];
-            const ca = Math.cos(a), sa = Math.sin(a);
+            const ca = Math.cos(a),
+                sa = Math.sin(a);
             const k = 1 / Math.pow(Math.pow(Math.abs(ca), N) + Math.pow(Math.abs(sa), N), 1 / N);
             geo[item.key] = {
-                el, w, h, ca,
-                r: Math.max(d / 2, w * 0.42),               // 토성은 고리까지 감안
+                el,
+                w,
+                h,
+                ca,
+                r: Math.max(d / 2, w * 0.42), // 토성은 고리까지 감안
                 x: cx + rx * ca * k,
                 y: cy + ry * sa * k
             };
@@ -608,8 +713,8 @@
             if (moving && !still) {
                 const gap = Math.hypot(ahead.x - me.x, ahead.y - me.y);
                 const rr = me.r + ahead.r;
-                const hard = rr + 2.2 * fs;                  // 이 거리 안에서는 멈춤 (흔들림 여유 포함)
-                const soft = rr + 6 * fs;                    // 이 거리부터 서서히 감속
+                const hard = rr + 2.2 * fs; // 이 거리 안에서는 멈춤 (흔들림 여유 포함)
+                const soft = rr + 6 * fs; // 이 거리부터 서서히 감속
                 const slow = Math.min(1, Math.max(0, (gap - hard) / (soft - hard)));
                 theta[key] += dt * BASE_OMEGA * (1 + SPEED_BIAS * me.ca) * slow;
             }
@@ -619,8 +724,8 @@
             const g = geo[item.key];
             if (!g) return;
             const w8 = wobble[item.key];
-            const bx = Math.sin(tt * w8.fx * 6.283 + w8.px) * 0.38 * fs * amp;   // 좌우 둥둥
-            const by = Math.sin(tt * w8.fy * 6.283 + w8.py) * 0.32 * fs * amp;   // 위아래 둥둥
+            const bx = Math.sin(tt * w8.fx * 6.283 + w8.px) * 0.38 * fs * amp; // 좌우 둥둥
+            const by = Math.sin(tt * w8.fy * 6.283 + w8.py) * 0.32 * fs * amp; // 위아래 둥둥
             g.el.style.transform = `translate(${(g.x - g.w / 2 + bx).toFixed(1)}px, ${(g.y - g.h / 2 + by).toFixed(1)}px)`;
 
             // 이름표: 행성이 화면 아래쪽에 있으면 위쪽에, 화면 가장자리에서는 안쪽으로 밀어 항상 보이게
@@ -629,8 +734,14 @@
             const half = (cache.lw[key] || 0) / 2 + 12;
             const lx = Math.round(Math.min(Math.max(g.x, half), vw - rail - half) - g.x);
             const st = labelState[key] || (labelState[key] = { up: null, lx: null });
-            if (st.up !== up) { st.up = up; g.el.classList.toggle('is-up', up); }
-            if (st.lx !== lx) { st.lx = lx; g.el.style.setProperty('--lx', lx + 'px'); }
+            if (st.up !== up) {
+                st.up = up;
+                g.el.classList.toggle('is-up', up);
+            }
+            if (st.lx !== lx) {
+                st.lx = lx;
+                g.el.style.setProperty('--lx', lx + 'px');
+            }
         });
         scheduleOrbitFrame();
     }
@@ -671,11 +782,22 @@
         btn.addEventListener('click', () => setOpen(!sheet.classList.contains('is-open')));
         sheet.addEventListener('click', (e) => {
             const a = e.target.closest('a');
-            if (!a) { setOpen(false); return; }
-            if (a.getAttribute('aria-current') === 'page') { e.preventDefault(); setOpen(false); window.scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' }); }
+            if (!a) {
+                setOpen(false);
+                return;
+            }
+            if (a.getAttribute('aria-current') === 'page') {
+                e.preventDefault();
+                setOpen(false);
+                window.scrollTo({ top: 0, behavior: reduce.matches ? 'instant' : 'smooth' });
+            }
         });
-        document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
-        window.addEventListener('resize', () => { if (window.innerWidth > 767) setOpen(false); });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') setOpen(false);
+        });
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 767) setOpen(false);
+        });
         window.addEventListener('pageshow', () => setOpen(false));
 
         document.body.appendChild(sheet);

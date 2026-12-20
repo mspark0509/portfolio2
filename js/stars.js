@@ -15,30 +15,35 @@
     if (!ctx) return;
 
     const TAU = Math.PI * 2;
-    const MAX_DPR = 1;                 // 별은 작고 부드러워서 1배로 제한합니다 (2로 올리면 더 선명, 대신 무거움)
+    const MAX_DPR = 1; // 별은 작고 부드러워서 1배로 제한합니다 (2로 올리면 더 선명, 대신 무거움)
     const MOUSE_RADIUS = 300;
-    const MOUSE_ATTRACT_MS = 30;         // 별이 마우스로 모여드는 속도(ms). 작을수록 더 빠르게 달라붙음
-    const MOUSE_RELEASE_MS = 90;         // 마우스가 떠난 뒤 별이 제자리로 돌아가는 속도(ms)
-    const MOUSE_PULL = true;             // false로 바꾸면 마우스에 별이 붙는 효과를 끕니다
+    const MOUSE_ATTRACT_MS = 30; // 별이 마우스로 모여드는 속도(ms). 작을수록 더 빠르게 달라붙음
+    const MOUSE_RELEASE_MS = 90; // 마우스가 떠난 뒤 별이 제자리로 돌아가는 속도(ms)
+    const MOUSE_PULL = true; // false로 바꾸면 마우스에 별이 붙는 효과를 끕니다
 
     // ── 조절용 값 ──────────────────────────────────────────────
-    const SPIN_PERIOD = 300000;          // 중심 회전 한 바퀴 시간(ms) = 400초 (더 천천히: 값↑)
-    const WARP_GAIN = 1;               // 스크롤 속도 → 별 이동 속도 배율 (워프 강도)
-    const WARP_MAX = 3;                  // 별 이동 속도 상한 (px/ms)
-    const WARP_ATTACK = 90;              // 속도가 붙는 시간(ms)
-    const WARP_RELEASE = 190;            // 속도가 잦아드는 시간(ms)
-    const STREAK_MS = 55;                // 꼬리 길이: 이 시간 동안 이동할 거리만큼
-    const STREAK_MAX = 260;              // 꼬리 최대 길이(px)
-    const WARP_EPS = 0.015;              // 이보다 느리면 정지 상태로 간주
-    const RAW_SMOOTH_MS = 45;            // 프레임마다 들쭉날쭉한 스크롤량을 평균내는 시간(ms) — 워프 떨림 방지
+    const SPIN_PERIOD = 300000; // 중심 회전 한 바퀴 시간(ms) = 400초 (더 천천히: 값↑)
+    const WARP_GAIN = 1; // 스크롤 속도 → 별 이동 속도 배율 (워프 강도)
+    const WARP_MAX = 3; // 별 이동 속도 상한 (px/ms)
+    const WARP_ATTACK = 90; // 속도가 붙는 시간(ms)
+    const WARP_RELEASE = 190; // 속도가 잦아드는 시간(ms)
+    const STREAK_MS = 55; // 꼬리 길이: 이 시간 동안 이동할 거리만큼
+    const STREAK_MAX = 260; // 꼬리 최대 길이(px)
+    const WARP_EPS = 0.015; // 이보다 느리면 정지 상태로 간주
+    const RAW_SMOOTH_MS = 45; // 프레임마다 들쭉날쭉한 스크롤량을 평균내는 시간(ms) — 워프 떨림 방지
     // ──────────────────────────────────────────────────────────
 
     const SPIN_SPEED = TAU / SPIN_PERIOD; // rad/ms
 
     const PALETTE = [
-        '225,232,248', '225,232,248', '225,232,248', '225,232,248',
-        '200,190,255', '200,190,255',
-        '170,200,255', '170,200,255',
+        '225,232,248',
+        '225,232,248',
+        '225,232,248',
+        '225,232,248',
+        '200,190,255',
+        '200,190,255',
+        '170,200,255',
+        '170,200,255',
         '255,214,236',
         '255,238,208'
     ];
@@ -47,8 +52,12 @@
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
     let stars = [];
-    let W = 0, H = 0, cx = 0, cy = 0;
-    let R = 0, L = 0;                    // 별밭(정사각형)의 반변 / 한 변. 화면 대각선 반경 이상
+    let W = 0,
+        H = 0,
+        cx = 0,
+        cy = 0;
+    let R = 0,
+        L = 0; // 별밭(정사각형)의 반변 / 한 변. 화면 대각선 반경 이상
     let dpr = 1;
     let raf = 0;
     let skip = 0;
@@ -58,13 +67,13 @@
     const MIN_RENDER_INTERVAL = 1000 / 30; // 고주사율 화면에서도 별 캔버스는 최대 30fps로 렌더링
     let lastScrollTs = lastTs;
     let lastScrollY = window.scrollY || 0;
-    let warpV = 0;                       // 현재 별 이동 속도(px/ms, 화면 y 기준: 음수 = 위로)
-    let rawV = 0;                        // 스크롤에서 측정한 속도(평균 낸 값)
+    let warpV = 0; // 현재 별 이동 속도(px/ms, 화면 y 기준: 음수 = 위로)
+    let rawV = 0; // 스크롤에서 측정한 속도(평균 낸 값)
     const mouse = { x: -9999, y: -9999, active: false };
 
     // ===== 스프라이트 (미리 그려 두는 작은 이미지) =====
-    const dotCache = new Map();          // 색 × 반지름(0.2px 단위) → 별 점
-    const colorCache = new Map();        // 색 → 후광 / 꼬리(아래로, 위로)
+    const dotCache = new Map(); // 색 × 반지름(0.2px 단위) → 별 점
+    const colorCache = new Map(); // 색 → 후광 / 꼬리(아래로, 위로)
 
     function newCanvas(w, h) {
         const c = document.createElement('canvas');
@@ -134,16 +143,14 @@
     }
 
     function makeStar(big) {
-        const r = big
-            ? 2 + Math.random() * 1.0
-            : 0.4 + Math.random() * 1.4;
+        const r = big ? 2 + Math.random() * 1.0 : 0.4 + Math.random() * 1.4;
         const c = pickColor();
         return {
             // 별밭 좌표 (화면 중심 기준). 회전하는 별밭 위에 놓이고, 사각 별밭 가장자리에서 반대편으로 이어집니다.
             fx: (Math.random() * 2 - 1) * R,
             fy: (Math.random() * 2 - 1) * R,
             r,
-            depth: 0.35 + r * 0.55,      // 큰 별 = 가까운 별 = 더 빠르게
+            depth: 0.35 + r * 0.55, // 큰 별 = 가까운 별 = 더 빠르게
             a: big ? 0.8 + Math.random() * 0.2 : 0.3 + Math.random() * 0.55,
             phase: Math.random() * TAU,
             tw: 0.0006 + Math.random() * 0.0016,
@@ -152,12 +159,17 @@
             cs: colorSprites(c),
             big,
             spark: big && Math.random() < 0.5,
-            mx: 0, my: 0                 // 마우스에 끌려간 정도
+            mx: 0,
+            my: 0 // 마우스에 끌려간 정도
         };
     }
 
     function resizeStars() {
-        dpr = Math.min(window.devicePixelRatio || 1, MAX_DPR, Math.sqrt(2073600 / (innerWidth * innerHeight)));
+        dpr = Math.min(
+            window.devicePixelRatio || 1,
+            MAX_DPR,
+            Math.sqrt(2073600 / (innerWidth * innerHeight))
+        );
         W = window.innerWidth;
         H = window.innerHeight;
         cx = W / 2;
@@ -174,8 +186,8 @@
 
         // 화면에 보이는 별 수를 기존 기준보다 약 300개 줄입니다.
         // 별밭은 화면 바깥까지 덮으므로 실제 배열에는 보이는 별보다 더 많이 생성됩니다.
-        const visible = Math.max(120, Math.min(W < 768 ? 210 : 480, Math.floor(W * H / 1450)));
-        const count = Math.min(2400, Math.ceil(visible * (L * L) / (W * H)));
+        const visible = Math.max(120, Math.min(W < 768 ? 210 : 480, Math.floor((W * H) / 1450)));
+        const count = Math.min(2400, Math.ceil((visible * (L * L)) / (W * H)));
         const bigCount = Math.max(3, Math.round(count * 0.005));
 
         dotCache.clear();
@@ -195,9 +207,9 @@
 
         const sinR = Math.sin(rot);
         const cosR = Math.cos(rot);
-        const move = vel * Math.min(dt, 50);              // 이번 프레임 이동량(깊이 1 기준)
-        const trail = Math.abs(vel) * STREAK_MS;          // 꼬리 길이(깊이 1 기준)
-        const tailDown = vel < 0;                         // 별이 위로 가면 꼬리는 아래쪽
+        const move = vel * Math.min(dt, 50); // 이번 프레임 이동량(깊이 1 기준)
+        const trail = Math.abs(vel) * STREAK_MS; // 꼬리 길이(깊이 1 기준)
+        const tailDown = vel < 0; // 별이 위로 가면 꼬리는 아래쪽
         // 화면 밖이라도 꼬리가 화면 안으로 뻗는 쪽만 그리고, 반대쪽은 바로 생략
         const padX = 24;
         const tailPad = Math.min(trail * 2, STREAK_MAX);
@@ -217,8 +229,10 @@
                 const d = move * s.depth;
                 s.fx += d * sinR;
                 s.fy += d * cosR;
-                if (s.fx >= R) s.fx -= L; else if (s.fx < -R) s.fx += L;
-                if (s.fy >= R) s.fy -= L; else if (s.fy < -R) s.fy += L;
+                if (s.fx >= R) s.fx -= L;
+                else if (s.fx < -R) s.fx += L;
+                if (s.fy >= R) s.fy -= L;
+                else if (s.fy < -R) s.fy += L;
             }
 
             // 2) 중심 회전을 적용한 화면 좌표
@@ -245,7 +259,7 @@
                         tmy = dy * force;
                     }
                 }
-                const ease = (tmx !== 0 || tmy !== 0) ? easeIn : easeOut;
+                const ease = tmx !== 0 || tmy !== 0 ? easeIn : easeOut;
                 s.mx += (tmx - s.mx) * ease;
                 s.my += (tmy - s.my) * ease;
                 if (!useMouse && Math.abs(s.mx) < 0.01 && Math.abs(s.my) < 0.01) {
@@ -256,9 +270,7 @@
 
             const x = bx + s.mx;
             const y = by + s.my;
-            const pulse = animate
-                ? s.a * (0.85 + 0.15 * Math.sin(ts * s.tw + s.phase))
-                : s.a;
+            const pulse = animate ? s.a * (0.85 + 0.15 * Math.sin(ts * s.tw + s.phase)) : s.a;
 
             if (s.big) {
                 // 후광
@@ -312,8 +324,14 @@
         raf = requestAnimationFrame(frame);
         // 행성 전환으로 화면이 완전히 가려진 동안은 별을 그리지 않고, 전환 중에는 2프레임에 한 번만 그려 부담을 줄입니다.
         const cls = document.documentElement.classList;
-        if (cls.contains('planet-cover') || cls.contains('planet-arriving')) { lastTs = ts; return; }
-        if (cls.contains('planet-travel') && (skip ^= 1)) { lastTs = ts; return; }
+        if (cls.contains('planet-cover') || cls.contains('planet-arriving')) {
+            lastTs = ts;
+            return;
+        }
+        if (cls.contains('planet-travel') && (skip ^= 1)) {
+            lastTs = ts;
+            return;
+        }
         // 120/144Hz 디스플레이에서 별 배경이 화면 주사율만큼 매번 수천 개를 다시 그리지 않도록
         // 배경 렌더링만 30fps로 제한합니다. 페이지의 실제 스크롤/입력 주사율은 제한하지 않습니다.
         const scrolling = window.scrollY !== lastScrollY || Math.abs(warpV) > WARP_EPS;
@@ -333,7 +351,10 @@
         const speedingUp = Math.abs(target) > Math.abs(warpV) || target * warpV < 0;
         const tau = speedingUp ? WARP_ATTACK : WARP_RELEASE;
         warpV += (target - warpV) * (1 - Math.exp(-Math.min(sdt, 100) / tau));
-        if (Math.abs(warpV) < WARP_EPS && Math.abs(rawV) < WARP_EPS) { warpV = 0; rawV = 0; }
+        if (Math.abs(warpV) < WARP_EPS && Math.abs(rawV) < WARP_EPS) {
+            warpV = 0;
+            rawV = 0;
+        }
         lastScrollY = sy;
         lastScrollTs = ts;
 
@@ -356,20 +377,32 @@
         if (reducedMotion.matches) {
             if (raf) cancelAnimationFrame(raf);
             raf = 0;
-            render(0, 0, 0, 0, false);      // 움직임 없이 정지된 별만 표시
+            render(0, 0, 0, 0, false); // 움직임 없이 정지된 별만 표시
         } else {
             start();
         }
     }
 
     window.addEventListener('resize', scheduleResize, { passive: true });
-    window.addEventListener('pointermove', (event) => {
-        mouse.x = event.clientX;
-        mouse.y = event.clientY;
-        mouse.active = true;
-    }, { passive: true });
-    window.addEventListener('pointerleave', () => { mouse.active = false; }, { passive: true });
-    document.documentElement.addEventListener('mouseleave', () => { mouse.active = false; });
+    window.addEventListener(
+        'pointermove',
+        (event) => {
+            mouse.x = event.clientX;
+            mouse.y = event.clientY;
+            mouse.active = true;
+        },
+        { passive: true }
+    );
+    window.addEventListener(
+        'pointerleave',
+        () => {
+            mouse.active = false;
+        },
+        { passive: true }
+    );
+    document.documentElement.addEventListener('mouseleave', () => {
+        mouse.active = false;
+    });
     document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
             if (raf) cancelAnimationFrame(raf);
@@ -391,8 +424,12 @@
     resizeStars();
     applyMotionPreference();
 
-    window.addEventListener('beforeunload', () => {
-        if (raf) cancelAnimationFrame(raf);
-        clearTimeout(resizeTimer);
-    }, { once: true });
+    window.addEventListener(
+        'beforeunload',
+        () => {
+            if (raf) cancelAnimationFrame(raf);
+            clearTimeout(resizeTimer);
+        },
+        { once: true }
+    );
 })();
