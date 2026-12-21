@@ -28,6 +28,11 @@
     --responsive-preview-image-height: 512px;
     --form-padding: 32px;
     --button-height: 48px;
+    --action-button-height: 48px;
+    --action-button-padding-x: 20px;
+    --action-button-padding-y: 12px;
+    --action-button-gap: 8px;
+    --action-button-touch-target: 44px;
     --radius-card: 16px;
     --radius-control: 12px;
     --radius-field: 8px;
@@ -103,7 +108,7 @@
     --responsive-heading-contact-leading: var(--mp-display-contact-line-height);
     --responsive-nav-target: 48px;
 }
-@media (min-width: 768px) and (max-width: 1023.98px) {
+@media (min-width: 768px) and (max-width: 1279.98px) {
     :root {
         --responsive-content-width: 592px;
         --grid-gutter: 24px;
@@ -178,6 +183,10 @@
         --component-detail-gap: 12px;
         --responsive-card-padding: 20px;
         --project-body-gap: 14px;
+        --action-button-height: 40px;
+        --action-button-padding-x: 12px;
+        --action-button-padding-y: 8px;
+        --action-button-gap: 6px;
         --responsive-card-media-height: 184px;
         --responsive-preview-image-height: 196px;
         --form-padding: 24px;
@@ -352,14 +361,14 @@ html { font-size: 16px; }
 #main #contactForm button { width: 100%; }
 #main #contactForm > :not(:first-child) { margin-top: 16px; }
 .planet-label, .nav-sheet { font-size: var(--mp-label-nav-size); line-height: var(--mp-label-nav-line-height); }
-@media (min-width: 1024px) and (max-width: 1369.98px) {
+@media (min-width: 1280px) and (max-width: 1369.98px) {
     /* At intermediate PC widths, protect text density rather than force 4 tiny cards. */
     #main #section-more .grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
     #main .intro-grid { gap: 32px; }
     #main .intro-code { padding: 18px; }
     #main #section-contact > .grid { gap: 32px; }
 }
-@media (max-width: 1023.98px) {
+@media (max-width: 1279.98px) {
     #main .intro-grid { grid-template-columns: minmax(0,1fr); gap: 40px; }
     #main .intro-name { font-size: var(--mp-display-name-size); line-height: var(--mp-display-name-line-height); letter-spacing: var(--mp-display-name-tracking); }
     #main .intro-kicker, #main .intro-name, #main .intro-desc { margin-bottom: 24px; }
@@ -437,8 +446,7 @@ html.show-layout-grid #main::after {
     .nav-sheet a { font-size: var(--mp-heading-section-size); line-height: var(--mp-heading-section-line-height); min-height: 68px; }
 }
 
-/* Mobile density refinement — Figma Mobile mode, 390px reference.
-   Only mobile: lighten type hierarchy and retain the full content + touch sizes. */
+/* Mobile density: retain readable hierarchy and 44px controls. */
 @media (max-width: 767.98px) {
     #main .intro-name { font-weight: 700; }
     #main :is(#heading-more, #heading-2, #heading-3, #heading-contact),
@@ -480,3 +488,233 @@ html.show-layout-grid #main::after {
     #main .page-section.space-y-12 .glass-panel .p-6 > .flex,
     #main .page-section.space-y-12 .glass-panel .p-6 > p { margin-bottom: var(--project-body-gap); }
 }
+
+/* Compact mobile Action / Button — geometry follows the Figma responsive mode.
+   Tabs, form fields and hamburger are separate controls; their sizing is unchanged. */
+@media (max-width: 767.98px) {
+    #main :is(.intro-btn, .btn-glow-sm, #direct-site-btn),
+    #main #section-contact .flex.flex-wrap > a,
+    #main #contactForm button,
+    #main [role="tabpanel"] a.mt-6.w-full {
+        position: relative;
+        display: inline-flex;
+        justify-content: center;
+        align-items: center;
+        min-height: var(--action-button-height);
+        padding: var(--action-button-padding-y) var(--action-button-padding-x);
+        gap: var(--action-button-gap);
+        font-size: var(--mp-action-label-size);
+        line-height: var(--mp-action-label-line-height);
+        border-radius: var(--radius-control);
+        max-width: 100%;
+    }
+    #main .page-section.space-y-12 .glass-panel .p-6.pt-0 {
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+    #main .page-section.space-y-12 .glass-panel .btn-glow-sm.flex-1,
+    #main #contactForm button {
+        flex: 0 0 auto;
+        width: fit-content;
+        background: var(--accent-grad);
+        color: #0a0a12;
+        font-weight: 500;
+    }
+    #main .page-section.space-y-12 .glass-panel .btn-glow-sm.p-3 {
+        min-width: var(--action-button-touch-target);
+    }
+    #main [role="tabpanel"] a.mt-6.w-full {
+        display: flex;
+    }
+    #main [role="tabpanel"] a.mt-6.w-full i,
+    #main #direct-site-btn i { margin-inline: 0; }
+
+}
+@media (max-width: 767.98px) and (hover: hover) {
+    #main .page-section.space-y-12 .glass-panel .btn-glow-sm.flex-1:hover,
+    #main #contactForm button:hover { filter: brightness(1.08); }
+}
+
+/* Portfolio v6 — type first, 1040px reference tablet, deliberate fluid layouts. */
+:root{
+ --mp-display-name-size:128px;--mp-display-name-line-height:122px;
+ --mp-display-contact-size:52px;--mp-display-contact-line-height:64px;
+ --mp-heading-page-size:52px;--mp-heading-page-line-height:64px;
+ --mp-heading-section-size:48px;--mp-heading-section-line-height:60px;
+ --mp-heading-card-size:26px;--mp-heading-card-line-height:36px;
+ --mp-body-intro-size:20px;--mp-body-intro-line-height:32px;
+ --mp-body-default-size:18px;--mp-body-default-line-height:30px;
+ --mp-body-small-size:16px;--mp-body-small-line-height:24px;
+ --mp-action-label-size:18px;--mp-action-label-line-height:26px;
+ --mp-action-small-size:16px;--mp-action-small-line-height:24px;
+ --mp-code-kicker-size:16px;--mp-code-kicker-line-height:24px;
+ --mp-code-body-size:16px;--mp-code-body-line-height:26px;
+ --mp-code-small-size:16px;--mp-code-small-line-height:24px;
+ --mp-label-nav-size:16px;--mp-label-nav-line-height:24px;
+ --action-button-height:56px;--action-button-padding-x:24px;--action-button-padding-y:14px;--action-button-gap:8px;
+ --responsive-card-media-height:240px;--responsive-preview-image-height:920px;
+ --component-heading-gap:20px;--component-info-gap:20px;--component-detail-padding:20px;
+ --button-height:56px;--display-gap:32px;
+}
+@media (min-width:768px) and (max-width:1279.98px){
+ :root{
+  --responsive-content-width:824px;--responsive-viewport-width:1040px;--responsive-viewport-height:1194px;
+  --grid-margin-left:168px;--grid-margin-right:48px;--grid-column-width:188px;--grid-gutter:24px;
+  --edge-left:clamp(132px,16.153846vw,192px);--edge-right:clamp(28px,4.615385vw,64px);
+  --mp-display-name-size:84px;--mp-display-name-line-height:84px;
+  --mp-display-contact-size:48px;--mp-display-contact-line-height:60px;
+  --mp-heading-page-size:48px;--mp-heading-page-line-height:60px;
+  --mp-heading-section-size:40px;--mp-heading-section-line-height:52px;
+  --mp-heading-card-size:24px;--mp-heading-card-line-height:34px;
+  --mp-body-intro-size:18px;--mp-body-intro-line-height:30px;
+  --mp-body-default-size:18px;--mp-body-default-line-height:30px;
+  --mp-action-label-size:16px;--mp-action-label-line-height:24px;
+  --action-button-height:52px;--action-button-padding-x:20px;--action-button-padding-y:12px;
+  --button-height:52px;--responsive-card-media-height:232px;--responsive-preview-image-height:760px;
+  --responsive-grid-gap:24px;--section-gap:32px;--component-heading-gap:16px;--component-info-gap:18px;
+  --component-detail-padding:18px;--component-detail-gap:14px;
+ }
+ #main .intro-grid{grid-template-columns:minmax(0,1fr);gap:40px}
+ #main .intro-name{font-size:var(--mp-display-name-size);line-height:var(--mp-display-name-line-height)}
+ #main #section-more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #main [role=tabpanel] .page-section>.flex.flex-col.gap-8,
+ #main .project-detail-spacer>.grid,#main #section-contact>.grid {grid-template-columns:minmax(0,1fr);gap:24px}
+ #main #section-contact .glass-panel{max-width:none}
+}
+@media(max-width:767.98px){
+ :root{
+  --edge-left:clamp(16px,5.1282vw,24px);--edge-right:var(--edge-left);
+  --mp-display-name-size:56px;--mp-display-name-line-height:58px;
+  --mp-display-contact-size:32px;--mp-display-contact-line-height:44px;
+  --mp-heading-page-size:32px;--mp-heading-page-line-height:42px;
+  --mp-heading-section-size:28px;--mp-heading-section-line-height:38px;
+  --mp-heading-card-size:22px;--mp-heading-card-line-height:30px;
+  --mp-body-intro-size:16px;--mp-body-intro-line-height:26px;
+  --mp-body-default-size:16px;--mp-body-default-line-height:26px;
+  --mp-action-label-size:16px;--mp-action-label-line-height:24px;
+  --mp-code-body-line-height:24px;
+  --action-button-height:44px;--action-button-padding-x:12px;--action-button-padding-y:10px;--action-button-gap:6px;
+  --button-height:44px;--responsive-card-media-height:196px;--responsive-preview-image-height:620px;
+  --display-gap:24px;--component-info-gap:16px;--component-heading-gap:12px;
+ }
+}
+body,#main{font-size:var(--mp-body-default-size);line-height:var(--mp-body-default-line-height)}
+#main .text-xs,#main .text-\[10px\],#main .text-\[11px\],#main .text-\[12px\],#main small {font-size:16px;line-height:24px}
+#main .text-base{font-size:var(--mp-body-default-size);line-height:var(--mp-body-default-line-height)}
+#main .text-xl{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height)}
+#main .text-2xl{font-size:var(--mp-heading-section-size);line-height:var(--mp-heading-section-line-height)}
+#main :is(h1,h2,h3,h4){word-break:keep-all;overflow-wrap:anywhere}
+#main .portfolio-section-title{font-size:var(--mp-heading-page-size);line-height:var(--mp-heading-page-line-height);letter-spacing:-.025em;font-weight:700}
+#main .kicker{font-size:16px;line-height:24px}
+#main p{line-height:var(--mp-body-default-line-height)}
+#main .project-section{gap:var(--display-gap);justify-content:center}
+#main .showcase-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;border-bottom:1px solid #30313a;padding-bottom:20px}
+#main .slider-controls{display:flex;align-items:center;gap:12px}
+#main .carousel-arrow{width:var(--action-button-height);height:var(--action-button-height);border:1px solid #41434f;border-radius:12px;background:#10121c;color:#fff;font-size:24px;display:grid;place-items:center;cursor:pointer}
+#main .carousel-arrow:disabled{opacity:.35;cursor:default}
+#main .carousel-arrow:focus-visible{outline:2px solid #5eead4;outline-offset:4px}
+#main .team-slider{position:relative;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-block:4px}
+#main .team-slider::-webkit-scrollbar{display:none}
+#main .team-track{display:flex;align-items:stretch;gap:var(--responsive-grid-gap);min-width:0}
+#main .team-track>.portfolio-project-card{flex:0 0 calc((100% - var(--responsive-grid-gap))/2);scroll-snap-align:start;min-width:0}
+#main .personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--responsive-grid-gap)}
+#main .portfolio-project-card{min-width:0;display:flex;flex-direction:column}
+#main .portfolio-project-card .h-64{height:var(--responsive-card-media-height)}
+#main .portfolio-project-card .absolute.bottom-4 h3{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height)}
+#main .portfolio-project-card .p-6{padding:var(--responsive-card-padding)}
+#main .portfolio-project-card .p-6.pt-0{padding-top:0;gap:8px;flex-wrap:wrap}
+#main .portfolio-project-card .p-4{padding:14px;flex-wrap:wrap;gap:8px}
+#main .portfolio-project-card .p-4 span{overflow-wrap:anywhere}
+#main .project-tech-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+#main .tech-tag{display:inline-block;font-family:var(--mp-font-family-mono);font-size:16px;line-height:24px;background:#1c1d26;border:1px solid #343640;border-radius:6px;color:#e4e4e9;padding:4px 8px;white-space:normal;overflow-wrap:anywhere}
+#main .portfolio-project-card .btn-glow-sm.flex-1,#main #contactForm button{background:var(--accent-grad);color:#080a11;font-weight:600;flex:0 0 auto;width:fit-content}
+#main :is(.intro-btn,.btn-glow-sm,#direct-site-btn),#main #contactForm button,#main #section-contact .flex.flex-wrap>a,#main [role=tabpanel] a.mt-6.w-full{
+ display:inline-flex;align-items:center;justify-content:center;min-height:var(--action-button-height);padding:var(--action-button-padding-y) var(--action-button-padding-x);gap:var(--action-button-gap);font-size:var(--mp-action-label-size);line-height:var(--mp-action-label-line-height);max-width:100%;text-align:center;word-break:keep-all;overflow-wrap:anywhere
+}
+#main .portfolio-project-card .btn-glow-sm.p-3{min-width:var(--action-button-height);padding-inline:12px}
+#main #section-preview .viewport-controls{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
+#main #section-preview .viewport-controls button{display:inline-flex!important;align-items:center;justify-content:center;min-height:44px;padding:8px 12px;font-size:16px;line-height:24px;border-radius:8px;white-space:normal;border:1px solid #333641;color:#a8adbd}
+#main #section-preview .viewport-controls .is-selected{background:#eaeef8;color:#10131b;border-color:#eaeef8}
+#main #section-preview .preview-viewer{padding:12px;display:flex;justify-content:center;background:#090a10;overflow:hidden;width:100%}
+#main #mockup-container{padding:0;width:100%;max-width:100%;height:var(--responsive-preview-image-height)}
+#main #project-iframe{max-width:none;max-height:none;display:block}
+#main #preview-url-link{font-size:16px;line-height:24px}
+#main #section-preview>.glass-panel>.bg-neutral-900{flex-wrap:wrap;gap:14px}
+#main .project-review{grid-column:1/-1;padding:28px;display:flex;flex-direction:column;gap:16px}
+#main .project-review h3,#main .resume-timeline h3,#main .resume-profile h3{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height);font-weight:700}
+#main .project-role{color:#d1d4e3}
+#main .focus-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+#main .focus-item{border:1px solid #333640;background:rgba(14,15,24,.68);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px;min-width:0}
+#main .focus-item h4,#main .resume-event h4,#main .resume-letter h4,#main .resume-profile h4{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height);font-weight:600}
+#main .resume-content{gap:32px}
+#main .resume-profile{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding:32px;min-width:0}
+#main .resume-profile>div{display:flex;flex-direction:column;gap:14px;min-width:0}
+#main .resume-role{color:#cbd0df}
+#main .resume-profile a{color:#73dfd7;overflow-wrap:anywhere}
+#main .resume-timeline{padding:32px;display:grid;gap:20px}
+#main .resume-event{display:grid;grid-template-columns:190px minmax(0,1fr);gap:20px;padding-top:20px;border-top:1px solid #30313e}
+#main .resume-event .event-date{color:#8bded8;font-family:var(--mp-font-family-mono);font-size:16px}
+#main .resume-event div{display:grid;gap:8px}
+#main .cover-letter-list{display:grid;gap:20px}
+#main .resume-letter{padding:28px;display:grid;gap:14px}
+#main .resume-letter p{color:#d1d4df}
+#main .project-detail-spacer .p-5 h4{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height)}
+#main .project-detail-spacer .p-5>div:last-child{min-width:0}
+#main #section-contact .glass-panel>h2{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height)}
+#main #contactForm :is(input,textarea){font-size:16px;line-height:24px}
+.planet-label,.nav-sheet{font-size:16px;line-height:24px}
+@media(min-width:768px){
+ html.is-subpage .planet-nav{position:fixed;inset:0 auto 0 0;width:148px;height:100dvh;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;pointer-events:none;z-index:60}
+ html.is-subpage .planet-nav .planet{position:relative;inset:auto;transform:none!important;width:132px;height:auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 4px;pointer-events:auto;opacity:1}
+ html.is-subpage .planet-nav .planet-img{position:relative;inset:auto;transform:none!important;width:68px;height:54px;object-fit:contain;opacity:1}
+ html.is-subpage .planet-nav .planet-glow{display:none}
+ html.is-subpage .planet-nav .planet-label{position:static;transform:none!important;opacity:1!important;visibility:visible!important;font-size:16px;line-height:24px;text-align:center;white-space:normal;max-width:132px;color:#aeb3c2}
+ html.is-subpage .planet-nav .planet.is-active .planet-label{color:#fff;font-weight:700}
+}
+@media(min-width:768px) and (max-width:1279.98px){
+ #main .focus-grid{grid-template-columns:1fr}
+ #main #section-more .grid> .glass-panel{min-height:0}
+ #main #section-reflections .grid{grid-template-columns:1fr}
+}
+@media(max-width:767.98px){
+ #main .intro-name{font-size:var(--mp-display-name-size);line-height:var(--mp-display-name-line-height)}
+ #main .team-track>.portfolio-project-card{flex-basis:100%}
+ #main .personal-grid{grid-template-columns:1fr}
+ #main .showcase-head{align-items:start}
+ #main .slider-controls{margin-left:auto}
+ #main .focus-grid,#main .resume-profile{grid-template-columns:1fr}
+ #main .project-review,#main .resume-profile,#main .resume-timeline,#main .resume-letter{padding:20px}
+ #main .resume-event{grid-template-columns:1fr;gap:8px}
+ #main .portfolio-project-card .btn-glow-sm.flex-1{max-width:100%}
+ #main .intro-actions{gap:10px}
+ #main .intro-btn{flex:0 0 auto}
+ #main #section-preview .viewport-controls{width:100%;gap:6px}
+ #main #section-preview .viewport-controls button{flex:1 1 auto}
+ #main #preview-url-link{display:none}
+ #main #section-contact .flex.flex-wrap>a{max-width:100%}
+}
+
+/* Last-mile alignment: fixed menu rail and readable tiny labels. */
+.planet-tip,#toast{font-size:16px;line-height:24px}
+#main .portfolio-project-card .absolute.bottom-4.left-6{left:16px;right:16px}
+#main .portfolio-project-card .p-6 > p{margin-bottom:16px}
+#main .portfolio-project-card .p-4{margin-top:auto}
+#main .portfolio-project-card .btn-glow-sm:focus-visible,#main .carousel-arrow:focus-visible,#main .team-slider:focus-visible{outline:2px solid #5eead4;outline-offset:2px}
+#main #contactForm button{height:auto}
+@media(min-width:768px) and (max-width:1279.98px){
+ #main #section-coverletter .grid.lg\:grid-cols-3{grid-template-columns:minmax(0,1fr)}
+ #main #section-preview>.flex:first-child{flex-direction:column}
+ #main #section-coverletter .grid>.glass-panel{max-width:none}
+ html.is-subpage .planet-nav{width:clamp(120px,14.23vw,148px)}
+ html.is-subpage .planet-nav .planet{width:clamp(108px,12.69vw,132px)}
+}
+@media(max-width:767.98px){
+ #main .portfolio-project-card .p-4{align-items:flex-start}
+ #main .portfolio-project-card .p-6.pt-0{justify-content:flex-start}
+}
+/* Desktop and tablet card CTAs share the remaining action-row width;
+   compact mobile variant hugs the label. */
+@media(min-width:768px){
+ #main .portfolio-project-card .btn-glow-sm.flex-1{flex:1 1 auto;width:auto}
+}
+#main .portfolio-section-title{font-size:var(--mp-heading-section-size);line-height:var(--mp-heading-section-line-height)}

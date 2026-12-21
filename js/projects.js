@@ -57,34 +57,44 @@ function selectProjectDetail(projectKey) {
     }
 }
 
-function setViewportMode(mode) {
-    const mockupContainer = document.getElementById('mockup-container');
-    const btnDesktop = document.getElementById('vp-btn-desktop');
-    const btnMobile = document.getElementById('vp-btn-mobile');
-    if (!mockupContainer || !btnDesktop || !btnMobile) return;
-
-    if (mode === 'mobile') {
-        mockupContainer.style.width = 'min(430px, 100%)';
-        btnMobile.className =
-            'px-3 py-1 rounded text-xs font-mono bg-neutral-800 text-white flex items-center gap-1.5 transition-colors';
-        btnDesktop.className =
-            'px-3 py-1 rounded text-xs font-mono text-neutral-400 hover:text-white flex items-center gap-1.5 transition-colors';
-    } else {
-        mockupContainer.style.width = '100%';
-        btnDesktop.className =
-            'px-3 py-1 rounded text-xs font-mono bg-neutral-800 text-white flex items-center gap-1.5 transition-colors';
-        btnMobile.className =
-            'px-3 py-1 rounded text-xs font-mono text-neutral-400 hover:text-white flex items-center gap-1.5 transition-colors';
-    }
+let viewportMode = 'desktop';
+const viewportWidths = { desktop: 1216, tablet: 1040, mobile: 390 };
+const viewportButtons = Object.fromEntries(Object.keys(viewportWidths).map(key => [key, document.getElementById('vp-btn-'+key)]));
+function layoutPreview() {
+    const viewer = document.querySelector('.preview-viewer');
+    const container = document.getElementById('mockup-container');
+    const iframe = document.getElementById('project-iframe');
+    if (!viewer || !container || !iframe) return;
+    const available = Math.max(1, viewer.clientWidth - 24);
+    const width = viewportMode === 'desktop' && available >= 1040 ? available : viewportWidths[viewportMode];
+    const scale = Math.min(1, available / width);
+    const displayHeight = Math.round(Math.min(1180, Math.max(620, innerHeight * 1.12)));
+    container.style.width = Math.min(width, available) + 'px';
+    container.style.height = displayHeight + 'px';
+    iframe.style.width = width + 'px';
+    iframe.style.height = Math.round(displayHeight / scale) + 'px';
+    iframe.style.transformOrigin = 'top left';
+    iframe.style.transform = 'scale(' + scale + ')';
 }
-
+function setViewportMode(mode) {
+    if (!Object.hasOwn(viewportWidths, mode)) return;
+    viewportMode = mode;
+    Object.entries(viewportButtons).forEach(([key,btn]) => {
+        if(!btn) return;
+        btn.setAttribute('aria-pressed',String(key===mode));
+        btn.classList.toggle('is-selected',key===mode);
+    });
+    layoutPreview();
+}
 function toggleFullscreenIframe() {
     const url = projectsData[currentActiveProject].url;
     window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-document.getElementById('vp-btn-desktop').addEventListener('click', () => setViewportMode('desktop'));
-document.getElementById('vp-btn-mobile').addEventListener('click', () => setViewportMode('mobile'));
+Object.entries(viewportButtons).forEach(([key,btn]) => btn?.addEventListener('click',()=>setViewportMode(key)));
+const previewViewer = document.querySelector('.preview-viewer');
+if (previewViewer) new ResizeObserver(layoutPreview).observe(previewViewer);
+setViewportMode(innerWidth < 768 ? 'mobile' : innerWidth < 1280 ? 'tablet' : 'desktop');
 document.getElementById('preview-fullscreen').addEventListener('click', toggleFullscreenIframe);
 
 const buttons = Array.from(document.querySelectorAll('.work-tabs button'));

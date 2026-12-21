@@ -1,8 +1,7 @@
 <!doctype html>
-
 <html class="scroll-smooth" lang="ko">
     <head>
-        <meta charset="utf-8" />
+        <meta charset="utf-8">
         <script>
             try {
                 if (sessionStorage.getItem('planetArrive')) {
@@ -14,44 +13,30 @@
             } catch (e) {}
         </script>
 
-        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
         <title>PORTFOLIO.DEV | 프로젝트 소개</title>
         <!-- Tailwind CSS -->
-        <link rel="stylesheet" href="./css/utilities.css?v=2" />
+        <link rel="stylesheet" href="./css/utilities.css?v=2">
         <!-- Google Fonts -->
-        <link href="https://fonts.googleapis.com" rel="preconnect" />
-        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
-            rel="stylesheet"
-        />
+        <link href="https://fonts.googleapis.com" rel="preconnect">
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
         <!-- FontAwesome Icons -->
-        <link
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-            rel="stylesheet"
-        />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-        <link rel="stylesheet" href="./css/common.css?v=2" />
-        <link href="./css/projects.css?v=2" rel="stylesheet" />
-        <link href="./css/planets.css?v=2" rel="stylesheet" />
-        <link href="./css/responsive-system.css?v=4" rel="stylesheet" />
+        <link rel="stylesheet" href="./css/common.css?v=2">
+        <link href="./css/projects.css?v=2" rel="stylesheet">
+        <link href="./css/planets.css?v=2" rel="stylesheet">
+        <link href="./css/responsive-system.css?v=6" rel="stylesheet">
     </head>
 
     <body class="relative min-h-screen selection:bg-white selection:text-black">
         <div aria-hidden="true" class="galaxy-bg"></div>
-        <canvas aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none" id="stars"></canvas
-        <a class="skip-link" href="#main">본문 바로가기</a>
+        <canvas aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none" id="stars"></canvas>본문 바로가기
         <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
-        <div
-            class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"
-        ></div>
+        <div class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"></div>
         <!-- Scroll Progress Bar -->
-        <div
-            aria-hidden="true"
-            class="fixed top-0 left-0 h-[3px] bg-white z-50 transition-all duration-150"
-            id="scrollProgress"
-            style="width: 100%; transform: scaleX(0); transform-origin: left"
-        ></div>
+        <div aria-hidden="true" class="fixed top-0 left-0 h-[3px] bg-white z-50 transition-all duration-150" id="scrollProgress" style="width: 100%; transform: scaleX(0); transform-origin: left"></div>
         <!-- Main Dynamic Content Wrapper -->
         <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="main">
             <section aria-labelledby="heading-2" class="tab-content" id="page-projects">
@@ -59,13 +44,8 @@
                 <div class="page-section" id="section-preview">
                     <div class="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-8 mb-8">
                         <div class="text-center md:text-left">
-                            <span class="text-xs font-mono kicker block mb-1"
-                                >// DETAILED PROJECT DEEP-DIVE</span
-                            >
-                            <h1
-                                class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2"
-                                id="heading-2"
-                            >
+                            <span class="text-xs font-mono kicker block mb-1">// DETAILED PROJECT DEEP-DIVE</span>
+                            <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2" id="heading-2">
                                 프로젝트 상세 소개 및 <span class="mobile-heading-line">실시간 미리보기</span>
                             </h1>
                             <p class="text-neutral-400 text-sm max-w-3xl">
@@ -73,69 +53,29 @@
                             </p>
                         </div>
                         <div class="work-tabs" role="tablist" aria-label="프로젝트 선택">
-                            <button
-                                type="button"
-                                role="tab"
-                                id="tab-btn-haevichi"
-                                aria-controls="detail-haevichi"
-                                aria-selected="true"
-                            >
+                            <button type="button" role="tab" id="tab-btn-haevichi" aria-controls="detail-haevichi" aria-selected="true">
                                 01. 해비치
                             </button>
-                            <button
-                                type="button"
-                                role="tab"
-                                id="tab-btn-byheydey"
-                                aria-controls="detail-byheydey"
-                                aria-selected="false"
-                            >
+                            <button type="button" role="tab" id="tab-btn-byheydey" aria-controls="detail-byheydey" aria-selected="false">
                                 02. 바이헤이데이
                             </button>
-                            <button
-                                type="button"
-                                id="tab-btn-coupangplay"
-                                role="tab"
-                                aria-controls="detail-coupangplay"
-                                aria-selected="false"
-                            >
+                            <button type="button" id="tab-btn-coupangplay" role="tab" aria-controls="detail-coupangplay" aria-selected="false">
                                 03. 쿠팡플레이
                             </button>
-                            <button
-                                type="button"
-                                id="tab-btn-kwangjuyo"
-                                role="tab"
-                                aria-controls="detail-kwangjuyo"
-                                aria-selected="false"
-                            >
+                            <button type="button" id="tab-btn-kwangjuyo" role="tab" aria-controls="detail-kwangjuyo" aria-selected="false">
                                 04. 광주요
                             </button>
-                            <button
-                                type="button"
-                                id="tab-btn-arcana"
-                                role="tab"
-                                aria-controls="detail-arcana"
-                                aria-selected="false"
-                            >
+                            <button type="button" id="tab-btn-arcana" role="tab" aria-controls="detail-arcana" aria-selected="false">
                                 05. 아르카나
                             </button>
-                            <button
-                                type="button"
-                                id="tab-btn-indebox"
-                                role="tab"
-                                aria-controls="detail-indebox"
-                                aria-selected="false"
-                            >
+                            <button type="button" id="tab-btn-indebox" role="tab" aria-controls="detail-indebox" aria-selected="false">
                                 06. 인디박스
                             </button>
                         </div>
                     </div>
-                    <div
-                        class="glass-panel rounded-2xl overflow-hidden border border-neutral-800 flex flex-col mx-auto w-full max-w-7xl"
-                    >
+                    <div class="glass-panel rounded-2xl overflow-hidden border border-neutral-800 flex flex-col mx-auto w-full max-w-7xl">
                         <!-- Frame Header Controls -->
-                        <div
-                            class="bg-neutral-900 px-6 py-4 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-4"
-                        >
+                        <div class="bg-neutral-900 px-6 py-4 border-b border-neutral-800 flex flex-wrap items-center justify-between gap-4">
                             <div class="flex items-center gap-3">
                                 <div class="flex gap-1.5">
                                     <span class="w-3 h-3 rounded-full bg-mine1 inline-block"></span>
@@ -143,94 +83,36 @@
                                     <span class="w-3 h-3 rounded-full bg-mine3 inline-block"></span>
                                 </div>
                                 <div class="h-4 w-[1px] bg-neutral-800 mx-1"></div>
-                                <span
-                                    class="font-mono text-xs text-neutral-300 font-semibold"
-                                    id="preview-title-badge"
-                                    >Haevichi Hotel &amp; Resort</span
-                                >
-                                <a
-                                    class="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-neutral-500 hover:text-white transition-colors"
-                                    href="https://mspark0509.github.io/haevichi-test-server/"
-                                    id="preview-url-link"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <span class="font-mono text-xs text-neutral-300 font-semibold" id="preview-title-badge">Haevichi Hotel &amp; Resort</span>
+                                <a class="hidden sm:inline-flex items-center gap-1 font-mono text-[11px] text-neutral-500 hover:text-white transition-colors" href="https://mspark0509.github.io/haevichi-test-server/" id="preview-url-link" rel="noopener noreferrer" target="_blank">
                                     <i class="fa-solid fa-link text-[10px]"></i>
-                                    <span id="preview-url-text"
-                                        >mspark0509.github.io/haevichi-test-server/</span
-                                    >
+                                    <span id="preview-url-text">mspark0509.github.io/haevichi-test-server/</span>
                                 </a>
                             </div>
                             <!-- Viewport Device Switcher -->
-                            <div
-                                class="flex items-center gap-2 bg-neutral-950 p-1 rounded-lg border border-neutral-800"
-                            >
-                                <button
-                                    class="px-3 py-1 rounded text-xs font-mono bg-neutral-800 text-white flex items-center gap-1.5 transition-colors"
-                                    id="vp-btn-desktop"
-                                    type="button"
-                                >
-                                    <i class="fa-solid fa-desktop text-[11px]"></i> Desktop
-                                </button>
-                                <button
-                                    class="px-3 py-1 rounded text-xs font-mono text-neutral-400 hover:text-white flex items-center gap-1.5 transition-colors"
-                                    id="vp-btn-mobile"
-                                    type="button"
-                                >
-                                    <i class="fa-solid fa-mobile-screen-button text-[11px]"></i> Mobile
-                                    (430px)
-                                </button>
-                                <button
-                                    aria-label="프로젝트 미리보기 새 창으로 열기"
-                                    class="px-2 py-1 text-neutral-400 hover:text-white transition-colors"
-                                    id="preview-fullscreen"
-                                    title="전체화면 열기"
-                                    type="button"
-                                >
+                            <div class="viewport-controls">
+                                <button class="px-3 py-1 rounded text-xs font-mono bg-neutral-800 text-white flex items-center gap-1.5 transition-colors" id="vp-btn-desktop" type="button" aria-pressed="true">Desktop</button>
+                                <button class="px-3 py-1 rounded text-xs font-mono text-neutral-400 flex items-center gap-1.5 transition-colors" id="vp-btn-tablet" type="button" aria-pressed="false">Tablet <span>(1040px)</span></button><button class="px-3 py-1 rounded text-xs font-mono text-neutral-400 hover:text-white flex items-center gap-1.5 transition-colors" id="vp-btn-mobile" type="button" aria-pressed="false">Mobile (390px)</button>
+                                <button aria-label="프로젝트 미리보기 새 창으로 열기" class="px-2 py-1 text-neutral-400 hover:text-white transition-colors" id="preview-fullscreen" title="전체화면 열기" type="button">
                                     <i class="fa-solid fa-expand text-xs"></i>
                                 </button>
                             </div>
                         </div>
                         <!-- Frame Viewer Window -->
-                        <div
-                            class="relative bg-neutral-950 py-7 flex items-stretch justify-center overflow-hidden h-[560px] md:h-[720px]"
-                        >
-                            <div
-                                class="mockup-viewport w-full max-w-full px-2 sm:px-4 flex flex-col"
-                                id="mockup-container"
-                            >
-                                <div
-                                    class="w-full flex-1 min-h-0 rounded-xl overflow-hidden border border-neutral-800 shadow-2xl relative bg-black"
-                                >
-                                    <iframe
-                                        class="absolute inset-0 w-full h-full border-0 bg-white"
-                                        id="project-iframe"
-                                        loading="lazy"
-                                        referrerpolicy="strict-origin-when-cross-origin"
-                                        title="프로젝트 실시간 미리보기"
-                                    ></iframe>
+                        <div class="preview-viewer">
+                            <div class="mockup-viewport w-full max-w-full px-2 sm:px-4 flex flex-col" id="mockup-container">
+                                <div class="w-full flex-1 min-h-0 rounded-xl overflow-hidden border border-neutral-800 shadow-2xl relative bg-black">
+                                    <iframe class="absolute inset-0 w-full h-full border-0 bg-white" id="project-iframe" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" title="프로젝트 실시간 미리보기"></iframe>
 
                                 </div>
                             </div>
                         </div>
                         <!-- Open original even when the embed is restricted -->
-                                    <div
-                                        class="preview-link-row glass-panel px-4 py-2 rounded-lg border border-neutral-700 flex items-center gap-3"
-                                    >
-                                        <span class="text-xs text-neutral-300"
-                                            >원문 사이트 새 창에서 보기:</span
-                                        >
-                                        <a
-                                            class="px-3 py-1 bg-white text-black text-xs font-bold rounded hover:bg-neutral-200 transition-colors"
-                                            href="https://mspark0509.github.io/haevichi-test-server/"
-                                            id="direct-site-btn"
-                                            rel="noopener noreferrer"
-                                            target="_blank"
-                                        >
+                                    <div class="preview-link-row glass-panel px-4 py-2 rounded-lg border border-neutral-700 flex items-center gap-3">
+                                        <span class="text-xs text-neutral-300">원문 사이트 새 창에서 보기:</span>
+                                        <a class="px-3 py-1 bg-white text-black text-xs font-bold rounded hover:bg-neutral-200 transition-colors" href="https://mspark0509.github.io/haevichi-test-server/" id="direct-site-btn" rel="noopener noreferrer" target="_blank">
                                             새 탭으로 열기
-                                            <i
-                                                class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"
-                                            ></i>
+                                            <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-[10px]"></i>
                                         </a>
                                     </div>
                     </div>
@@ -241,10 +123,7 @@
                         <!-- Overview Header -->
                         <div class="flex flex-col gap-8">
                             <div class="flex items-center gap-4 mb-2">
-                                <span
-                                    class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                    >◇</span
-                                >
+                                <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                                 <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                             </div>
                             <div class="glass-panel p-8 rounded-2xl border border-neutral-800">
@@ -252,97 +131,64 @@
                                 <h3 class="text-2xl font-bold text-white mb-6">
                                     해비치 호텔 &amp; 리조트 (Haevichi Hotel &amp; Resort)
                                 </h3>
-                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">
-                                    제주에 위치한 해비치 호텔 &amp; 리조트의 브랜딩 경험을 디지털 스크린 위에
-                                    구현한 프로젝트입니다. 럭셔리 호스피탈리티 산업에 걸맞은 차분하면서도
-                                    명확한 정보 전달 구조, 객실 이미지 비주얼의 시각적 극대화, 정갈한 세리프
-                                    &amp; 산세리프 서체 조합을 활용하여 브랜드 신뢰도를 도모했습니다.
-                                </p>
-                                <div
-                                    class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800"
-                                >
+                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">호텔·리조트의 고급스러운 분위기를 고화질 객실 이미지와 차분한 정보 구조로 표현했습니다. 여행객이 숙소 유형과 부대시설을 빠르게 비교하도록 설계했습니다.</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800">
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >프로젝트 유형</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >리조트 &amp; 호텔 웹사이트</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">프로젝트 유형</span>
+                                        <span class="text-sm font-semibold text-white">리조트 &amp; 호텔 웹사이트</span>
                                     </div>
                                     <div>
                                         <span class="text-[11px] font-mono text-neutral-500 block">역할</span>
-                                        <span class="text-sm font-semibold text-white"
-                                            >프론트엔드 퍼블리싱 &amp; UI</span
-                                        >
+                                        <span class="text-sm font-semibold text-white">프론트엔드 퍼블리싱 &amp; UI</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >반응형 대응</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >데스크탑 / 타블렛 / 모바일</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">반응형 대응</span>
+                                        <span class="text-sm font-semibold text-white">데스크탑 / 타블렛 / 모바일</span>
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between"
-                            >
+                            <div class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between">
                                 <div>
                                     <span class="text-xs font-mono kicker block mb-2">// 02. TECH STACK</span>
                                     <h3 class="text-xl font-bold text-white mb-6">핵심 기술 스택</h3>
                                     <div class="space-y-4">
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Markup &amp; Styling</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >HTML5, CSS3 Custom Properties</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">HTML5, CSS3 Custom Properties</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Interactions</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >Vanilla JS (ES6+)</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">Vanilla JS (ES6+)</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Slider Library</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >Swiper.js Carousel</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">Swiper.js Carousel</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Layout Engine</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >Flexbox &amp; Grid Systems</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">Flexbox &amp; Grid Systems</span>
                                         </div>
                                     </div>
                                 </div>
-                                <a
-                                    class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all"
-                                    href="https://github.com/mspark0509/haevichi-test-server"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <a class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all" href="https://github.com/mspark0509/haevichi-test-server" rel="noopener noreferrer" target="_blank">
                                     <i class="fa-brands fa-github mr-2"></i>GitHub Repository
                                 </a>
                             </div>
-                        </div>
+                        <div class="project-review glass-panel">
+<span class="kicker font-mono">DESIGN FOCUS</span><h3>프로젝트 핵심 포인트</h3>
+<p class="project-role">UI 설계 · 웹 퍼블리싱</p>
+<div class="focus-grid">
+<article class="focus-item"><h4>브랜드 경험</h4>
+<p>첫 화면의 풀스크린 사진과 여백으로 프리미엄 휴양지의 이미지를 전달</p></article><article class="focus-item"><h4>정보 탐색</h4>
+<p>객실·다이닝·부대시설 분류와 메뉴의 명료한 계층</p></article><article class="focus-item"><h4>반응형 검수</h4>
+<p>모바일 메뉴와 이미지 비율, 텍스트 가독성 및 가로 넘침 방지</p></article>
+</div>
+</div>
+</div>
                     </div>
                     <div class="project-detail-spacer" id="haevichi-features">
                         <div class="flex items-center gap-4 mb-10">
-                            <span
-                                class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                >◇</span
-                            >
+                            <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                             <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -353,12 +199,8 @@
                                     주요 기능 및 구현 하이라이트
                                 </h3>
                                 <div class="grid grid-cols-1 gap-4">
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-images text-sm"></i>
                                         </div>
                                         <div>
@@ -372,12 +214,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-list-check text-sm"></i>
                                         </div>
                                         <div>
@@ -391,12 +229,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-mobile-retro text-sm"></i>
                                         </div>
                                         <div>
@@ -415,20 +249,13 @@
 
                             <!-- Challenges & Engineering Problem Solving -->
                             <div class="glass-panel p-7 rounded-2xl border border-neutral-800">
-                                <span class="text-xs font-mono kicker block mb-3"
-                                    >// 04. CHALLENGES &amp; SOLUTIONS</span
-                                >
+                                <span class="text-xs font-mono kicker block mb-3">// 04. CHALLENGES &amp; SOLUTIONS</span>
                                 <h3 class="text-xl font-bold text-white mb-5">
                                     개발 과정에서의 이슈 및 해결 방안
                                 </h3>
                                 <div class="space-y-4">
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >이슈 01</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">이슈 01</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 고화질 비주얼 이미지로 인한 초기 로딩 속도 최적화
@@ -441,13 +268,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >이슈 02</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">이슈 02</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 모바일 디바이스 가로 스크롤(Overflow-X) 방지
@@ -467,13 +289,7 @@
                     </div>
                 </div>
                 <!-- Detail Content Block 2: BYHEYDEY -->
-                <div
-                    aria-labelledby="tab-btn-byheydey"
-                    class="hidden"
-                    id="detail-byheydey"
-                    role="tabpanel"
-                    tabindex="0"
-                >
+                <div aria-labelledby="tab-btn-byheydey" class="hidden" id="detail-byheydey" role="tabpanel" tabindex="0">
                     <div class="page-section" id="byheydey-overview">
                         <!-- Overview Header -->
                         <div class="flex flex-col gap-8">
@@ -486,92 +302,60 @@
                                 <h3 class="text-2xl font-bold text-white mb-6">
                                     바이헤이데이 (ByHeyDey) 라이프스타일 가구
                                 </h3>
-                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">
-                                    '바이헤이데이(ByHeyDey)'는 미니멀한 디자인과 기능성을 동시에 갖춘
-                                    라이프스타일 가구 브랜드입니다. 모던한 무채색 패브릭 및 우드 텍스처를 웹
-                                    인터페이스로 확장하여, 여백의 미가 돋보이는 쇼룸형 웹스토어 경험을
-                                    제공합니다.
-                                </p>
-                                <div
-                                    class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800"
-                                >
+                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">미니멀한 가구 브랜드의 시각 언어를 유지하며 상품과 멤버십 정보가 쉽게 읽히는 쇼룸형 웹스토어를 설계했습니다.</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800">
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >프로젝트 유형</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >가구 브랜드 쇼룸 &amp; 웹스토어</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">프로젝트 유형</span>
+                                        <span class="text-sm font-semibold text-white">가구 브랜드 쇼룸 &amp; 웹스토어</span>
                                     </div>
                                     <div>
                                         <span class="text-[11px] font-mono text-neutral-500 block">역할</span>
-                                        <span class="text-sm font-semibold text-white"
-                                            >웹 퍼블리싱 &amp; 프론트엔드 UI</span
-                                        >
+                                        <span class="text-sm font-semibold text-white">웹 퍼블리싱 &amp; 프론트엔드 UI</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >디자인 콘셉트</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >미니멀리즘 &amp; 그리드 갤러리</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">디자인 콘셉트</span>
+                                        <span class="text-sm font-semibold text-white">미니멀리즘 &amp; 그리드 갤러리</span>
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between"
-                            >
+                            <div class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between">
                                 <div>
                                     <span class="text-xs font-mono kicker block mb-2">// 02. TECH STACK</span>
                                     <h3 class="text-xl font-bold text-white mb-6">핵심 기술 스택</h3>
                                     <div class="space-y-4">
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Markup &amp; Styling</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >HTML5, CSS3 Modern Grid</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">HTML5, CSS3 Modern Grid</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
-                                            <span class="text-xs text-neutral-300"
-                                                >Logic &amp; Dynamic UI</span
-                                            >
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >Vanilla JavaScript</span
-                                            >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
+                                            <span class="text-xs text-neutral-300">Logic &amp; Dynamic UI</span>
+                                            <span class="text-xs font-mono text-neutral-400">Vanilla JavaScript</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Typography</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >Custom Web Fonts</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">Custom Web Fonts</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Motion Effects</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >CSS Transitions &amp; Keyframes</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">CSS Transitions &amp; Keyframes</span>
                                         </div>
                                     </div>
                                 </div>
-                                <a
-                                    class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all"
-                                    href="https://github.com/wjdqhal/byheydey-fin"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <a class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all" href="https://github.com/wjdqhal/byheydey-fin" rel="noopener noreferrer" target="_blank">
                                     <i class="fa-brands fa-github mr-2"></i>GitHub Repository
                                 </a>
                             </div>
-                        </div>
+                        <div class="project-review glass-panel">
+<span class="kicker font-mono">DESIGN FOCUS</span><h3>프로젝트 핵심 포인트</h3>
+<p class="project-role">멤버십 UI · 웹 퍼블리싱</p>
+<div class="focus-grid">
+<article class="focus-item"><h4>멤버십 정보 구조</h4>
+<p>혜택 우선순위를 정리하고 이미지와 문구를 균형 있게 배치</p></article><article class="focus-item"><h4>상품 탐색</h4>
+<p>그리드 갤러리와 절제된 모션을 통해 가구 특성과 소재 비교</p></article><article class="focus-item"><h4>담당 업무</h4>
+<p>멤버십 페이지 UI 디자인 및 웹 퍼블리싱 (5명 · 약 2.5개월 · 해당 분야 약 70% 기여)</p></article>
+</div>
+</div>
+</div>
                     </div>
                     <div class="project-detail-spacer" id="byheydey-features">
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -582,12 +366,8 @@
                                     주요 기능 및 구현 하이라이트
                                 </h3>
                                 <div class="grid grid-cols-1 gap-4">
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-border-all text-sm"></i>
                                         </div>
                                         <div>
@@ -600,12 +380,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-magnifying-glass-plus text-sm"></i>
                                         </div>
                                         <div>
@@ -619,12 +395,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-bag-shopping text-sm"></i>
                                         </div>
                                         <div>
@@ -643,20 +415,13 @@
 
                             <!-- Development Highlights -->
                             <div class="glass-panel p-7 rounded-2xl border border-neutral-800">
-                                <span class="text-xs font-mono kicker block mb-3"
-                                    >// 04. CHALLENGES &amp; SOLUTIONS</span
-                                >
+                                <span class="text-xs font-mono kicker block mb-3">// 04. CHALLENGES &amp; SOLUTIONS</span>
                                 <h3 class="text-xl font-bold text-white mb-5">
                                     개발 과정에서의 이슈 및 해결 방안
                                 </h3>
                                 <div class="space-y-4">
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >이슈 01</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">이슈 01</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 복잡한 제품 그리드 레이아웃의 디바이스별 일관성 유지
@@ -669,13 +434,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >이슈 02</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">이슈 02</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 심플함 속 가독성 및 UI 피드백 강화
@@ -694,111 +454,76 @@
                     </div>
                 </div>
 
-                <div
-                    aria-labelledby="tab-btn-coupangplay"
-                    id="detail-coupangplay"
-                    role="tabpanel"
-                    class="hidden"
-                    tabindex="0"
-                >
+                <div aria-labelledby="tab-btn-coupangplay" id="detail-coupangplay" role="tabpanel" class="hidden" tabindex="0">
                     <div class="page-section" id="coupangplay-overview">
                         <!-- Overview Header -->
                         <div class="flex flex-col gap-8">
                             <div class="flex items-center gap-4 mb-2">
-                                <span
-                                    class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                    >◇</span
-                                >
+                                <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                                 <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                             </div>
                             <div class="glass-panel p-8 rounded-2xl border border-neutral-800">
                                 <span class="text-xs font-mono kicker block mb-2">// 01. OVERVIEW</span>
                                 <h3 class="text-2xl font-bold text-white mb-6">쿠팡플레이 · Coupang Play</h3>
-                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">
-                                    보고 싶은 작품을 찾는 과정과 시청 후 이야기를 나누는 과정을 한 서비스 안에
-                                    담았습니다. 홈에서는 인기작과 신규 공개작을 비교하고, 와우 클립에서는 짧은
-                                    영상으로 작품을 먼저 만나볼 수 있습니다.
-                                </p>
-                                <div
-                                    class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800"
-                                >
+                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">OTT 콘텐츠 탐색 흐름을 재설계하고 홈·리그 상세·경기 일정 등 스포츠 콘텐츠에 접근하기 쉬운 화면을 구축했습니다.</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800">
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >프로젝트 유형</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">프로젝트 유형</span>
                                         <span class="text-sm font-semibold text-white">OTT 리뉴얼</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >작업 형태</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">작업 형태</span>
                                         <span class="text-sm font-semibold text-white">팀 작업</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >주요 영역</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >콘텐츠 탐색 · 소통</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">주요 영역</span>
+                                        <span class="text-sm font-semibold text-white">콘텐츠 탐색 · 소통</span>
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between"
-                            >
+                            <div class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between">
                                 <div>
                                     <span class="text-xs font-mono kicker block mb-2">// 02. TECH STACK</span>
                                     <h3 class="text-xl font-bold text-white mb-6">핵심 기술 스택</h3>
                                     <div class="space-y-4">
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">UI</span>
                                             <span class="text-xs font-mono text-neutral-400">React</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Routing</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >React Router</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">React Router</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Interface</span>
                                             <span class="text-xs font-mono text-neutral-400">Swiper</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Data</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >TMDB · Firebase</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">TMDB · Firebase</span>
                                         </div>
                                     </div>
                                 </div>
-                                <a
-                                    class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all"
-                                    href="https://cupangplay-ott.vercel.app/"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <a class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all" href="https://cupangplay-ott.vercel.app/" rel="noopener noreferrer" target="_blank">
                                     <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>사이트 새
                                     탭에서 보기
                                 </a>
                             </div>
-                        </div>
+                        <div class="project-review glass-panel">
+<span class="kicker font-mono">DESIGN FOCUS</span><h3>프로젝트 핵심 포인트</h3>
+<p class="project-role">스포츠 UI/UX · React 구현</p>
+<div class="focus-grid">
+<article class="focus-item"><h4>스포츠 UX</h4>
+<p>리그별 콘텐츠, 경기 일정, 주요 영상으로 이어지는 탐색 흐름</p></article><article class="focus-item"><h4>반응형 UI</h4>
+<p>데이터와 화면 폭에 따라 카드 및 그리드가 안정적으로 재배치</p></article><article class="focus-item"><h4>담당 업무</h4>
+<p>스포츠 페이지 UI/UX 및 React 구현 (6명 · 약 2개월 · 해당 분야 약 60% 기여). TV 리모컨 탐색도 점검</p></article>
+</div>
+</div>
+</div>
                     </div>
                     <div class="project-detail-spacer" id="coupangplay-features">
                         <div class="flex items-center gap-4 mb-10">
-                            <span
-                                class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                >◇</span
-                            >
+                            <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                             <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -809,12 +534,8 @@
                                     주요 기능 및 구현 하이라이트
                                 </h3>
                                 <div class="grid grid-cols-1 gap-4">
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-images text-sm"></i>
                                         </div>
                                         <div>
@@ -827,12 +548,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-list-check text-sm"></i>
                                         </div>
                                         <div>
@@ -846,12 +563,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-layer-group text-sm"></i>
                                         </div>
                                         <div>
@@ -870,18 +583,11 @@
 
                             <!-- Challenges & Engineering Problem Solving -->
                             <div class="glass-panel p-7 rounded-2xl border border-neutral-800">
-                                <span class="text-xs font-mono kicker block mb-3"
-                                    >// 04. CHALLENGES &amp; SOLUTIONS</span
-                                >
+                                <span class="text-xs font-mono kicker block mb-3">// 04. CHALLENGES &amp; SOLUTIONS</span>
                                 <h3 class="text-xl font-bold text-white mb-5">설계 과제와 해결 방법</h3>
                                 <div class="space-y-4">
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 01</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 01</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 콘텐츠가 많을 때의 탐색
@@ -893,13 +599,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 02</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 02</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 목록별 로딩 상태
@@ -916,111 +617,76 @@
                         </div>
                     </div>
                 </div>
-                <div
-                    aria-labelledby="tab-btn-kwangjuyo"
-                    id="detail-kwangjuyo"
-                    role="tabpanel"
-                    class="hidden"
-                    tabindex="0"
-                >
+                <div aria-labelledby="tab-btn-kwangjuyo" id="detail-kwangjuyo" role="tabpanel" class="hidden" tabindex="0">
                     <div class="page-section" id="kwangjuyo-overview">
                         <!-- Overview Header -->
                         <div class="flex flex-col gap-8">
                             <div class="flex items-center gap-4 mb-2">
-                                <span
-                                    class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                    >◇</span
-                                >
+                                <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                                 <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                             </div>
                             <div class="glass-panel p-8 rounded-2xl border border-neutral-800">
                                 <span class="text-xs font-mono kicker block mb-2">// 01. OVERVIEW</span>
                                 <h3 class="text-2xl font-bold text-white mb-6">광주요 · Kwangjuyo</h3>
-                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">
-                                    전통 도자기와 화요를 하나의 쇼핑 경험으로 연결했습니다. 브랜드의 역사와
-                                    제작 과정을 살펴본 뒤 3D 식탁에서 그릇의 크기와 조합을 비교하고, 선택한
-                                    제품을 주문할 수 있습니다.
-                                </p>
-                                <div
-                                    class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800"
-                                >
+                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">전통 도자기의 고급스러움과 현대적인 쇼핑 경험을 조화롭게 연결했습니다. 브랜드 스토리와 상품 탐색의 시각적 위계를 구성했습니다.</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800">
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >프로젝트 유형</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">프로젝트 유형</span>
                                         <span class="text-sm font-semibold text-white">쇼핑몰 리뉴얼</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >작업 형태</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">작업 형태</span>
                                         <span class="text-sm font-semibold text-white">팀 작업</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >주요 영역</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >주문 · 마이페이지</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">주요 영역</span>
+                                        <span class="text-sm font-semibold text-white">주문 · 마이페이지</span>
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between"
-                            >
+                            <div class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between">
                                 <div>
                                     <span class="text-xs font-mono kicker block mb-2">// 02. TECH STACK</span>
                                     <h3 class="text-xl font-bold text-white mb-6">핵심 기술 스택</h3>
                                     <div class="space-y-4">
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">UI</span>
                                             <span class="text-xs font-mono text-neutral-400">React</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Routing</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >React Router</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">React Router</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">State &amp; Data</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >Zustand · Firebase</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">Zustand · Firebase</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">3D</span>
                                             <span class="text-xs font-mono text-neutral-400">Three.js</span>
                                         </div>
                                     </div>
                                 </div>
-                                <a
-                                    class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all"
-                                    href="https://kwangjuyo-portfolio.vercel.app/"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <a class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all" href="https://kwangjuyo-portfolio.vercel.app/" rel="noopener noreferrer" target="_blank">
                                     <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>사이트 새
                                     탭에서 보기
                                 </a>
                             </div>
-                        </div>
+                        <div class="project-review glass-panel">
+<span class="kicker font-mono">DESIGN FOCUS</span><h3>프로젝트 핵심 포인트</h3>
+<p class="project-role">이벤트 UI · 브랜드 디자인</p>
+<div class="focus-grid">
+<article class="focus-item"><h4>이벤트 디자인</h4>
+<p>계절 프로모션, 색상·전통 문양과 상품 이미지의 균형</p></article><article class="focus-item"><h4>상품 경험</h4>
+<p>3D 식탁과 제품 크기·조합 비교, 구매 흐름의 연결</p></article><article class="focus-item"><h4>담당 업무</h4>
+<p>이벤트 페이지 중심 디자인 (5명 · 약 1.5개월 · 해당 분야 약 60% 기여)</p></article>
+</div>
+</div>
+</div>
                     </div>
                     <div class="project-detail-spacer" id="kwangjuyo-features">
                         <div class="flex items-center gap-4 mb-10">
-                            <span
-                                class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                >◇</span
-                            >
+                            <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                             <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1031,12 +697,8 @@
                                     주요 기능 및 구현 하이라이트
                                 </h3>
                                 <div class="grid grid-cols-1 gap-4">
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-images text-sm"></i>
                                         </div>
                                         <div>
@@ -1050,12 +712,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-list-check text-sm"></i>
                                         </div>
                                         <div>
@@ -1069,12 +727,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-layer-group text-sm"></i>
                                         </div>
                                         <div>
@@ -1093,18 +747,11 @@
 
                             <!-- Challenges & Engineering Problem Solving -->
                             <div class="glass-panel p-7 rounded-2xl border border-neutral-800">
-                                <span class="text-xs font-mono kicker block mb-3"
-                                    >// 04. CHALLENGES &amp; SOLUTIONS</span
-                                >
+                                <span class="text-xs font-mono kicker block mb-3">// 04. CHALLENGES &amp; SOLUTIONS</span>
                                 <h3 class="text-xl font-bold text-white mb-5">설계 과제와 해결 방법</h3>
                                 <div class="space-y-4">
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 01</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 01</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 회원과 비회원의 입력 차이
@@ -1116,13 +763,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 02</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 02</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 작은 화면에서의 주문 정보
@@ -1139,111 +781,76 @@
                         </div>
                     </div>
                 </div>
-                <div
-                    aria-labelledby="tab-btn-arcana"
-                    id="detail-arcana"
-                    role="tabpanel"
-                    class="hidden"
-                    tabindex="0"
-                >
+                <div aria-labelledby="tab-btn-arcana" id="detail-arcana" role="tabpanel" class="hidden" tabindex="0">
                     <div class="page-section" id="arcana-overview">
                         <!-- Overview Header -->
                         <div class="flex flex-col gap-8">
                             <div class="flex items-center gap-4 mb-2">
-                                <span
-                                    class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                    >◇</span
-                                >
+                                <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                                 <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                             </div>
                             <div class="glass-panel p-8 rounded-2xl border border-neutral-800">
                                 <span class="text-xs font-mono kicker block mb-2">// 01. OVERVIEW</span>
                                 <h3 class="text-2xl font-bold text-white mb-6">아르카나 · 균열의 서약</h3>
-                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">
-                                    판타지 카드 게임의 첫 시즌을 소개하는 사이트입니다. 세계관을 먼저 읽고
-                                    싶은 방문자와 바로 플레이하려는 방문자가 첫 화면에서 각자 필요한 경로를
-                                    고를 수 있도록 구성했습니다.
-                                </p>
-                                <div
-                                    class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800"
-                                >
+                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">오리지널 판타지 카드 게임의 세계관, 캐릭터, 카드 도감과 플레이 가이드에 접근할 수 있는 홍보 사이트입니다.</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800">
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >프로젝트 유형</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >카드 게임 소개 사이트</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">프로젝트 유형</span>
+                                        <span class="text-sm font-semibold text-white">카드 게임 소개 사이트</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >작업 형태</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">작업 형태</span>
                                         <span class="text-sm font-semibold text-white">개인 작업</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >주요 영역</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >세계관 · 게임 가이드</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">주요 영역</span>
+                                        <span class="text-sm font-semibold text-white">세계관 · 게임 가이드</span>
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between"
-                            >
+                            <div class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between">
                                 <div>
                                     <span class="text-xs font-mono kicker block mb-2">// 02. TECH STACK</span>
                                     <h3 class="text-xl font-bold text-white mb-6">핵심 기술 스택</h3>
                                     <div class="space-y-4">
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Markup</span>
                                             <span class="text-xs font-mono text-neutral-400">HTML5</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Styling</span>
                                             <span class="text-xs font-mono text-neutral-400">CSS3</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Interaction</span>
                                             <span class="text-xs font-mono text-neutral-400">JavaScript</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Storage</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >localStorage</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">localStorage</span>
                                         </div>
                                     </div>
                                 </div>
-                                <a
-                                    class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all"
-                                    href="https://mspark0509.github.io/game/"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <a class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all" href="https://mspark0509.github.io/game/" rel="noopener noreferrer" target="_blank">
                                     <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>사이트 새
                                     탭에서 보기
                                 </a>
                             </div>
-                        </div>
+                        <div class="project-review glass-panel">
+<span class="kicker font-mono">DESIGN FOCUS</span><h3>프로젝트 핵심 포인트</h3>
+<p class="project-role">개인 기획 · UI · 웹 구현</p>
+<div class="focus-grid">
+<article class="focus-item"><h4>세계관 전달</h4>
+<p>일러스트와 어두운 블루·골드 계열의 색채로 게임의 분위기 전달</p></article><article class="focus-item"><h4>카드 정보 위계</h4>
+<p>도감의 카드 이미지, 속성, 설명을 구분하여 비교</p></article><article class="focus-item"><h4>상호작용</h4>
+<p>사용자 상태 및 선택에 따라 메뉴와 화면 흐름을 명확하게 제공</p></article>
+</div>
+</div>
+</div>
                     </div>
                     <div class="project-detail-spacer" id="arcana-features">
                         <div class="flex items-center gap-4 mb-10">
-                            <span
-                                class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                >◇</span
-                            >
+                            <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                             <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1254,12 +861,8 @@
                                     주요 기능 및 구현 하이라이트
                                 </h3>
                                 <div class="grid grid-cols-1 gap-4">
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-images text-sm"></i>
                                         </div>
                                         <div>
@@ -1273,12 +876,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-list-check text-sm"></i>
                                         </div>
                                         <div>
@@ -1292,12 +891,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-layer-group text-sm"></i>
                                         </div>
                                         <div>
@@ -1315,18 +910,11 @@
 
                             <!-- Challenges & Engineering Problem Solving -->
                             <div class="glass-panel p-7 rounded-2xl border border-neutral-800">
-                                <span class="text-xs font-mono kicker block mb-3"
-                                    >// 04. CHALLENGES &amp; SOLUTIONS</span
-                                >
+                                <span class="text-xs font-mono kicker block mb-3">// 04. CHALLENGES &amp; SOLUTIONS</span>
                                 <h3 class="text-xl font-bold text-white mb-5">설계 과제와 해결 방법</h3>
                                 <div class="space-y-4">
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 01</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 01</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 일러스트 위에 놓이는 문구
@@ -1338,13 +926,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 02</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 02</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 첫 방문과 재방문의 차이
@@ -1361,109 +944,76 @@
                         </div>
                     </div>
                 </div>
-                <div
-                    aria-labelledby="tab-btn-indebox"
-                    id="detail-indebox"
-                    role="tabpanel"
-                    class="hidden"
-                    tabindex="0"
-                >
+                <div aria-labelledby="tab-btn-indebox" id="detail-indebox" role="tabpanel" class="hidden" tabindex="0">
                     <div class="page-section" id="indebox-overview">
                         <!-- Overview Header -->
                         <div class="flex flex-col gap-8">
                             <div class="flex items-center gap-4 mb-2">
-                                <span
-                                    class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                    >◇</span
-                                >
+                                <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                                 <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                             </div>
                             <div class="glass-panel p-8 rounded-2xl border border-neutral-800">
                                 <span class="text-xs font-mono kicker block mb-2">// 01. OVERVIEW</span>
                                 <h3 class="text-2xl font-bold text-white mb-6">인디박스 · Indebox</h3>
-                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">
-                                    공간 사진에서 발견한 가구를 실제 구매 조건과 비교할 수 있는 쇼핑몰입니다.
-                                    추천 상품에서 크기와 가격을 살펴보고 상세 옵션 선택, 장바구니, 주문 내역
-                                    확인까지 이어지도록 구성했습니다.
-                                </p>
-                                <div
-                                    class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800"
-                                >
+                                <p class="text-neutral-300 text-sm leading-relaxed mb-6 font-light">공간 사진에서 가구를 발견하고 상품 상세 옵션, 장바구니, 주문 내역으로 이어지는 가구 쇼핑몰입니다.</p>
+                                <div class="grid grid-cols-2 sm:grid-cols-3 gap-6 pt-6 border-t border-neutral-800">
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >프로젝트 유형</span
-                                        >
-                                        <span class="text-sm font-semibold text-white"
-                                            >가구 쇼핑몰 리뉴얼</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">프로젝트 유형</span>
+                                        <span class="text-sm font-semibold text-white">가구 쇼핑몰 리뉴얼</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >작업 형태</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">작업 형태</span>
                                         <span class="text-sm font-semibold text-white">개인 작업</span>
                                     </div>
                                     <div>
-                                        <span class="text-[11px] font-mono text-neutral-500 block"
-                                            >주요 영역</span
-                                        >
+                                        <span class="text-[11px] font-mono text-neutral-500 block">주요 영역</span>
                                         <span class="text-sm font-semibold text-white">상품 탐색 · 구매</span>
                                     </div>
                                 </div>
                             </div>
-                            <div
-                                class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between"
-                            >
+                            <div class="glass-panel p-8 rounded-2xl border border-neutral-800 flex flex-col justify-between">
                                 <div>
                                     <span class="text-xs font-mono kicker block mb-2">// 02. TECH STACK</span>
                                     <h3 class="text-xl font-bold text-white mb-6">핵심 기술 스택</h3>
                                     <div class="space-y-4">
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">UI</span>
                                             <span class="text-xs font-mono text-neutral-400">React</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Routing</span>
-                                            <span class="text-xs font-mono text-neutral-400"
-                                                >React Router</span
-                                            >
+                                            <span class="text-xs font-mono text-neutral-400">React Router</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">State</span>
                                             <span class="text-xs font-mono text-neutral-400">Zustand</span>
                                         </div>
-                                        <div
-                                            class="flex items-center justify-between border-b border-neutral-800/80 pb-3"
-                                        >
+                                        <div class="flex items-center justify-between border-b border-neutral-800/80 pb-3">
                                             <span class="text-xs text-neutral-300">Data</span>
                                             <span class="text-xs font-mono text-neutral-400">Firebase</span>
                                         </div>
                                     </div>
                                 </div>
-                                <a
-                                    class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all"
-                                    href="https://indebox-portfolio-theta.vercel.app/"
-                                    rel="noopener noreferrer"
-                                    target="_blank"
-                                >
+                                <a class="mt-6 py-2.5 w-full bg-neutral-900 border border-neutral-700 hover:border-white text-neutral-200 hover:text-white rounded-lg text-xs font-mono text-center block transition-all" href="https://indebox-portfolio-theta.vercel.app/" rel="noopener noreferrer" target="_blank">
                                     <i class="fa-solid fa-arrow-up-right-from-square mr-2"></i>사이트 새
                                     탭에서 보기
                                 </a>
                             </div>
-                        </div>
+                        <div class="project-review glass-panel">
+<span class="kicker font-mono">DESIGN FOCUS</span><h3>프로젝트 핵심 포인트</h3>
+<p class="project-role">개인 UI/UX · 프론트엔드</p>
+<div class="focus-grid">
+<article class="focus-item"><h4>상품 탐색</h4>
+<p>추천 공간·카테고리와 제품 상세를 유기적으로 연결</p></article><article class="focus-item"><h4>구매 의사결정</h4>
+<p>색상·수량·가격과 선택 상태를 명확하게 보여주는 UI</p></article><article class="focus-item"><h4>상태 관리</h4>
+<p>장바구니와 로그인 상태를 구성하고 반응형 레이아웃 점검</p></article>
+</div>
+</div>
+</div>
                     </div>
                     <div class="project-detail-spacer" id="indebox-features">
                         <div class="flex items-center gap-4 mb-10">
-                            <span
-                                class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                >◇</span
-                            >
+                            <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
                             <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
@@ -1474,12 +1024,8 @@
                                     주요 기능 및 구현 하이라이트
                                 </h3>
                                 <div class="grid grid-cols-1 gap-4">
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-images text-sm"></i>
                                         </div>
                                         <div>
@@ -1493,12 +1039,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-list-check text-sm"></i>
                                         </div>
                                         <div>
@@ -1512,12 +1054,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4"
-                                    >
-                                        <div
-                                            class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800"
-                                        >
+                                    <div class="bg-neutral-950 p-5 rounded-xl border border-neutral-800/80 flex items-start gap-4">
+                                        <div class="w-10 h-10 shrink-0 rounded-lg bg-neutral-900 flex items-center justify-center text-white border border-neutral-800">
                                             <i class="fa-solid fa-layer-group text-sm"></i>
                                         </div>
                                         <div>
@@ -1535,18 +1073,11 @@
 
                             <!-- Challenges & Engineering Problem Solving -->
                             <div class="glass-panel p-7 rounded-2xl border border-neutral-800">
-                                <span class="text-xs font-mono kicker block mb-3"
-                                    >// 04. CHALLENGES &amp; SOLUTIONS</span
-                                >
+                                <span class="text-xs font-mono kicker block mb-3">// 04. CHALLENGES &amp; SOLUTIONS</span>
                                 <h3 class="text-xl font-bold text-white mb-5">설계 과제와 해결 방법</h3>
                                 <div class="space-y-4">
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 01</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 01</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 같은 옵션의 중복 담기
@@ -1558,13 +1089,8 @@
                                             </p>
                                         </div>
                                     </div>
-                                    <div
-                                        class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4"
-                                    >
-                                        <span
-                                            class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0"
-                                            >과제 02</span
-                                        >
+                                    <div class="p-5 rounded-xl bg-neutral-950 border border-neutral-800/80 flex flex-col md:flex-row md:items-start gap-4">
+                                        <span class="px-3 py-1 rounded bg-neutral-900 text-white font-mono text-xs border border-neutral-800 shrink-0">과제 02</span>
                                         <div>
                                             <h4 class="text-base font-semibold text-white mb-1.5">
                                                 페이지를 옮길 때의 상태 표시
@@ -1586,8 +1112,8 @@
         <!-- Toast Notification Widget -->
 
         <script defer src="./js/stars.js?v=2"></script>
-        <script defer src="./js/planets.js?v=2"></script>
+        <script defer src="./js/planets.js?v=3"></script>
         <script defer src="./js/common.js?v=2"></script>
-        <script defer src="./js/projects.js?v=2"></script>
+        <script defer src="./js/projects.js?v=3"></script>
     </body>
 </html>

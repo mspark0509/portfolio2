@@ -325,7 +325,7 @@
             return;
         }
 
-        if (reduce.matches) {
+        if (reduce.matches || current !== 'main') {
             if (item.href) {
                 location.href = item.href;
             }
@@ -451,7 +451,7 @@
         }
         jumpFrame = requestAnimationFrame(step);
     }
-    const desktop = matchMedia('(min-width: 1024px) and (min-height: 560px)');
+    const desktop = matchMedia('(min-width: 1280px) and (min-height: 560px)');
     let previousWheel = -Infinity;
     let previousDirection = 0;
     function sectionWheel(e) {
@@ -498,7 +498,7 @@
 
     function syncWheel() {
         window.removeEventListener('wheel', sectionWheel);
-        if (desktop.matches && !reduce.matches)
+        if (current === 'main' && desktop.matches && !reduce.matches)
             window.addEventListener('wheel', sectionWheel, { passive: false });
     }
     desktop.addEventListener('change', syncWheel);
@@ -507,9 +507,9 @@
     const sectionNames = {
         'section-main': '첫 화면',
         'section-more': '포트폴리오 소개',
-        'section-showcase': '해비치 · 바이헤이데이',
-        'showcase-03': '쿠팡플레이 · 광주요',
-        'showcase-05': '아르카나 · 인디박스',
+        'section-showcase': '팀 프로젝트',
+        
+        'showcase-05': '개인 프로젝트',
         'section-preview': '사이트 미리보기',
         'section-reflections': '프로젝트 제작 소감',
         'section-coverletter': '자기소개서'
@@ -805,10 +805,14 @@
     }
 
     function init() {
+        if (current !== 'main') {
+            root.classList.add('is-subpage');
+            root.classList.remove('planet-arriving', 'planet-reveal', 'planet-cover');
+            try { sessionStorage.removeItem('planetArrive'); } catch (_) {}
+        }
         buildPlanets();
-
         buildBurger();
-        setupOrbit();
+        if (current === 'main') setupOrbit();
         buildSectionNav();
 
         // 프로젝트 소개 페이지: 프로젝트 탭을 바꾸면 보이는 섹션이 달라지므로 다시 만듭니다.

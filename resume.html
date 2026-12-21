@@ -1,8 +1,7 @@
 <!doctype html>
-
 <html class="scroll-smooth" lang="ko">
     <head>
-        <meta charset="utf-8" />
+        <meta charset="utf-8">
         <script>
             try {
                 if (sessionStorage.getItem('planetArrive')) {
@@ -14,57 +13,38 @@
             } catch (e) {}
         </script>
 
-        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-        <title>PORTFOLIO.DEV | 소감 & 자기소개서</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>PORTFOLIO.DEV | 소감 &amp; 자기소개서</title>
         <!-- Tailwind CSS -->
-        <link rel="stylesheet" href="./css/utilities.css?v=2" />
+        <link rel="stylesheet" href="./css/utilities.css?v=2">
         <!-- Google Fonts -->
-        <link href="https://fonts.googleapis.com" rel="preconnect" />
-        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap"
-            rel="stylesheet"
-        />
+        <link href="https://fonts.googleapis.com" rel="preconnect">
+        <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
+        <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600&amp;family=Inter:wght@300;400;500;600;700;800;900&amp;family=Noto+Sans+KR:wght@300;400;500;700;900&amp;display=swap" rel="stylesheet">
         <!-- FontAwesome Icons -->
-        <link
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
-            rel="stylesheet"
-        />
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-        <link rel="stylesheet" href="./css/common.css?v=2" />
-        <link href="./css/resume.css?v=2" rel="stylesheet" />
-        <link href="./css/planets.css?v=2" rel="stylesheet" />
-        <link href="./css/responsive-system.css?v=4" rel="stylesheet" />
+        <link rel="stylesheet" href="./css/common.css?v=2">
+        <link href="./css/resume.css?v=2" rel="stylesheet">
+        <link href="./css/planets.css?v=2" rel="stylesheet">
+        <link href="./css/responsive-system.css?v=6" rel="stylesheet">
     </head>
 
     <body class="relative min-h-screen selection:bg-white selection:text-black">
         <div aria-hidden="true" class="galaxy-bg"></div>
-        <canvas aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none" id="stars"></canvas
-        <a class="skip-link" href="#main">본문 바로가기</a>
+        <canvas aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none" id="stars"></canvas>본문 바로가기
         <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
-        <div
-            class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"
-        ></div>
+        <div class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"></div>
         <!-- Scroll Progress Bar -->
-        <div
-            aria-hidden="true"
-            class="fixed top-0 left-0 h-[3px] bg-white z-50 transition-all duration-150"
-            id="scrollProgress"
-            style="width: 100%; transform: scaleX(0); transform-origin: left"
-        ></div>
+        <div aria-hidden="true" class="fixed top-0 left-0 h-[3px] bg-white z-50 transition-all duration-150" id="scrollProgress" style="width: 100%; transform: scaleX(0); transform-origin: left"></div>
         <!-- Main Dynamic Content Wrapper -->
         <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="main">
             <section aria-labelledby="heading-3" class="tab-content" id="page-resume">
                 <!-- Section 1: 제목 + 프로젝트 제작 소감 -->
                 <div class="page-section" id="section-reflections">
                     <div class="text-center md:text-left border-b border-neutral-800 pb-10">
-                        <span class="text-xs font-mono kicker block mb-3"
-                            >// REFLECTION &amp; COVER LETTER</span
-                        >
-                        <h1
-                            class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4"
-                            id="heading-3"
-                        >
+                        <span class="text-xs font-mono kicker block mb-3">// REFLECTION &amp; COVER LETTER</span>
+                        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4" id="heading-3">
                             프로젝트 소감 및 자기소개서
                         </h1>
                         <p class="text-neutral-400 text-sm max-w-3xl">
@@ -75,10 +55,7 @@
                     <!-- Part 1: Project Reflections (프로젝트 제작 소감) -->
                     <div class="mt-16">
                         <div class="flex items-center gap-4 mb-10">
-                            <span
-                                class="w-8 h-8 rounded-lg bg-white text-black font-extrabold flex items-center justify-center text-base underline"
-                                >◇</span
-                            >
+                            <span class="w-8 h-8 rounded-lg bg-white text-black font-extrabold flex items-center justify-center text-base underline">◇</span>
                             <h2 class="text-2xl font-bold text-white tracking-tight">
                                 프로젝트 제작 소감 (Project Reflections)
                             </h2>
@@ -124,187 +101,63 @@
                     </div>
                 </div>
                 <!-- Section 2: 자기소개서 -->
-                <div class="page-section" id="section-coverletter">
-                    <div>
-                        <div class="flex items-center gap-4 mb-10">
-                            <span
-                                class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline"
-                                >◇</span
-                            >
-                            <h2 class="text-2xl font-bold text-white tracking-tight">
-                                자기소개서 (Cover Letter)
-                            </h2>
-                        </div>
-                        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                            <!-- Profile Card -->
-                            <div
-                                class="glass-panel p-6 rounded-2xl border border-neutral-800 flex flex-col justify-between"
-                            >
-                                <div>
-                                    <div
-                                        class="w-20 h-20 rounded-2xl bg-neutral-900 border border-neutral-700 flex items-center justify-center text-white text-3xl font-black mb-6"
-                                    >
-                                        DEV
-                                    </div>
-                                    <h3 class="text-2xl font-extrabold text-white mb-1">
-                                        박민수 / 프론트엔드
-                                    </h3>
-                                    <p class="text-xs font-mono text-neutral-400 mb-6">
-                                        Frontend Developer &amp; Web Publisher
-                                    </p>
-                                    <div
-                                        class="space-y-4 text-xs text-neutral-300 border-t border-neutral-800 pt-6"
-                                    >
-                                        <div class="flex items-center gap-3">
-                                            <i class="fa-solid fa-envelope text-neutral-500 w-4"></i>
-                                            <span>mspark0509@gmail.com</span>
-                                        </div>
-                                        <div class="flex items-center gap-3">
-                                            <i class="fa-brands fa-github text-neutral-500 w-4"></i>
-                                            <span>github.com/mspark0509</span>
-                                        </div>
-                                        <div class="flex items-center gap-3">
-                                            <i class="fa-solid fa-location-dot text-neutral-500 w-4"></i>
-                                            <span>Seoul, South Korea</span>
-                                        </div>
-                                    </div>
-                                </div>
-                                <div class="mt-8 pt-6 border-t border-neutral-800">
-                                    <span class="text-xs font-mono text-neutral-600 block mb-3"
-                                        >// CORE TECHNICAL SKILLS</span
-                                    >
-                                    <div class="space-y-3">
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="text-neutral-300">HTML5 / Semantic CSS3</span>
-                                                <span class="font-mono text-neutral-400">88%</span>
-                                            </div>
-                                            <div
-                                                class="w-full bg-neutral-900 h-1.5 rounded-full overflow-hidden"
-                                            >
-                                                <div
-                                                    class="bg-white h-full rounded-full"
-                                                    style="width: 88%"
-                                                ></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="text-neutral-300">JavaScript (ES6+)</span>
-                                                <span class="font-mono text-neutral-400">75%</span>
-                                            </div>
-                                            <div
-                                                class="w-full bg-neutral-900 h-1.5 rounded-full overflow-hidden"
-                                            >
-                                                <div
-                                                    class="bg-white h-full rounded-full"
-                                                    style="width: 75%"
-                                                ></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="text-neutral-300"
-                                                    >Responsive Web Architecture</span
-                                                >
-                                                <span class="font-mono text-neutral-400">80%</span>
-                                            </div>
-                                            <div
-                                                class="w-full bg-neutral-900 h-1.5 rounded-full overflow-hidden"
-                                            >
-                                                <div
-                                                    class="bg-white h-full rounded-full"
-                                                    style="width: 80%"
-                                                ></div>
-                                            </div>
-                                        </div>
-                                        <div>
-                                            <div class="flex justify-between text-xs mb-1">
-                                                <span class="text-neutral-300"
-                                                    >UI/UX Motion &amp; Interaction</span
-                                                >
-                                                <span class="font-mono text-neutral-400">78%</span>
-                                            </div>
-                                            <div
-                                                class="w-full bg-neutral-900 h-1.5 rounded-full overflow-hidden"
-                                            >
-                                                <div
-                                                    class="bg-white h-full rounded-full"
-                                                    style="width: 78%"
-                                                ></div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                            <!-- Cover Letter Text Sections -->
-                            <div class="lg:col-span-2 space-y-4">
-                                <!-- Q1 -->
-                                <div class="glass-panel p-6 rounded-2xl border border-neutral-800">
-                                    <span class="text-xs font-mono kicker block mb-2"
-                                        >// 01. MOTIVATION &amp; ESSENCE</span
-                                    >
-                                    <h3 class="text-xl font-bold text-white mb-4">
-                                        "탄탄한 기본기와 감각적인 비주얼을 이어주는 프론트엔드 개발자"
-                                    </h3>
-                                    <p class="text-neutral-300 text-sm leading-relaxed font-light mb-4">
-                                        프론트엔드 개발은 사용자가 가장 먼저 마주하는 웹의 첫인상입니다. 잘
-                                        짜인 화면은 단순한 데이터 표시를 넘어 브랜딩의 가치를 격상시킨다고
-                                        믿습니다.
-                                    </p>
-                                    <p class="text-neutral-300 text-sm leading-relaxed font-light">
-                                        저는 웹 표준과 웹 접근성을 준수하는 시맨틱 마크업을 바탕으로, 사용자
-                                        관점에서의 직관적이고 아름다운 UI/UX를 구현하는 데 깊은 보람을
-                                        느낍니다. 해비치 리조트 프로젝트와 바이헤이데이 퍼니처 프로젝트는
-                                        이처럼 섬세한 디자인 감수성과 기술적 완성도를 결합하고자 했던 대표적인
-                                        결실입니다.
-                                    </p>
-                                </div>
-                                <!-- Q2 -->
-                                <div class="glass-panel p-6 rounded-2xl border border-neutral-800">
-                                    <span class="text-xs font-mono kicker block mb-2"
-                                        >// 02. PROBLEM SOLVING &amp; VALUE</span
-                                    >
-                                    <h3 class="text-xl font-bold text-white mb-4">
-                                        집요한 디테일과 문제 해결을 향한 열정
-                                    </h3>
-                                    <p class="text-neutral-300 text-sm leading-relaxed font-light mb-4">
-                                        개발 과정에서 예기치 않은 디스플레이 왜곡이나 모바일 터치 이벤트
-                                        오류가 발생했을 때, 임시방편의 해결책에 그치지 않고 문제의 근본
-                                        원인(Root Cause)을 CSS 스펙과 DOM 라이프사이클 관점에서 파악하려고
-                                        노력합니다.
-                                    </p>
-                                    <p class="text-neutral-300 text-sm leading-relaxed font-light">
-                                        디자이너의 정교한 의도를 코드로 완벽하게 이식하는 높은 이해도를 가지고
-                                        있으며, 기획자 및 팀원과의 원활한 소통을 통해 서비스의 품질을 꾸준히
-                                        고도화할 준비가 되어 있습니다.
-                                    </p>
-                                </div>
-                                <!-- Q3 -->
-                                <div class="glass-panel p-6 rounded-2xl border border-neutral-800">
-                                    <span class="text-xs font-mono kicker block mb-2"
-                                        >// 03. FUTURE VISION &amp; ASPIRATION</span
-                                    >
-                                    <h3 class="text-xl font-bold text-white mb-4">
-                                        지속적으로 진화하는 개발자로서의 비전
-                                    </h3>
-                                    <p class="text-neutral-300 text-sm leading-relaxed font-light">
-                                        변화가 빠른 프론트엔드 생태계 속에서 모던 JavaScript 기술 모듈과 성능
-                                        최적화 방법론을 지속해서 습득하고 있습니다. 앞으로도 사용자가 매일
-                                        마주하고 싶어 하는 매력적이고 유연한 디지털 플랫폼을 만드는 프론트엔드
-                                        엔지니어로서 지속 가능한 성장을 이어갈 것입니다.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
+                <div id="section-coverletter" class="page-section resume-content">
+<div class="resume-heading">
+<span class="kicker font-mono">RESUME &amp; COVER LETTER</span><h2 class="portfolio-section-title">이력서 &amp; 자기소개서</h2>
+</div>
+<div class="resume-profile glass-panel">
+<div>
+<span class="kicker font-mono">PROFILE</span><h3>박민수</h3>
+<p class="resume-role">UI/UX Designer · Web Publisher · Frontend Developer</p>
+<p>디지털 디자인 실무 3년 8개월과 UI/UX·웹 프론트엔드 교육 경험을 바탕으로 사용자 중심 화면 설계와 웹 구현을 함께 고민합니다.</p>
+<a href="mailto:id88600993@gmail.com">id88600993@gmail.com</a>
+</div>
+<div>
+<h4>핵심 역량</h4>
+<div class="project-tech-tags">
+<span class="tech-tag">Figma</span><span class="tech-tag">Photoshop</span><span class="tech-tag">Illustrator</span><span class="tech-tag">UI/UX</span><span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">SCSS</span><span class="tech-tag">JavaScript</span><span class="tech-tag">React</span><span class="tech-tag">TypeScript</span><span class="tech-tag">Git</span>
+</div>
+</div>
+</div>
+<div class="resume-timeline glass-panel">
+<h3>경력 및 교육</h3>
+<article class="resume-event"><span class="event-date">2015.04–2018.11</span><div>
+<h4>소프트온넷 · 사원</h4>
+<p>PPT, 제품·행사 배너, 팸플릿, 포스터 디자인. 소프트웨어 UI 디자인 보조 경험.</p>
+</div></article><article class="resume-event"><span class="event-date">2026.06–2026.12</span><div>
+<h4>이젠아카데미 DX교육센터</h4>
+<p>UX/UI 디자인 웹 프론트엔드 개발 부트캠프 (생성형 AI·Figma). 3차례 팀 프로젝트 경험.</p>
+</div></article><article class="resume-event"><span class="event-date">2019.11–2023.02</span><div>
+<h4>SBS게임아카데미</h4>
+<p>게임원화, 크리쳐 디자인, 게임 UI/UX 디자인 과정.</p>
+</div></article><article class="resume-event"><span class="event-date">2025.08–2026.01</span><div>
+<h4>세븐일레븐 도선카페점</h4>
+<p>편의점 아르바이트 · 6개월.</p>
+</div></article><article class="resume-event"><span class="event-date">2015.09–2015.11</span><div>
+<h4>인도 델리 체험학습</h4>
+<p>3D 그래픽·시각디자인 실습 및 영어회화 학습.</p>
+</div></article><article class="resume-event"><span class="event-date">2015.06</span><div>
+<h4>프로그래밍기능사</h4>
+<p>한국산업인력공단</p>
+</div></article><article class="resume-event"><span class="event-date">2015</span><div>
+<h4>서울디지텍고등학교</h4>
+<p>졸업 (이력서에는 2015년 졸업으로 표기)</p>
+</div></article>
+</div>
+<div class="cover-letter-list">
+<h3 class="portfolio-section-title">COVER LETTER</h3>
+<article class="glass-panel resume-letter"><h4>01. 성장과정</h4>
+<p>20살에 소프트웨어 회사에 산업기능요원으로 입사해 3년 넘게 프레젠테이션, 배너, 팸플릿, 포스터 등 디자인 업무를 담당했습니다. 작업의 목적과 전달 대상을 먼저 파악하며 디자인은 정보를 효과적으로 표현하는 과정임을 배웠습니다. 소프트웨어 UI 디자인 보조 경험을 계기로 UI/UX에 관심을 갖고 6개월간 Figma, HTML, CSS, JavaScript, React, SCSS, TypeScript를 학습했습니다. 실무 디자인 경험과 새로운 웹 구현 역량을 연결하며 꾸준히 성장하고 있습니다.</p></article><article class="glass-panel resume-letter"><h4>02. 직무 경험</h4>
+<p>6개월의 교육 과정에서 3차례 팀 프로젝트를 진행했습니다. 바이헤이데이(5명·약 2개월 반)는 멤버십 페이지 UI 디자인·퍼블리싱에 약 70% 기여했고, 쿠팡플레이(6명·약 2개월)는 스포츠 페이지 UI/UX·React 구현에 약 60% 기여하며 리그별 상세·경기 일정·TV 탐색을 점검했습니다. 광주요(5명·약 1개월 반)는 이벤트 페이지 디자인에 약 60% 기여하고 전통 문양과 상품 이미지의 시각적 위계를 구성했습니다. 사용자의 이용 흐름과 실제 구현 가능성을 함께 고려하고, 팀원과 기준을 조율하는 방법을 배웠습니다.</p></article><article class="glass-panel resume-letter"><h4>03. 성격의 장단점</h4>
+<p>새로운 환경에 적응하고 다른 사람의 의견을 경청하는 것이 강점입니다. 팀 프로젝트에서도 의견의 이유를 이해하고 프로젝트 목적에 더 적합한 방향을 함께 고민했습니다. 반면 정확하게 전달하려다 답변이 늦어질 때가 있어, 핵심부터 전달하는 연습과 꾸준한 독서로 신속하고 명확한 소통을 연습하고 있습니다.</p></article><article class="glass-panel resume-letter"><h4>04. 지원동기 및 포부</h4>
+<p>디자인 실무 경험에 웹 구현 역량을 더해 사용자가 편리하게 이용할 수 있는 서비스를 만들고 싶습니다. 입사 후 회사의 서비스와 업무 방식을 빠르게 파악하고, Figma 화면 설계와 HTML·CSS·JavaScript 구현 능력을 발전시키겠습니다. React·SCSS·TypeScript도 실무에 활용할 수 있도록 꾸준히 학습하며, 가독성·편의성·반응형 환경을 함께 고려해 맡은 업무의 완성도를 높이겠습니다. 장기적으로 기획 의도를 이해하고 화면 설계부터 웹 구현까지 폭넓게 기여하는 실무자가 되겠습니다.</p></article>
+</div>
+</div></section>
         </main>
         <!-- Toast Notification Widget -->
 
         <script defer src="./js/stars.js?v=2"></script>
-        <script defer src="./js/planets.js?v=2"></script>
+        <script defer src="./js/planets.js?v=3"></script>
         <script defer src="./js/common.js?v=2"></script>
     </body>
 </html>
