@@ -1,4 +1,4 @@
-# 박민수 포트폴리오 — v6 / 디자인 시스템 개편
+# 박민수 포트폴리오 — v7 / 제목 위계 및 굵기 조정
 
 메인, 프로젝트 상세, 이력서·자기소개, 문의 화면으로 구성한 정적 포트폴리오입니다.
 Figma [GPT 디자인](https://www.figma.com/design/ZdoNpGcxKGTflEXfoXF49X/?node-id=89-2) · [가이드](https://www.figma.com/design/ZdoNpGcxKGTflEXfoXF49X/?node-id=215-6775) · [컴포넌트](https://www.figma.com/design/ZdoNpGcxKGTflEXfoXF49X/?node-id=215-5243).
@@ -36,13 +36,16 @@ PC ≥1280px, Tablet 768–1279px, Mobile ≤767px; 중간 폭은 유동형입�
 | Display/Name | 128/122 | 84/84 | 56/58 |
 | Display/Contact | 52/64 | 48/60 | 32/44 |
 | Heading/Page | 52/64 | 48/60 | 32/42 |
-| Heading/Section | 48/60 | 40/52 | 28/38 |
-| Heading/Card | 26/36 | 24/34 | 22/30 |
+| Heading/Section | 36/46 | 32/42 | 24/34 |
+| Heading/Card | 24/34 | 22/30 | 20/28 |
+| Heading/Project Name | 28/38 | 24/34 | 22/30 |
 | Body/Intro | 20/32 | 18/30 | 16/26 |
 | Body/Default | 18/30 | 18/30 | 16/26 |
 | Small/Label | 16/24 | 16/24 | 16/24 |
 | Action/Label | 18/26 | 16/24 | 16/24 |
 | Code/Body | 16/26 | 16/26 | 16/24 |
+
+TEAM PROJECTS 및 PERSONAL PROJECTS는 페이지 제목 크기(52/48/32px)를 적용합니다. 프로젝트 카드 이미지 안의 이름은 독립된 28/24/22px 토큰을 사용합니다. 모바일 제목은 600–700 굵기로 조정하고 본문은 기존 16px 최소 크기를 유지합니다.
 
 Inter(영문), Noto Sans KR(한글), Fira Code(기술/코드). 작은 본문 및 라벨 최소 16px. 한글 어절 단위 줄바꿈, 긴 URL·기술명은 필요 시 위치에 맞춰 줄바꿈합니다.
 

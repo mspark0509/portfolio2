@@ -452,7 +452,7 @@ html.show-layout-grid #main::after {
     #main :is(#heading-more, #heading-2, #heading-3, #heading-contact),
     #main :is(h2, h3, h4),
     #main :is(.text-xl, .text-2xl).font-bold,
-    #main .project-detail-spacer .p-5 h4 { font-weight: 500; }
+    #main .project-detail-spacer .p-5 h4 { font-weight: 700; }
     #main #section-contact > .grid { gap: 38px; }
     #main #section-contact .text-center > .kicker { margin-bottom: 24px; }
     #main #heading-contact { margin-bottom: 24px; }
@@ -540,8 +540,9 @@ html.show-layout-grid #main::after {
  --mp-display-name-size:128px;--mp-display-name-line-height:122px;
  --mp-display-contact-size:52px;--mp-display-contact-line-height:64px;
  --mp-heading-page-size:52px;--mp-heading-page-line-height:64px;
- --mp-heading-section-size:48px;--mp-heading-section-line-height:60px;
- --mp-heading-card-size:26px;--mp-heading-card-line-height:36px;
+ --mp-heading-section-size:36px;--mp-heading-section-line-height:46px;
+ --mp-heading-card-size:24px;--mp-heading-card-line-height:34px;
+ --mp-project-name-size:28px;--mp-project-name-line-height:38px;
  --mp-body-intro-size:20px;--mp-body-intro-line-height:32px;
  --mp-body-default-size:18px;--mp-body-default-line-height:30px;
  --mp-body-small-size:16px;--mp-body-small-line-height:24px;
@@ -564,8 +565,9 @@ html.show-layout-grid #main::after {
   --mp-display-name-size:84px;--mp-display-name-line-height:84px;
   --mp-display-contact-size:48px;--mp-display-contact-line-height:60px;
   --mp-heading-page-size:48px;--mp-heading-page-line-height:60px;
-  --mp-heading-section-size:40px;--mp-heading-section-line-height:52px;
-  --mp-heading-card-size:24px;--mp-heading-card-line-height:34px;
+  --mp-heading-section-size:32px;--mp-heading-section-line-height:42px;
+  --mp-heading-card-size:22px;--mp-heading-card-line-height:30px;
+  --mp-project-name-size:24px;--mp-project-name-line-height:34px;
   --mp-body-intro-size:18px;--mp-body-intro-line-height:30px;
   --mp-body-default-size:18px;--mp-body-default-line-height:30px;
   --mp-action-label-size:16px;--mp-action-label-line-height:24px;
@@ -587,8 +589,9 @@ html.show-layout-grid #main::after {
   --mp-display-name-size:56px;--mp-display-name-line-height:58px;
   --mp-display-contact-size:32px;--mp-display-contact-line-height:44px;
   --mp-heading-page-size:32px;--mp-heading-page-line-height:42px;
-  --mp-heading-section-size:28px;--mp-heading-section-line-height:38px;
-  --mp-heading-card-size:22px;--mp-heading-card-line-height:30px;
+  --mp-heading-section-size:24px;--mp-heading-section-line-height:34px;
+  --mp-heading-card-size:20px;--mp-heading-card-line-height:28px;
+  --mp-project-name-size:22px;--mp-project-name-line-height:30px;
   --mp-body-intro-size:16px;--mp-body-intro-line-height:26px;
   --mp-body-default-size:16px;--mp-body-default-line-height:26px;
   --mp-action-label-size:16px;--mp-action-label-line-height:24px;
@@ -620,7 +623,7 @@ body,#main{font-size:var(--mp-body-default-size);line-height:var(--mp-body-defau
 #main .personal-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--responsive-grid-gap)}
 #main .portfolio-project-card{min-width:0;display:flex;flex-direction:column}
 #main .portfolio-project-card .h-64{height:var(--responsive-card-media-height)}
-#main .portfolio-project-card .absolute.bottom-4 h3{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height)}
+#main .portfolio-project-card .absolute.bottom-4 h3{font-size:var(--mp-project-name-size);line-height:var(--mp-project-name-line-height);font-weight:700}
 #main .portfolio-project-card .p-6{padding:var(--responsive-card-padding)}
 #main .portfolio-project-card .p-6.pt-0{padding-top:0;gap:8px;flex-wrap:wrap}
 #main .portfolio-project-card .p-4{padding:14px;flex-wrap:wrap;gap:8px}
@@ -660,7 +663,7 @@ body,#main{font-size:var(--mp-body-default-size);line-height:var(--mp-body-defau
 #main .resume-letter p{color:#d1d4df}
 #main .project-detail-spacer .p-5 h4{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height)}
 #main .project-detail-spacer .p-5>div:last-child{min-width:0}
-#main #section-contact .glass-panel>h2{font-size:var(--mp-heading-card-size);line-height:var(--mp-heading-card-line-height)}
+#main #section-contact .glass-panel>h2{font-size:var(--mp-heading-section-size);line-height:var(--mp-heading-section-line-height)}
 #main #contactForm :is(input,textarea){font-size:16px;line-height:24px}
 .planet-label,.nav-sheet{font-size:16px;line-height:24px}
 @media(min-width:768px){
@@ -717,4 +720,4 @@ body,#main{font-size:var(--mp-body-default-size);line-height:var(--mp-body-defau
 @media(min-width:768px){
  #main .portfolio-project-card .btn-glow-sm.flex-1{flex:1 1 auto;width:auto}
 }
-#main .portfolio-section-title{font-size:var(--mp-heading-section-size);line-height:var(--mp-heading-section-line-height)}
+#main .portfolio-section-title{font-size:var(--mp-heading-page-size);line-height:var(--mp-heading-page-line-height)}
