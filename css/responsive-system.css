@@ -559,9 +559,9 @@ html.show-layout-grid #main::after {
 }
 @media (min-width:768px) and (max-width:1279.98px){
  :root{
-  --responsive-content-width:824px;--responsive-viewport-width:1040px;--responsive-viewport-height:1194px;
-  --grid-margin-left:168px;--grid-margin-right:48px;--grid-column-width:188px;--grid-gutter:24px;
-  --edge-left:clamp(132px,16.153846vw,192px);--edge-right:clamp(28px,4.615385vw,64px);
+  --responsive-content-width:800px;--responsive-viewport-width:1040px;--responsive-viewport-height:1194px;
+  --grid-margin-left:120px;--grid-margin-right:120px;--grid-column-width:182px;--grid-gutter:24px;
+  --edge-left:max(108px,calc((100% - 800px) / 2));--edge-right:var(--edge-left);
   --mp-display-name-size:84px;--mp-display-name-line-height:84px;
   --mp-display-contact-size:48px;--mp-display-contact-line-height:60px;
   --mp-heading-page-size:48px;--mp-heading-page-line-height:60px;
@@ -721,3 +721,160 @@ body,#main{font-size:var(--mp-body-default-size);line-height:var(--mp-body-defau
  #main .portfolio-project-card .btn-glow-sm.flex-1{flex:1 1 auto;width:auto}
 }
 #main .portfolio-section-title{font-size:var(--mp-heading-page-size);line-height:var(--mp-heading-page-line-height)}
+
+/* v8 · Collision-safe, viewport-aware layout and navigation. */
+html{scroll-snap-type:none!important;scroll-behavior:auto}
+#main :is(.page-section,.project-detail-spacer){scroll-snap-align:none;scroll-snap-stop:normal}
+:root{
+ --subsection-space:160px;
+ --subsection-half:80px;
+ --subsection-edge:112px;
+ --main-section-pad:clamp(36px,6.5dvh,88px);
+ --fixed-nav-width:132px;
+ --fixed-nav-item-height:124px;
+ --fixed-nav-gap:12px;
+ --fixed-nav-left:16px;
+ --fixed-nav-radius:12px;
+ --fixed-nav-image-width:64px;
+ --fixed-nav-image-height:44px;
+}
+@media(min-width:1280px){
+ :root{--edge-left:max(164px,calc((100% - 1216px)/2));--edge-right:var(--edge-left)}
+}
+@media(min-width:768px) and (max-width:1279.98px){
+ :root{
+  --subsection-space:128px;--subsection-half:64px;--subsection-edge:96px;
+  --fixed-nav-width:96px;--fixed-nav-item-height:128px;--fixed-nav-left:8px;--fixed-nav-gap:10px;
+  --fixed-nav-image-width:52px;--fixed-nav-image-height:40px;
+ }
+ #main .intro-code{justify-self:center;align-self:center}
+}
+@media(max-width:767.98px){
+ :root{--subsection-space:96px;--subsection-half:48px;--subsection-edge:88px}
+}
+@media(min-width:768px){
+ html:not(.is-subpage) #main #page-main>.page-section{
+   min-height:100dvh;height:auto; padding-block:var(--main-section-pad);
+   justify-content:center;
+ }
+ html:not(.is-subpage) #main #section-more>.text-center{padding-bottom:clamp(20px,3dvh,32px)}
+ html:not(.is-subpage) #main #section-more>.mt-16{margin-top:clamp(20px,3dvh,32px)}
+ html:not(.is-subpage) #main #section-more .mb-10{margin-bottom:clamp(20px,3dvh,32px)}
+}
+/* Lower viewport heights: reclaim vertical decorative space, not text size. */
+@media(min-width:1280px) and (max-height:1000px){
+ html:not(.is-subpage) #main #section-more .grid>.glass-panel{padding:24px;gap:16px}
+ html:not(.is-subpage) #main .showcase-head{padding-bottom:16px}
+ html:not(.is-subpage) #main .project-section{gap:24px}
+ html:not(.is-subpage) #main .portfolio-project-card .h-64{height:clamp(176px,24dvh,240px)}
+}
+/* Subpages use normal reading flow. Exactly 160/128/96px between
+   adjacent section content, not a forced viewport-shaped empty block. */
+html.is-subpage #main :is(.page-section,.project-detail-spacer),
+html.is-subpage #main [role=tabpanel]>.page-section{
+ min-height:0;height:auto;padding-block:var(--subsection-half);
+ justify-content:flex-start;scroll-margin-top:var(--subsection-edge);
+}
+html.is-subpage #main>section>.page-section:first-child,
+html.is-subpage #main #section-preview{padding-top:var(--subsection-edge)}
+html.is-subpage #main .project-detail-spacer,
+html.is-subpage #main #section-coverletter{padding-bottom:var(--subsection-edge)}
+html.is-subpage #main #section-contact{
+ min-height:100dvh;justify-content:center;padding-block:var(--subsection-edge);
+}
+html.is-subpage #main [role=tabpanel]>.page-section>.flex.flex-col.gap-8{
+ gap:var(--section-gap);
+}
+html.is-subpage #main .project-detail-spacer>.grid{gap:var(--section-gap)}
+html.is-subpage #main .project-detail-spacer>.flex.items-center{margin-bottom:var(--section-gap)}
+html.is-subpage #main .project-review{gap:24px}
+html.is-subpage #main .project-detail-spacer .p-5{padding:var(--component-detail-padding);gap:var(--component-detail-gap)}
+html.is-subpage #main .glass-panel{min-width:0}
+html.is-subpage #main .resume-content{gap:var(--section-gap)}
+/* Fixed, consistently sized button navigation. Navigation stays out of the content grid. */
+@media(min-width:768px){
+ html.is-subpage .planet-nav{
+  position:fixed;inset:0 auto 0 var(--fixed-nav-left);width:var(--fixed-nav-width);
+  height:100dvh;display:flex;flex-direction:column;align-items:stretch;justify-content:safe center;
+  gap:var(--fixed-nav-gap);padding-block:16px;overflow-y:auto;overflow-x:hidden;
+  overscroll-behavior:contain;scrollbar-width:thin;pointer-events:auto;
+ }
+ html.is-subpage .planet-nav .planet{
+  position:relative;inset:auto;flex:0 0 auto;width:100%;height:var(--fixed-nav-item-height);
+  min-height:var(--fixed-nav-item-height);padding:8px 6px;gap:6px;display:flex;
+  flex-direction:column;justify-content:center;align-items:center;
+  border:1px solid rgba(139,128,189,.35);border-radius:var(--fixed-nav-radius);
+  background:rgba(16,17,27,.94);transform:none!important;will-change:auto;
+ }
+ html.is-subpage .planet-nav .planet-img{
+  position:static;flex:0 0 auto;width:var(--fixed-nav-image-width);height:var(--fixed-nav-image-height);
+  object-fit:contain;transform:none!important;will-change:auto;filter:brightness(.75) saturate(.85);
+ }
+ html.is-subpage .planet-nav .planet-label{
+  position:static;display:block;width:100%;max-width:100%;margin:0;
+  font-family:var(--mp-font-family-kr);font-size:16px;line-height:22px;font-weight:500;
+  color:#c9cad5;text-align:center;white-space:normal;overflow-wrap:anywhere;word-break:keep-all;
+  transform:none!important;opacity:1!important;visibility:visible!important;text-shadow:none;
+ }
+ html.is-subpage .planet-nav .planet:is(:hover,:focus-visible,.is-active){background:#1b1d30;border-color:#9c96d8}
+ html.is-subpage .planet-nav .planet.is-active .planet-img{filter:brightness(1.08) saturate(1.06)}
+ html.is-subpage .planet-nav .planet.is-active .planet-label{color:#fff;font-weight:700}
+ html.is-subpage .planet-nav .planet:focus-visible{outline:2px solid #5eead4;outline-offset:-3px}
+ html.is-subpage .section-nav{z-index:46}
+}
+/* A narrow or short viewport uses animated side lanes rather than placing
+   planets across text and cards. Wide/tall screens keep the original orbit. */
+@media(min-width:768px){
+ html.orbit-lanes:not(.is-subpage) .planet{width:var(--orbit-icon-width,76px);height:62px;--d:54px}
+ html.orbit-lanes:not(.is-subpage) .planet-label{
+  width:var(--orbit-label-width,100px);max-width:var(--orbit-label-width,100px);
+  text-align:center;white-space:normal;word-break:keep-all;overflow-wrap:anywhere;
+  font-size:16px;line-height:22px;font-weight:600;
+  top:calc(100% + 6px);bottom:auto;margin:0!important;
+ }
+ html.orbit-lanes:not(.is-subpage) .planet-glow{width:76px;height:76px;margin:-38px 0 0 -38px}
+}
+
+/* Explicit Korean label line breaks and a balanced tablet contact form. */
+@media(min-width:768px){
+ html.is-subpage .planet-nav .planet-label{white-space:pre-line;word-break:keep-all;overflow-wrap:normal}
+ html.is-subpage .planet-label-desktop{display:block}
+ html.is-subpage .planet-label-tablet{display:none}
+}
+@media(min-width:768px) and (max-width:1279.98px){
+ html.is-subpage .planet-nav .planet{padding-block:6px}
+ html.is-subpage .planet-label-desktop{display:none}
+ html.is-subpage .planet-label-tablet{display:block}
+ #main #section-contact .glass-panel{width:100%;max-width:640px;margin-inline:auto}
+ #main #section-contact .text-center>p{max-width:none;margin-inline:0}
+}
+
+/* v9: selected device controls, fixed labels, and a unified project introduction. */
+#main #section-preview .viewport-controls button[aria-pressed="true"],
+#main #section-preview .viewport-controls button[aria-pressed="true"] *{
+ color:#101010!important;
+}
+#main #section-preview .viewport-controls button[aria-pressed="true"]{
+ background:#fff!important;border-color:#fff!important;opacity:1!important;font-weight:600;
+}
+#main #team-position{
+ position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;
+ overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+#main .slider-controls{position:relative;flex:none;gap:12px}
+#main .carousel-arrow{transition:background-color .18s,border-color .18s,opacity .18s}
+#main .carousel-arrow:not(:disabled):hover{background:#25263c;border-color:#9c96d8}
+#main .team-slider.is-sliding{scroll-snap-type:none!important;scroll-behavior:auto!important}
+:root{--project-content-half-gap:32px}
+html.is-subpage #main [role="tabpanel"]>.page-section{padding-bottom:var(--project-content-half-gap)}
+html.is-subpage #main [role="tabpanel"]>.project-detail-spacer{padding-top:var(--project-content-half-gap)}
+@media(min-width:768px){
+ html.is-subpage .planet-nav .planet-label{display:flex;flex-direction:column;align-items:center;gap:0;white-space:nowrap;font-size:16px;line-height:22px}
+ html.is-subpage .planet-nav .planet-menu-number,html.is-subpage .planet-nav .planet-menu-name{display:block;white-space:nowrap;word-break:keep-all;overflow-wrap:normal;text-align:center}
+ html.is-subpage .planet-nav .planet{padding-inline:3px}
+}
+@media(min-width:768px) and (max-width:1279.98px){
+ :root{--fixed-nav-width:108px;--fixed-nav-left:4px;--edge-left:max(120px,calc((100% - 800px)/2));--edge-right:var(--edge-left);--project-content-half-gap:24px}
+}
+@media(max-width:767.98px){:root{--project-content-half-gap:20px}}
+@media(prefers-reduced-motion:reduce){#main .carousel-arrow{transition:none}}

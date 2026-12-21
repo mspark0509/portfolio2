@@ -137,7 +137,15 @@
 
             // 행성 아래 메뉴 이름 (평소엔 꺼진 상태, 호버/선택 시 불이 켜짐)
             const lab = span('planet-label');
-            lab.textContent = item.label;
+            // Main orbit keeps its original labels. Fixed navigation uses number + intact title.
+            if (current !== 'main') {
+                const split = item.label.indexOf(' ');
+                const number = span('planet-menu-number');
+                number.textContent = item.label.slice(0, split);
+                const name = span('planet-menu-name');
+                name.textContent = item.label.slice(split + 1);
+                lab.append(number, name);
+            } else lab.textContent = item.label;
             el.appendChild(lab);
 
             el.addEventListener('click', (e) => onPlanetClick(e, item, el));
@@ -418,86 +426,104 @@
         });
     }
 
-    // One animation handles both section shortcuts and desktop wheel gestures.
-    let jumpFrame = 0,
-        wheelTarget = null;
+    // Section positions are measured from the real viewport and actual content.
+    // Native CSS snapping stays disabled: there must be only one scroll owner.
+    let jumpFrame = 0;
+    let previousWheel = -Infinity;
+    let previousDirection = 0;
+    const viewportHeight = () => document.documentElement.clientHeight || window.innerHeight;
+    const pageMaxScroll = () => Math.max(0, document.documentElement.scrollHeight - viewportHeight());
     function stopJump() {
         cancelAnimationFrame(jumpFrame);
         jumpFrame = 0;
-        wheelTarget = null;
     }
     for (const type of ['touchstart', 'pointerdown', 'keydown', 'resize', 'pagehide']) {
         window.addEventListener(type, stopJump, { passive: true });
     }
+
+    function sectionContentBounds(section) {
+        const visible = Array.from(section.children).filter(el => el.getClientRects().length);
+        const rect = section.getBoundingClientRect();
+        if (!visible.length) return { top: rect.top, bottom: rect.bottom };
+        const boxes = visible.map(el => el.getBoundingClientRect());
+        return {
+            top: Math.min(...boxes.map(r => r.top)),
+            bottom: Math.max(...boxes.map(r => r.bottom))
+        };
+    }
+
+    // Return only meaningful stops. Decorative blank padding must never require
+    // one extra wheel gesture. Truly taller content still has accessible stops.
+    function buildWheelStops(metrics, viewport, maximum) {
+        const stops = [0];
+        for (const { top, contentBottom } of metrics) {
+            const start = Math.max(0, Math.min(maximum, Math.round(top)));
+            stops.push(start);
+            const needed = Math.max(0, Math.round(contentBottom + 16 - viewport - start));
+            if (needed > 16 && contentBottom > top + viewport + 2) {
+                const count = Math.ceil(needed / (viewport * 0.80));
+                for (let i = 1; i <= count; i++) stops.push(Math.min(maximum, Math.round(start + needed * i / count)));
+            }
+        }
+        stops.sort((a, b) => a - b);
+        // Avoid a trailing phantom step when the last section already reaches its content.
+        return stops.filter((v,i) => i === 0 || v - stops[i-1] > 5);
+    }
+    function getWheelStops() {
+        const y = window.scrollY;
+        const metrics = sections.map(section => ({
+            top: y + section.getBoundingClientRect().top,
+            contentBottom: y + sectionContentBounds(section).bottom
+        }));
+        return buildWheelStops(metrics, viewportHeight(), pageMaxScroll());
+    }
     function goToSection(section, wheel = false) {
         stopJump();
         const start = window.scrollY;
-        const end = Math.min(
-            document.documentElement.scrollHeight - innerHeight,
-            typeof section === 'number' ? section : start + section.getBoundingClientRect().top
-        );
+        const end = Math.max(0, Math.min(pageMaxScroll(),
+            typeof section === 'number' ? section : start + section.getBoundingClientRect().top));
         const delta = end - start;
         if (reduce.matches || Math.abs(delta) < 2) {
             window.scrollTo({ top: end, behavior: 'instant' });
             return;
         }
-        if (wheel) wheelTarget = end;
-        const duration = wheel ? 640 : Math.min(1900, 1100 + (250 * Math.abs(delta)) / innerHeight);
+        const duration = wheel ? Math.min(720, Math.max(480, 560 * Math.abs(delta) / viewportHeight())) : Math.min(1050, 520 + 180 * Math.abs(delta) / viewportHeight());
         const begin = performance.now();
         function step(now) {
             const t = Math.min(1, Math.max(0, (now - begin) / duration));
-            window.scrollTo({ top: start + (delta * (1 - Math.cos(Math.PI * t))) / 2, behavior: 'instant' });
-            jumpFrame = t < 1 ? requestAnimationFrame(step) : 0;
+            window.scrollTo({ top: start + delta * (1 - Math.cos(Math.PI * t)) / 2, behavior: 'instant' });
+            if (t < 1) jumpFrame = requestAnimationFrame(step);
+            else { jumpFrame = 0; window.scrollTo({ top: end, behavior: 'instant' }); }
         }
         jumpFrame = requestAnimationFrame(step);
     }
-    const desktop = matchMedia('(min-width: 1280px) and (min-height: 560px)');
-    let previousWheel = -Infinity;
-    let previousDirection = 0;
+    const desktop = matchMedia('(min-width: 768px) and (min-height: 560px) and (any-pointer: fine)');
     function sectionWheel(e) {
-        if (
-            !desktop.matches ||
-            reduce.matches ||
-            e.ctrlKey ||
-            e.metaKey ||
-            e.shiftKey ||
-            Math.abs(e.deltaY) <= Math.abs(e.deltaX) ||
-            !e.cancelable ||
-            e.target.closest?.('input,textarea,select,[data-native-wheel],.overflow-y-auto,.overflow-auto')
-        )
-            return;
-        if (travelling || root.classList.contains('nav-open')) return;
+        if (!desktop.matches || reduce.matches || e.ctrlKey || e.metaKey || e.shiftKey ||
+            Math.abs(e.deltaY) <= Math.abs(e.deltaX) || !e.cancelable ||
+            e.target.closest?.('input,textarea,select,[data-native-wheel],.overflow-y-auto,.overflow-auto')) return;
+        if (travelling || root.classList.contains('nav-open') || !sections.length) return;
         const direction = Math.sign(e.deltaY);
+        if (!direction) return;
         const time = performance.now();
-        const continuing = direction === previousDirection && time - previousWheel < 110;
+        const continuing = direction === previousDirection && time - previousWheel < 160;
         previousWheel = time;
         previousDirection = direction;
         e.preventDefault();
-        if (continuing && jumpFrame) return;
+        // One physical gesture (including trackpad inertia) = one transition.
+        // Lock while animating. A fresh gesture immediately after completion works.
+        if (jumpFrame || continuing) return;
         const y = window.scrollY;
-        const max = Math.max(0, document.documentElement.scrollHeight - innerHeight);
-        const stops = [0];
-        for (const section of sections) {
-            const r = section.getBoundingClientRect();
-            const top = Math.max(0, Math.round(y + r.top));
-            stops.push(Math.min(max, top));
-            // Oversized sections need intermediate stops so no paragraph is skipped.
-            const overflow = Math.round(r.height - innerHeight);
-            if (overflow > 80) {
-                const count = Math.ceil(overflow / (innerHeight * 0.8));
-                for (let i = 1; i <= count; i++) stops.push(Math.min(max, top + (overflow * i) / count));
-            }
-        }
-        if (max - stops[stops.length - 1] > 4) stops.push(max);
-        const target = (direction > 0 ? stops : stops.reverse()).find((v) => direction * (v - y) > 4);
-
-        if (jumpFrame && target === wheelTarget) return;
+        const stops = getWheelStops();
+        const ordered = direction > 0 ? stops : stops.slice().reverse();
+        const target = ordered.find(v => direction * (v - y) > 8);
         if (target !== undefined) goToSection(target, true);
-        else stopJump();
     }
 
     function syncWheel() {
         window.removeEventListener('wheel', sectionWheel);
+        previousWheel = -Infinity;
+        previousDirection = 0;
         if (current === 'main' && desktop.matches && !reduce.matches)
             window.addEventListener('wheel', sectionWheel, { passive: false });
     }
@@ -624,11 +650,27 @@
     }
 
     // 크기/글자 크기는 리사이즈 때만 다시 읽습니다 (매 프레임 레이아웃 계산 방지).
-    const cache = { fs: 16, w: {}, h: {}, lw: {} };
+    const cache = { fs: 16, w: {}, h: {}, lw: {}, lh: {}, lanes: false, tablet: false, left: 0, right: 0 };
     const labelState = {};
     const compact = window.matchMedia('(max-width: 767px)'); // 모바일에서는 행성이 숨겨져 있으므로 계산 생략
     function measure() {
         cache.fs = parseFloat(getComputedStyle(root).fontSize) || 16;
+        const main = document.getElementById('main');
+        if (main && current === 'main') {
+            const cs = getComputedStyle(main);
+            const vw = document.documentElement.clientWidth || innerWidth;
+            const left = parseFloat(cs.paddingLeft) || 108;
+            const right = parseFloat(cs.paddingRight) || 108;
+            cache.tablet = vw < 1280;
+            // Keep the original continuous perimeter orbit on every desktop height.
+            // Only the narrow tablet layout uses its compact, collision-safe lane.
+            cache.lanes = cache.tablet;
+            cache.left = left / 2;
+            cache.right = vw - (right + 48) / 2;
+            root.classList.toggle('orbit-lanes', cache.lanes);
+            root.style.setProperty('--orbit-icon-width', Math.max(48, Math.min(cache.tablet ? 72 : 88, left - 24, cache.tablet ? left - 24 : right - 60)) + 'px');
+            root.style.setProperty('--orbit-label-width', Math.max(76, Math.min(cache.tablet ? 94 : 108, left - 16, cache.tablet ? left - 16 : right - 60)) + 'px');
+        }
         MENU.forEach((m) => {
             const el = planetEls[m.key];
             if (!el) return;
@@ -636,17 +678,18 @@
             cache.h[m.key] = el.offsetHeight;
             const lb = el.querySelector('.planet-label');
             cache.lw[m.key] = lb ? lb.offsetWidth : 0;
+            cache.lh[m.key] = lb ? lb.offsetHeight : 0;
         });
     }
 
     function scheduleOrbitFrame() {
-        if (orbitRaf || document.hidden || compact.matches) return;
+        if (current !== 'main' || orbitRaf || document.hidden || compact.matches) return;
         orbitRaf = requestAnimationFrame(orbitFrame);
     }
 
     function orbitFrame(t, initial = false) {
         orbitRaf = 0;
-        if (document.hidden || compact.matches) {
+        if (current !== 'main' || document.hidden || compact.matches) {
             lastT = 0;
             return;
         }
@@ -676,6 +719,28 @@
         const vw = window.innerWidth;
         const vh = window.innerHeight;
         const fs = cache.fs;
+        // Tablets retain the compact side lane; desktop always follows its original orbit.
+        if (cache.lanes) {
+            MENU.forEach((item, i) => {
+                const el = planetEls[item.key];
+                if (!el) return;
+                const side = cache.tablet || i < 2 ? cache.left : cache.right;
+                const count = cache.tablet ? 4 : 2;
+                const slot = cache.tablet ? i : i % 2;
+                const cell = vh / count;
+                const labelHeight = cache.lh[item.key] || 22;
+                const groupHeight = cache.h[item.key] + 6 + labelHeight;
+                const free = Math.max(0, (cell - groupHeight) / 2 - 2);
+                const wave = Math.sin(t / 1800 + i * 1.7) * Math.min(10, free) * amp;
+                const x = side + Math.sin(t / 2300 + i * 1.1) * 3 * amp;
+                const y = cell * (slot + .5) - (labelHeight + 6) / 2 + wave;
+                el.style.transform = `translate(${(x - cache.w[item.key] / 2).toFixed(1)}px, ${(y - cache.h[item.key] / 2).toFixed(1)}px)`;
+                el.classList.remove('is-up');
+                el.style.setProperty('--lx', '0px');
+            });
+            scheduleOrbitFrame();
+            return;
+        }
         // 궤도: 화면 화면 중앙 기준 큰 둥근 사각형 (위쪽은 오른쪽으로, 아래쪽은 왼쪽으로 돕니다)
         const rail = sections.length > 1 ? 48 : 0;
         const rx = (vw - rail) / 2 - 3.7 * fs;
@@ -814,6 +879,13 @@
         buildBurger();
         if (current === 'main') setupOrbit();
         buildSectionNav();
+        if (current === 'main') {
+            const main = document.getElementById('main');
+            if (main && typeof ResizeObserver !== 'undefined') {
+                const observer = new ResizeObserver(() => { measure(); scheduleOrbitFrame(); });
+                observer.observe(main);
+            }
+        }
 
         // 프로젝트 소개 페이지: 프로젝트 탭을 바꾸면 보이는 섹션이 달라지므로 다시 만듭니다.
         const watch = new MutationObserver(queueRebuild);
