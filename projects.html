@@ -34,12 +34,13 @@
         <link rel="stylesheet" href="./css/common.css?v=2" />
         <link href="./css/projects.css?v=2" rel="stylesheet" />
         <link href="./css/planets.css?v=2" rel="stylesheet" />
+        <link href="./css/responsive-system.css?v=4" rel="stylesheet" />
     </head>
 
     <body class="relative min-h-screen selection:bg-white selection:text-black">
         <div aria-hidden="true" class="galaxy-bg"></div>
         <canvas aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none" id="stars"></canvas
-        ><a class="skip-link" href="#main">본문 바로가기</a>
+        <a class="skip-link" href="#main">본문 바로가기</a>
         <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
         <div
             class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"
@@ -65,7 +66,7 @@
                                 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-2"
                                 id="heading-2"
                             >
-                                프로젝트 상세 소개 및 실시간 미리보기
+                                프로젝트 상세 소개 및 <span class="mobile-heading-line">실시간 미리보기</span>
                             </h1>
                             <p class="text-neutral-400 text-sm max-w-3xl">
                                 작품을 선택해 실제 사이트를 체험하고 아래에서 주요 기능을 살펴보세요.
@@ -208,9 +209,13 @@
                                         referrerpolicy="strict-origin-when-cross-origin"
                                         title="프로젝트 실시간 미리보기"
                                     ></iframe>
-                                    <!-- Overlay Note Banner in case of IFrame sandbox/X-Frame restrictions -->
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Open original even when the embed is restricted -->
                                     <div
-                                        class="absolute bottom-4 right-4 z-20 glass-panel px-4 py-2 rounded-lg border border-neutral-700 flex items-center gap-3"
+                                        class="preview-link-row glass-panel px-4 py-2 rounded-lg border border-neutral-700 flex items-center gap-3"
                                     >
                                         <span class="text-xs text-neutral-300"
                                             >원문 사이트 새 창에서 보기:</span
@@ -228,9 +233,6 @@
                                             ></i>
                                         </a>
                                     </div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
                 <!-- Detail Content Block 1: HAEVICHI -->
@@ -475,6 +477,10 @@
                     <div class="page-section" id="byheydey-overview">
                         <!-- Overview Header -->
                         <div class="flex flex-col gap-8">
+                            <div class="flex items-center gap-4 mb-2">
+                                <span class="w-8 h-8 rounded-lg bg-white text-black font-black flex items-center justify-center text-base underline">◇</span>
+                                <h2 class="text-2xl font-bold text-white tracking-tight">프로젝트 소개</h2>
+                            </div>
                             <div class="glass-panel p-8 rounded-2xl border border-neutral-800">
                                 <span class="text-xs font-mono kicker block mb-2">// 01. OVERVIEW</span>
                                 <h3 class="text-2xl font-bold text-white mb-6">

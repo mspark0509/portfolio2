@@ -25,3 +25,8 @@ if (scrollProgress) {
     window.addEventListener('load', updateScrollProgress);
     updateScrollProgress();
 }
+
+// Design QA overlay, disabled by default. Example: index.html?grid=1
+if (new URLSearchParams(location.search).get('grid') === '1') {
+    document.documentElement.classList.add('show-layout-grid');
+}
