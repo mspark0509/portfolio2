@@ -1,25 +1,24 @@
-/* 화면(페이지/탭/프로젝트 상세) 전환 시 부드럽게 나타나는 효과 — 총 2초 */
-.tab-content:not(.hidden),
-#detail-haevichi:not(.hidden),
-#detail-byheydey:not(.hidden) {
+/* 메인 페이지 */
+.tab-content:not(.is-hidden),
+#detail-haevichi:not(.is-hidden),
+#detail-byheydey:not(.is-hidden) {
     animation: screenFadeIn 2s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 @media (prefers-reduced-motion: reduce) {
-    .tab-content:not(.hidden),
-    #detail-haevichi:not(.hidden),
-    #detail-byheydey:not(.hidden) {
+
+    .tab-content:not(.is-hidden),
+    #detail-haevichi:not(.is-hidden),
+    #detail-byheydey:not(.is-hidden) {
         animation: none;
     }
 }
 
-/* Custom Toast notification */
 #toast {
-    transition:
-        opacity 0.3s ease,
+    transition: opacity 0.3s ease,
         transform 0.3s ease;
 }
 
-/* Web standards / accessibility helpers */
 .skip-link {
     position: fixed;
     top: -100px;
@@ -31,23 +30,29 @@
     border-radius: 6px;
     font-weight: 700;
 }
+
 .skip-link:focus {
     top: 16px;
 }
+
 :focus-visible {
     outline: 2px solid var(--accent-2);
     outline-offset: 3px;
 }
+
 button,
 a,
 input,
 textarea {
     font: inherit;
 }
+
 button {
     cursor: pointer;
 }
+
 @media (prefers-reduced-motion: reduce) {
+
     *,
     *::before,
     *::after {
@@ -58,94 +63,84 @@ button {
     }
 }
 
-/* ===== 화이트 계열을 모던한 블루-퍼플 톤으로 재구성 ===== */
 ::selection {
     background: var(--accent-2);
     color: #fff;
 }
 
-.text-white {
+:is(.card-title, .cover-title, .fallback-brand, .fallback-title, .page-title, .subsection-title, .team-cover-caption) {
     color: var(--accent-text) !important;
 }
-.bg-white {
+
+:is(.project-detail-button, .scroll-progress) {
     background: var(--accent-grad) !important;
     color: #fefefe !important;
 }
+
 .border-white {
     border-color: var(--accent-2) !important;
 }
-.hover\:text-white:hover {
+
+.project-external-button:hover {
     color: #f0eef6 !important;
 }
+
 .hover\:bg-white:hover {
     background: var(--accent-grad) !important;
     color: #ffffff !important;
 }
-.hover\:border-white:hover {
-    border-color: var(--accent-1) !important;
-}
-.focus\:border-white:focus {
-    border-color: var(--accent-1) !important;
-}
-.selection\:bg-white ::selection,
-.selection\:text-black ::selection {
+
+.site-page ::selection {
     background: var(--accent-2);
     color: #fff;
 }
+
 .shadow-white\/5,
 .shadow-white\/10 {
-    --tw-shadow-color: rgba(139, 116, 189, 0.28) !important;
-}
-.animate-pulse-glow {
-    background: radial-gradient(
-        circle,
-        rgba(109, 128, 201, 0.03),
-        rgba(139, 116, 189, 0.02) 55%,
-        transparent 78%
-    ) !important;
+    --shadow-color: rgba(139, 116, 189, 0.28) !important;
 }
 
-/* 연결된 시연 사이트(iframe) 배경은 그라데이션 대신 흰색으로 고정 */
-#project-iframe.bg-white {
+.ambient-light {
+    background: radial-gradient(circle,
+            rgba(109, 128, 201, 0.03),
+            rgba(139, 116, 189, 0.02) 55%,
+            transparent 78%) !important;
+}
+
+#project-iframe:is(.project-detail-button, .scroll-progress) {
     background: #ffffff !important;
     color: initial !important;
 }
 
-/* 메인 버튼 호버 시 라이트 글로우 + 살짝 확대 */
 .btn-glow {
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .btn-glow:hover {
     transform: scale(1.045);
     box-shadow: 0 0 24px rgba(139, 91, 201, 0.5);
 }
 
-/* Live Metrics Bar 호버 시 하얀빛 드롭쉐도우 (약하게) */
 .metric-glow {
     transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .metric-glow:hover {
     box-shadow: 0 0 12px rgba(255, 255, 255, 0.18);
     border-color: rgba(255, 255, 255, 0.16);
     transform: translateY(-2px);
 }
 
-/* FLAGSHIP PROJECT 카드 버튼 호버 시 은은한 효과 */
 .btn-glow-sm {
-    transition:
-        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
         box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
 }
+
 .btn-glow-sm:hover {
     transform: scale(1.05) !important;
     box-shadow: 0 0 16px rgba(255, 255, 255, 0.45) !important;
 }
 
-/* =========================================================
-   Portfolio spacing / sizing refinements
-   ========================================================= */
-
-/* 프로젝트 소개와 자기소개 메인 타이틀 크기 통일 */
 #heading-2,
 #heading-3,
 #heading-more {
@@ -153,25 +148,22 @@ button {
     line-height: 1.25;
 }
 
-/* 프로젝트 소개 첫 섹션: 타이틀과 미리보기 사이 여유 */
 #section-preview {
     padding-top: 7rem;
 }
 
-#section-preview > .flex:first-child {
+#section-preview> :is(.card-title, .fallback-content, .project-card, .project-card-actions, .project-card-header, .project-detail-button, .project-platform, .project-tech-tags, .subsection-heading, .team-card-header):first-child {
     margin-bottom: 2.5rem;
 }
 
-/* 실시간 미리보기 화면을 화면 안에서 더 크게 */
 #section-preview .mockup-viewport {
     min-height: 0;
 }
 
-#section-preview .mockup-viewport > div {
+#section-preview .mockup-viewport>div {
     min-height: 0;
 }
 
-/* 프로젝트 상세: 개요 + 기능을 하나의 섹션 흐름으로 연결 */
 #detail-haevichi .page-section,
 #detail-byheydey .page-section {
     min-height: auto;
@@ -183,23 +175,21 @@ button {
     padding: 3.5rem 0 4rem;
 }
 
-.project-detail-spacer .grid {
+.project-detail-spacer .glance-grid {
     gap: 2rem;
 }
 
-/* 프로젝트 상세 카드 사이가 답답하지 않도록 */
 #detail-haevichi,
 #detail-byheydey {
     padding-bottom: 2rem;
 }
 
-/* 모바일에서도 제목/미리보기 간격을 유지하되 과도하게 커지지 않게 */
 @media (max-width: 767px) {
     #section-preview {
         padding-top: 6rem;
     }
 
-    #section-preview > .flex:first-child {
+    #section-preview> :is(.card-title, .fallback-content, .project-card, .project-card-actions, .project-card-header, .project-detail-button, .project-platform, .project-tech-tags, .subsection-heading, .team-card-header):first-child {
         margin-bottom: 2rem;
     }
 
@@ -208,10 +198,8 @@ button {
     }
 }
 
-/* 데스크톱 스크롤 스냅에서는 개요 / 주요기능·이슈 섹션도 1페이지·3페이지의 다른 섹션들처럼
-   한 화면(100vh)을 가득 채워야, 마지막 스크롤에서 푸터가 미리 비쳐 보이지 않고
-   스냅 전환도 매끄럽게 이어집니다. */
 @media (min-width: 1024px) and (min-height: 560px) {
+
     #detail-haevichi .page-section,
     #detail-byheydey .page-section {
         min-height: calc(100vh + 6rem);
@@ -229,32 +217,20 @@ button {
     }
 }
 
-/* =========================================================
-   성능 개선: 항상 돌아가는 블러/백드롭 필터 제거
-   - 별 캔버스가 매 프레임 바뀌므로, 그 위의 블러 효과는 매번 다시 계산되어 렉의 원인이 됩니다.
-   - 아래 효과들은 배경이 매우 어둡고 불투명도가 높아 화면 차이가 거의 없습니다.
-   ========================================================= */
-
-/* 600px 큰 글로우: 64px 블러 + 무한 애니메이션 (실제로는 투명도 3%라 거의 보이지 않음) */
-.animate-pulse-glow {
+.ambient-light {
     animation: none !important;
     filter: none !important;
 }
 
-/* 은하수 띠: 이미 부드러운 그라데이션이라 움직이는 블러 없이도 거의 동일 */
 .galaxy-bg::before {
     filter: none;
 }
 
-/* 유리 패널: 뒤 별을 흐리게 하던 backdrop-filter 제거 (배경 70% 불투명 유지) */
 .glass-panel {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
 
-/* =========================================================
-   메인 첫 화면: 이름 중심 소개 (MINSU PARK + 코드 카드)
-   ========================================================= */
 .intro-grid {
     display: grid;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -262,12 +238,14 @@ button {
     gap: 3.5rem;
     width: 100%;
 }
+
 .intro-kicker {
     font-family: 'Fira Code', monospace;
     font-size: 0.9rem;
     color: #5eead4;
     margin-bottom: 1.75rem;
 }
+
 .intro-name {
     font-size: clamp(3.5rem, 9.5vw, 8rem);
     font-weight: 800;
@@ -276,9 +254,11 @@ button {
     color: #eef0f8;
     margin-bottom: 2rem;
 }
+
 .intro-name-dim {
     color: #5b6475;
 }
+
 .intro-desc {
     max-width: 38rem;
     font-size: 1.05rem;
@@ -287,15 +267,18 @@ button {
     word-break: keep-all;
     margin-bottom: 2.25rem;
 }
+
 .intro-desc strong {
     color: #ffffff;
     font-weight: 700;
 }
+
 .intro-actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.9rem;
 }
+
 .intro-btn {
     display: inline-flex;
     align-items: center;
@@ -308,23 +291,25 @@ button {
     font-size: 0.95rem;
     font-weight: 500;
     text-decoration: none;
-    transition:
-        transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
         box-shadow 0.3s ease,
         border-color 0.3s ease;
 }
+
 .intro-btn:hover,
 .intro-btn:focus-visible {
     transform: translateY(-2px);
     border-color: #4a4468;
     box-shadow: 0 0 22px rgba(139, 91, 201, 0.35);
 }
+
 .intro-btn--primary {
     background: #eef0f8;
     border-color: #eef0f8;
     color: #0a0a12;
     font-weight: 600;
 }
+
 .intro-btn--primary:hover,
 .intro-btn--primary:focus-visible {
     border-color: #ffffff;
@@ -340,21 +325,25 @@ button {
     background: rgba(10, 13, 22, 0.82);
     border: 1px solid rgba(139, 128, 189, 0.14);
 }
+
 .intro-code-dots {
     display: flex;
     gap: 0.45rem;
     margin-bottom: 1.4rem;
 }
+
 .intro-code-dots span {
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 50%;
     background: #2a2d3a;
 }
+
 .intro-code pre {
     margin: 0;
     overflow-x: auto;
 }
+
 .intro-code code {
     font-family: 'Fira Code', monospace;
     font-size: 0.9rem;
@@ -362,15 +351,19 @@ button {
     color: #e7e5ee;
     white-space: pre;
 }
+
 .intro-code .c-kw {
     color: #8b7cf6;
 }
+
 .intro-code .c-key {
     color: #5eead4;
 }
+
 .intro-code .c-str {
     color: #f4f5f9;
 }
+
 .intro-code .c-num {
     color: #fbbf77;
 }
@@ -380,7 +373,13 @@ button {
         grid-template-columns: 1fr;
         gap: 2.5rem;
     }
+
     .intro-code {
         justify-self: start;
     }
+}
+
+.deploy-icon img {
+    width: 22px;
+    height: 22px;
 }

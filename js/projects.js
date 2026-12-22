@@ -42,7 +42,7 @@ function selectProjectDetail(projectKey) {
         const active = btn.id === 'tab-btn-' + projectKey;
         btn.setAttribute('aria-selected', String(active));
         btn.tabIndex = active ? 0 : -1;
-        document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('hidden', !active);
+        document.getElementById(btn.getAttribute('aria-controls')).classList.toggle('is-hidden', !active);
     });
 
     document.getElementById('preview-title-badge').textContent = data.title;
@@ -62,7 +62,7 @@ let viewportMode = 'desktop';
 let manualViewport = false;
 const viewportWidths = { desktop: 1216, tablet: 1040, mobile: 390 };
 const viewportHeights = { desktop: 920, tablet: 760, mobile: 844 };
-const viewportButtons = Object.fromEntries(Object.keys(viewportWidths).map(key => [key, document.getElementById('vp-btn-'+key)]));
+const viewportButtons = Object.fromEntries(Object.keys(viewportWidths).map(key => [key, document.getElementById('vp-btn-' + key)]));
 const preferredViewport = () => innerWidth < 768 ? 'mobile' : innerWidth < 1280 ? 'tablet' : 'desktop';
 let layoutRaf = 0;
 function layoutPreview() {
@@ -94,10 +94,10 @@ function setViewportMode(mode, manual = false) {
     if (!Object.hasOwn(viewportWidths, mode)) return;
     viewportMode = mode;
     if (manual) manualViewport = true;
-    Object.entries(viewportButtons).forEach(([key,btn]) => {
+    Object.entries(viewportButtons).forEach(([key, btn]) => {
         if (!btn) return;
-        btn.setAttribute('aria-pressed',String(key===mode));
-        btn.classList.toggle('is-selected',key===mode);
+        btn.setAttribute('aria-pressed', String(key === mode));
+        btn.classList.toggle('is-selected', key === mode);
     });
     schedulePreviewLayout();
 }
@@ -106,7 +106,7 @@ function toggleFullscreenIframe() {
     window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-Object.entries(viewportButtons).forEach(([key,btn]) => btn?.addEventListener('click',()=>setViewportMode(key, true)));
+Object.entries(viewportButtons).forEach(([key, btn]) => btn?.addEventListener('click', () => setViewportMode(key, true)));
 const previewViewer = document.querySelector('.preview-viewer');
 if (previewViewer && typeof ResizeObserver !== 'undefined') new ResizeObserver(schedulePreviewLayout).observe(previewViewer);
 const deviceQueries = [matchMedia('(max-width: 767px)'), matchMedia('(max-width: 1279px)')];

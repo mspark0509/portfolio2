@@ -1,85 +1,47 @@
-# 박민수 포트폴리오 — v9 / 메뉴 라벨 · 프로토타입 슬라이드 · 프로젝트 소개 정리
+# 박민수 포트폴리오
 
-메인, 프로젝트 상세, 이력서·자기소개, 문의 화면으로 구성한 정적 포트폴리오입니다.
-Figma [GPT 디자인](https://www.figma.com/design/ZdoNpGcxKGTflEXfoXF49X/?node-id=89-2) · [가이드](https://www.figma.com/design/ZdoNpGcxKGTflEXfoXF49X/?node-id=215-6775) · [컴포넌트](https://www.figma.com/design/ZdoNpGcxKGTflEXfoXF49X/?node-id=215-5243).
+HTML, CSS, JavaScript로 제작한 정적 포트폴리오입니다.
+패키지 설치 및 빌드 없이 index.html을 열거나 VS Code Live Server로 실행할 수 있습니다.
 
-## 실행 방법
+## 파일 구성
 
-압축을 해제한 폴더에서 `index.html`을 열거나 VS Code Live Server로 실행합니다. 패키지 설치나 빌드는 필요하지 않습니다.
+- index.html : 메인 및 프로젝트 카드
+- projects.html : 프로젝트 상세 및 실시간 미리보기
+- resume.html : 프로젝트 소감, 이력서, 자기소개서
+- contact.html : 문의
+- css/reset.css : 기본 초기화
+- css/common.css : 색상, 배경, 공통 디자인
+- css/layout.css : 구성 요소별 기본 레이아웃
+- css/index.css, projects.css, resume.css : 페이지별 스타일 (문의 페이지는 resume.css의 일부 공통 스타일 사용)
+- css/planets.css : 행성 및 별 메뉴
+- css/responsive.css : 화면 크기별 스타일과 기존 디자인 보정
+- js/arrival.js : 페이지 전환 초기 상태
+- js/common.js : 스크롤 진행 표시, 그리드 검수
+- js/stars.js : 별 배경 애니메이션
+- js/planets.js : 행성 메뉴, 별 내비게이션, 모바일 메뉴, 휠 이동
+- js/showcase.js : 팀 프로젝트 및 모바일 개인 프로젝트 슬라이드
+- js/projects.js : 프로젝트 선택, 미리보기 화면 크기 전환
+- js/contact.js : 문의 폼과 알림
+- images/icons/ : GitHub, Vercel 배포 아이콘
+- images/ : 기존 프로젝트 및 행성 이미지
 
-```bash
-python -m http.server 8000
-```
+## 수정 파일 적용
 
-## 화면 구성 및 기능
+기존 프로젝트 폴더에 압축을 풀고 같은 이름의 파일을 덮어씁니다.
+아래 파일은 더 이상 사용하지 않으므로 직접 삭제합니다.
 
-- 메인: TEAM PROJECTS 4개를 한 가로 슬라이더에서 탐색합니다. 좌우 버튼·키보드 화살표·스와이프로 한 카드씩 이동합니다. 버튼 이동은 420ms 이징을 적용하고 현재 위치 숫자는 화면에서 숨기되 스크린 리더용 안내를 유지합니다. PERSONAL PROJECTS 2개는 아래에 표시합니다.
-- 상세: 6개 프로젝트의 기술 태그, 실제 작업 내용, 특징 및 관찰 포인트. 실시간 미리보기 Desktop / Tablet 1040 / Mobile 390 전환, 세로 미리보기 확대. 외부 서버에서 iframe을 차단할 경우 사이트 바로가기 버튼을 이용합니다.
-- 메뉴: 메인에서 기존 행성 전환 유지, 서브페이지 PC·Tablet에서 메뉴 4개를 좌측 고정 정렬. Mobile은 햄버거 메뉴.
-- 이력서: 제공된 20261214_Resume.PDF를 기준으로 경력·교육·팀 작업·자기소개를 정리했습니다. 증명사진·전화번호·상세 집 주소는 포함하지 않았습니다. 팀 포트폴리오 표시 분류와 이력서의 교육 프로젝트 3건은 구분했습니다.
-- 문의: 메일 앱으로 작성 내용을 전달합니다(메일 앱에서 직접 전송).
+- css/utilities.css
+- css/responsive-system.css
+- tools/in.css
+- tools/tw.cjs
 
-## 그리드 및 브레이크포인트
+tools 폴더가 비어 있다면 삭제해도 됩니다.
+기존 images 폴더의 프로젝트/행성 이미지 및 변경되지 않은 js 파일은 유지합니다.
 
-| 화면 | 콘텐츠 폭 | 좌/우 여백 | 열 수/열 폭 | 거터 |
-|---|---:|---:|---:|---:|
-| PC 1920×1080 | 1216 | 352 / 352 | 4 / 280 | 32 |
-| Tablet 1040×1194 | 800 | 120 / 120 | 4 / 182 | 24 |
-| Mobile 390×844 | 350 | 20 / 20 | 4 / 80 | 10 |
+Pretendard 웹폰트와 기존 Font Awesome 아이콘은 디자인 변경 방지를 위해 기존 CDN 연결을 유지합니다.
+실시간 프로젝트 미리보기는 외부 배포 사이트에 대한 연결이므로 인터넷 연결이 필요합니다.
 
-PC ≥1280px, Tablet 768–1279px, Mobile ≤767px; 중간 폭은 유동형입니다. 팀 카드 PC/Tablet 2장, Mobile 1장. 콘텐츠 높이는 내용에 따라 증가합니다. URL에 `?grid=1`을 붙이면 4열 검수 오버레이를 볼 수 있습니다.
+## 검수
 
-## 읽기 흐름과 메뉴
-
-| 화면 | 서브 섹션 사이 콘텐츠 간격 | 고정 행성 버튼 |
-|---|---:|---:|
-| PC | 160px | 132 × 124px, 간격 12px |
-| Tablet | 128px | 108 × 128px, 간격 10px |
-| Mobile | 96px | 기존 햄버거 메뉴 |
-
-메인에서는 실제 브라우저 표시 높이와 콘텐츠 끝점을 계산해 한 번의 휠 동작으로 다음 섹션에 정렬합니다. 콘텐츠가 실제로 화면보다 길 때는 읽을 수 있도록 중간 위치를 유지합니다. PC(1280px 이상)는 뷰포트 높이와 무관하게 화면 가장자리를 시계 방향으로 공전합니다. 768~1279px 태블릿은 본문과의 충돌을 피하도록 기존 외측 안전 영역에서 움직입니다. 서브페이지는 일반 스크롤을 유지합니다. 프로젝트 소개와 기능·이슈 카드 사이의 중복 제목을 제거하고 그 사이 콘텐츠 간격을 PC 64 / Tablet 48 / Mobile 40px로 줄였습니다. 고정 메뉴는 번호 윗줄·이름 아랫줄의 정확히 2줄로 표시하고, 태블릿 문의 폼은 최대 640px에서 중앙 정렬합니다.
-
-## 타이포그래피 (크기 / 행간, px)
-
-| 역할 | PC | Tablet | Mobile |
-|---|---:|---:|---:|
-| Display/Name | 128/122 | 84/84 | 56/58 |
-| Display/Contact | 52/64 | 48/60 | 32/44 |
-| Heading/Page | 52/64 | 48/60 | 32/42 |
-| Heading/Section | 36/46 | 32/42 | 24/34 |
-| Heading/Card | 24/34 | 22/30 | 20/28 |
-| Heading/Project Name | 28/38 | 24/34 | 22/30 |
-| Body/Intro | 20/32 | 18/30 | 16/26 |
-| Body/Default | 18/30 | 18/30 | 16/26 |
-| Small/Label | 16/24 | 16/24 | 16/24 |
-| Action/Label | 18/26 | 16/24 | 16/24 |
-| Code/Body | 16/26 | 16/26 | 16/24 |
-
-TEAM PROJECTS 및 PERSONAL PROJECTS는 페이지 제목 크기(52/48/32px)를 적용합니다. 프로젝트 카드 이미지 안의 이름은 독립된 28/24/22px 토큰을 사용합니다. 모바일 제목은 600–700 굵기로 조정하고 본문은 기존 16px 최소 크기를 유지합니다.
-
-Inter(영문), Noto Sans KR(한글), Fira Code(기술/코드). 작은 본문 및 라벨 최소 16px. 한글 어절 단위 줄바꿈, 긴 URL·기술명은 필요 시 위치에 맞춰 줄바꿈합니다.
-
-## 버튼
-
-| 화면 | 최소 높이 | 상하 패딩 | 좌우 패딩 | 아이콘 간격 |
-|---|---:|---:|---:|---:|
-| PC | 56 | 14 | 24 | 8 |
-| Tablet | 52 | 12 | 20 | 8 |
-| Mobile | 44 | 10 | 12 | 6 |
-
-2px 기본 단위 및 의미 토큰을 사용합니다. CTA는 내용 너비에 맞추고, 여러 줄인 경우 높이가 늘어납니다.
-
-## 파일 구조
-
-- `index.html`, `projects.html`, `resume.html`, `contact.html`
-- `css/responsive-system.css`: 반응형 토큰·그리드·공통 컴포넌트. 각 화면 스타일 뒤에 로드.
-- `js/showcase.js`: 팀 프로젝트 슬라이더
-- `js/projects.js`: 작품 선택과 세 가지 시연 폭
-- `js/planets.js`: 행성 및 페이지 탐색
-- `images/`: 기존 작품 및 행성 이미지
-
-Tailwind 유틸리티를 변경하는 경우 `npx tailwindcss@3.4.17 -c tools/tw.cjs -i tools/in.css -o css/utilities.css --minify`로 재생성할 수 있습니다.
-
-## 검수 범위
-
-HTML 구조, 로컬 파일·링크, JS 구문 및 모의 DOM 제어 테스트를 수행합니다. Figma 시안은 정적 이미지이며 웹 미리보기는 외부 실시간 사이트이므로 세부 표시 및 가용성이 다를 수 있습니다. 이 실행 환경에는 실제 Chromium 실행 바이너리가 없어 실제 브라우저 최종 렌더링은 배포 전 확인이 필요합니다.
+기존 4개 HTML의 본문 텍스트, 로컬 CSS/JS/이미지 연결, JavaScript 구문을 대조했습니다.
+실제 브라우저 실행 파일 미설치로 PC/태블릿/모바일 렌더링 및 외부 iframe 표시의 최종 육안 검수는 수행하지 못했습니다.

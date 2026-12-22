@@ -1,16 +1,9 @@
-/* =========================================================
-   모서리 행성 메뉴 + 오른쪽 별 섹션 네비 + 행성 비행 전환 — 모든 페이지 공통
-   - 행성은 크게 키워 화면 네 모서리에 걸쳐 두고, 평소에는 어둡게 (멀리 떠 있는 느낌)
-   - 지금 보고 있는 페이지의 행성만 왼쪽 위 모서리에서 불이 켜진 채로 보입니다.
-   행성 이미지: images/planets/*.webp (직접 렌더링한 실사풍 이미지, 투명 배경)
-   ========================================================= */
-
+/* 행성 메뉴 및 별 내비게이션 */
 :root {
     --nav-r: 4.75rem;
-    --page-top: 8.5rem; /* 왼쪽 위 행성이 차지하는 높이만큼 본문을 아래로 */
+    --page-top: 8.5rem;
 }
 
-/* ---------- 모서리 행성 ---------- */
 .planet-nav {
     position: fixed;
     inset: 0;
@@ -19,18 +12,17 @@
 }
 
 .planet {
-    --d: 12rem; /* 행성 원반 지름 */
-    --disc: 0.875; /* 이미지 폭 중 원반이 차지하는 비율 */
-    --ar: 1; /* 이미지 가로/세로 */
-    --reach: 6rem; /* 모서리에서 화면 안쪽으로 보이는 길이 */
+    --d: 12rem;
+    --disc: 0.875;
+    --ar: 1;
+    --reach: 6rem;
     --w: calc(var(--d) / var(--disc));
     --h: calc(var(--w) / var(--ar));
-    --off: calc(var(--reach) - var(--d) / 2); /* 모서리→행성 중심 (음수면 중심이 화면 밖) */
+    --off: calc(var(--reach) - var(--d) / 2);
     --glow: rgba(255, 220, 180, 0.6);
     --float: driftA;
     --dur: 18s;
     --delay: 0s;
-
     position: absolute;
     left: 0;
     top: 0;
@@ -40,23 +32,22 @@
     display: block;
     padding: 0;
     border: 0;
-    border-radius: 50%; /* 클릭 영역 = 행성 원/타원 */
+    border-radius: 50%;
     background: none;
     text-decoration: none;
     pointer-events: auto;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
 }
-.planet > * {
+
+.planet>* {
     pointer-events: none;
 }
+
 .planet:focus-visible {
     outline: none;
 }
 
-/* 위치는 planets.js가 화면 가장자리를 도는 궤도 위에서 매 프레임 계산합니다 */
-
-/* 행성별 크기 (실제 크기 순서를 유지) */
 .planet--jupiter {
     --d: 7.48rem;
     --glow: rgba(255, 186, 120, 0.7);
@@ -64,6 +55,7 @@
     --dur: 19s;
     --delay: -4s;
 }
+
 .planet--uranus {
     --d: 3.84rem;
     --glow: rgba(140, 228, 238, 0.7);
@@ -71,6 +63,7 @@
     --dur: 22s;
     --delay: -9s;
 }
+
 .planet--mercury {
     --d: 2.88rem;
     --glow: rgba(225, 220, 210, 0.6);
@@ -78,6 +71,7 @@
     --dur: 16s;
     --delay: -2s;
 }
+
 .planet--saturn {
     --d: 4.224rem;
     --disc: 0.4167;
@@ -96,27 +90,27 @@
     object-fit: contain;
     user-select: none;
     -webkit-user-drag: none;
-    /* 선택 안 된 행성: 어둡고 차갑게 */
     filter: brightness(0.34) saturate(0.7) contrast(1.05);
     will-change: transform;
-    transition:
-        filter 0.6s ease,
+    transition: filter 0.6s ease,
         transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .planet:hover .planet-img,
 .planet:focus-visible .planet-img {
     filter: brightness(0.8) saturate(1) contrast(1.02);
     transform: scale(1.16);
 }
 
-/* 선택된(현재 페이지) 행성: 불이 켜진 느낌 */
 .planet.is-active .planet-img {
     filter: brightness(1.08) saturate(1.06);
 }
+
 .planet.is-active:hover .planet-img,
 .planet.is-active:focus-visible .planet-img {
     filter: brightness(1.2) saturate(1.1);
 }
+
 .planet-glow {
     position: absolute;
     left: 50%;
@@ -128,11 +122,11 @@
     background: radial-gradient(circle, var(--glow) 0%, rgba(0, 0, 0, 0) 62%);
     opacity: 0;
     visibility: hidden;
-    transition:
-        opacity 0.45s ease,
+    transition: opacity 0.45s ease,
         transform 0.6s cubic-bezier(0.16, 1, 0.3, 1),
         visibility 0s linear 0.45s;
 }
+
 .planet:hover .planet-glow,
 .planet:focus-visible .planet-glow {
     opacity: 0.6;
@@ -140,24 +134,27 @@
     visibility: visible;
     transition-delay: 0s;
 }
+
 .planet.is-active .planet-glow {
     visibility: visible;
     opacity: 0.5;
     animation: planetBreathe 5s ease-in-out infinite;
 }
+
 @keyframes planetBreathe {
+
     0%,
     100% {
         opacity: 0.38;
         transform: scale(0.97);
     }
+
     50% {
         opacity: 0.62;
         transform: scale(1.04);
     }
 }
 
-/* ---------- 행성 아래 메뉴 이름 ---------- */
 .planet-label {
     position: absolute;
     left: 50%;
@@ -168,91 +165,105 @@
     font-size: 0.95rem;
     font-weight: 700;
     letter-spacing: 0.03em;
-    color: rgba(150, 156, 188, 0.4); /* 꺼진 상태 */
+    color: rgba(150, 156, 188, 0.4);
     text-shadow: none;
     pointer-events: none;
-    transition:
-        color 0.5s ease,
+    transition: color 0.5s ease,
         text-shadow 0.5s ease,
         margin 0.6s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .planet.is-up .planet-label {
     top: auto;
     bottom: calc(50% + var(--d) / 2 + 0.7rem);
 }
-/* 켜진 상태: 호버/포커스 또는 현재 페이지 — 행성처럼 불이 들어옴 */
+
 .planet:hover .planet-label,
 .planet:focus-visible .planet-label,
 .planet.is-active .planet-label {
     color: #fff;
-    text-shadow:
-        0 0 0.5rem var(--glow),
+    text-shadow: 0 0 0.5rem var(--glow),
         0 0 1.2rem var(--glow),
         0 0 2.2rem var(--glow);
 }
-/* 호버로 행성이 커지는 만큼 이름표도 비켜 줌 */
+
 .planet:hover .planet-label {
     margin-top: calc(var(--d) * 0.08);
 }
+
 .planet.is-up:hover .planet-label {
     margin-top: 0;
     margin-bottom: calc(var(--d) * 0.08);
 }
+
 .planet.is-flying .planet-label {
     visibility: hidden;
 }
 
-/* 아주 천천히 떠다니는 모션 */
 @keyframes driftA {
+
     0%,
     100% {
         translate: 0 0;
     }
+
     30% {
         translate: 7px 9px;
     }
+
     65% {
         translate: -5px 4px;
     }
 }
+
 @keyframes driftB {
+
     0%,
     100% {
         translate: 0 0;
     }
+
     35% {
         translate: -8px -6px;
     }
+
     70% {
         translate: 6px 7px;
     }
 }
+
 @keyframes driftC {
+
     0%,
     100% {
         translate: 0 0;
     }
+
     40% {
         translate: 9px 6px;
     }
+
     75% {
         translate: -4px -5px;
     }
 }
+
 @keyframes driftD {
+
     0%,
     100% {
         translate: 0 0;
     }
+
     30% {
         translate: -9px 7px;
     }
+
     60% {
         translate: 6px -4px;
     }
 }
 
-/* 호버/포커스 시 화면 안쪽으로 나오는 이름표 (JS가 위치를 잡음) */
 .planet-tip {
     --tip: rgba(139, 128, 189, 0.6);
     position: fixed;
@@ -269,8 +280,7 @@
     color: #fff;
     background: rgba(8, 8, 20, 0.94);
     border: 1px solid var(--tip);
-    box-shadow:
-        0 0 0 1px rgba(255, 255, 255, 0.06),
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06),
         0 0 22px var(--tip),
         0 8px 24px rgba(0, 0, 0, 0.55);
     text-shadow: 0 0 10px var(--tip);
@@ -278,23 +288,25 @@
     pointer-events: none;
     transition: opacity 0.25s ease;
 }
+
 .planet-tip.is-on {
     opacity: 1;
 }
 
-/* ---------- 행성 비행 전환 ---------- */
 .planet.is-flying {
     animation: none;
 }
+
 .planet.is-flying .planet-img,
 .planet.is-flying .planet-glow {
     visibility: hidden;
 }
-/* 도착 후 왼쪽 위 자리로 안착하는 동안 진짜 행성은 숨겨 둠 */
+
 .planet.is-arriving {
     opacity: 0;
     animation-play-state: paused;
 }
+
 .planet {
     transition: opacity 0.35s ease;
 }
@@ -307,6 +319,7 @@ html.planet-travel #scrollProgress {
     transition: opacity 0.7s ease;
     pointer-events: none;
 }
+
 html.planet-travel .planet-tip {
     opacity: 0;
 }
@@ -318,6 +331,7 @@ html.planet-travel .planet-tip {
     overflow: hidden;
     pointer-events: none;
 }
+
 .planet-fly .fly-wrap {
     position: absolute;
     left: 50%;
@@ -326,6 +340,7 @@ html.planet-travel .planet-tip {
     transform-origin: 50% 50%;
     will-change: transform;
 }
+
 .planet-fly .fly-img {
     position: absolute;
     inset: 0;
@@ -336,19 +351,19 @@ html.planet-travel .planet-tip {
     user-select: none;
     -webkit-user-drag: none;
 }
+
 .planet-fly .fly-img--dark {
-    filter: brightness(0.34) saturate(0.7) contrast(1.05); /* 정적 필터: 한 번만 그려짐 */
+    filter: brightness(0.34) saturate(0.7) contrast(1.05);
 }
 
-/* 새 페이지 도착 직전: 본문을 숨겨 두었다가 행성이 안착하는 동안 천천히 나타남 */
-html.planet-arriving body > *:not(.planet-fly) {
+html.planet-arriving body>*:not(.planet-fly) {
     opacity: 0 !important;
 }
-html.planet-reveal body > *:not(.planet-fly) {
+
+html.planet-reveal body>*:not(.planet-fly) {
     transition: opacity 1.2s ease;
 }
 
-/* ---------- 오른쪽: 별 모양 섹션 네비 ---------- */
 .section-nav {
     position: fixed;
     right: 1.1rem;
@@ -360,6 +375,7 @@ html.planet-reveal body > *:not(.planet-fly) {
     align-items: center;
     gap: 0.7rem;
 }
+
 .section-nav[hidden] {
     display: none;
 }
@@ -377,56 +393,58 @@ html.planet-reveal body > *:not(.planet-fly) {
     filter: drop-shadow(0 0 0 rgba(196, 181, 255, 0)) drop-shadow(0 0 0 rgba(139, 116, 189, 0));
     transition: filter 0.5s ease;
 }
-/* 꺼진 상태: 모서리가 짧은 다이아몬드 */
+
 .section-star-shape {
     display: block;
     width: 28px;
     height: 28px;
     background: #565c76;
     clip-path: polygon(50% 20%, 57% 43%, 80% 50%, 57% 57%, 50% 80%, 43% 57%, 20% 50%, 43% 43%);
-    transition:
-        clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transition: clip-path 0.55s cubic-bezier(0.16, 1, 0.3, 1),
         background 0.45s ease,
         transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
+
 .section-star:hover .section-star-shape,
 .section-star:focus-visible .section-star-shape {
     background: #8f97b8;
 }
-/* 켜진 상태: 모서리가 길게 늘어나고 커지며 빛남 */
+
 .section-star.is-active {
     filter: drop-shadow(0 0 5px rgba(196, 181, 255, 0.95)) drop-shadow(0 0 13px rgba(139, 116, 189, 0.75));
 }
+
 .section-star.is-active .section-star-shape {
     clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
     background: linear-gradient(135deg, #ffffff 0%, #ddd1ff 55%, #a78bfa 100%);
     transform: scale(1.3);
 }
 
-/* ---------- 본문이 별 네비와 겹치지 않게 ---------- */
 #main {
     padding-right: max(1rem, calc(var(--nav-r) - max(0px, (100vw - 80rem) / 2)));
 }
 
-/* =========================================================
-   왼쪽 위 행성 영역만큼 본문 위쪽 여백 확보
-   ========================================================= */
 .page-section {
     padding-top: var(--page-top);
 }
+
 #section-preview {
     padding-top: var(--page-top);
 }
-#section-preview > .flex:first-child {
+
+#section-preview>.preview-heading:first-child {
     margin-bottom: 1.75rem;
 }
+
 @media (min-width: 1024px) and (min-height: 560px) {
+
     #detail-haevichi .page-section,
     [role='tabpanel'] .page-section {
         min-height: 100vh;
         min-height: 100dvh;
         padding-bottom: 2.5rem;
     }
+
     .project-detail-spacer {
         padding: var(--page-top) 0 1.5rem;
     }
@@ -437,55 +455,61 @@ html.planet-reveal body > *:not(.planet-fly) {
         --nav-r: 4rem;
     }
 }
+
 @media (max-width: 767px) {
     :root {
         --nav-r: 1rem;
         --page-top: 5rem;
     }
+
     .planet--jupiter {
         --d: 4.4rem;
     }
+
     .planet--uranus {
         --d: 2.16rem;
     }
+
     .planet--mercury {
         --d: 1.6rem;
     }
+
     .planet--saturn {
         --d: 2.56rem;
     }
+
     .section-nav {
         right: 0.35rem;
         gap: 0.35rem;
     }
+
     .section-star {
         width: 30px;
         height: 30px;
     }
+
     .section-star-shape {
         width: 21px;
         height: 21px;
     }
 }
 
-/* =========================================================
-   모바일 / 태블릿 반응형
-   ========================================================= */
 .nav-burger,
 .nav-sheet {
     display: none;
 }
 
-/* 섹션 단위로 딱딱 넘어가는 스크롤 (내용이 화면보다 길면 섹션이 늘어나며 그 안에서는 자유 스크롤) */
 @media (max-width: 1023px) {
     html {
         scroll-snap-type: y proximity;
     }
+
     .page-section,
     .project-detail-spacer {
         scroll-snap-align: start;
         scroll-snap-stop: normal;
     }
+
     .page-section {
         min-height: 100vh;
         min-height: 100svh;
@@ -494,16 +518,16 @@ html.planet-reveal body > *:not(.planet-fly) {
 }
 
 @media (max-width: 767px) {
-    /* 행성·별 네비는 숨기고 오른쪽 위 햄버거로 대체 */
+
     .planet-nav,
     .section-nav {
         display: none !important;
     }
+
     #main {
         padding-right: 1rem;
     }
 
-    /* 프로젝트 시연화면: 이미 모바일 화면이므로 Desktop / Mobile 전환 버튼은 숨김 */
     #vp-btn-desktop,
     #vp-btn-mobile {
         display: none;
@@ -527,12 +551,14 @@ html.planet-reveal body > *:not(.planet-fly) {
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
     }
+
     .nav-burger-bars {
         position: relative;
         width: 20px;
         height: 14px;
         display: block;
     }
+
     .nav-burger-bars i {
         position: absolute;
         left: 0;
@@ -540,27 +566,32 @@ html.planet-reveal body > *:not(.planet-fly) {
         height: 2px;
         border-radius: 2px;
         background: #e7e5ee;
-        transition:
-            transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             opacity 0.2s ease,
             top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     .nav-burger-bars i:nth-child(1) {
         top: 0;
     }
+
     .nav-burger-bars i:nth-child(2) {
         top: 6px;
     }
+
     .nav-burger-bars i:nth-child(3) {
         top: 12px;
     }
+
     .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(1) {
         top: 6px;
         transform: rotate(45deg);
     }
+
     .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(2) {
         opacity: 0;
     }
+
     .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(3) {
         top: 6px;
         transform: rotate(-45deg);
@@ -581,16 +612,17 @@ html.planet-reveal body > *:not(.planet-fly) {
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition:
-            opacity 0.3s ease,
+        transition: opacity 0.3s ease,
             visibility 0s linear 0.3s;
     }
+
     .nav-sheet.is-open {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transition: opacity 0.3s ease;
     }
+
     .nav-sheet a {
         display: flex;
         align-items: center;
@@ -603,27 +635,32 @@ html.planet-reveal body > *:not(.planet-fly) {
         border-bottom: 1px solid rgba(139, 128, 189, 0.14);
         transform: translateY(10px);
         opacity: 0;
-        transition:
-            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
             opacity 0.35s ease,
             color 0.2s ease;
     }
+
     .nav-sheet.is-open a {
         transform: none;
         opacity: 1;
     }
+
     .nav-sheet.is-open a:nth-child(2) {
         transition-delay: 0.05s;
     }
+
     .nav-sheet.is-open a:nth-child(3) {
         transition-delay: 0.1s;
     }
+
     .nav-sheet.is-open a:nth-child(4) {
         transition-delay: 0.15s;
     }
+
     .nav-sheet a[aria-current='page'] {
         color: #fff;
     }
+
     .nav-sheet-dot {
         width: 14px;
         height: 14px;
@@ -631,10 +668,12 @@ html.planet-reveal body > *:not(.planet-fly) {
         background: #565c76;
         clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
     }
+
     .nav-sheet a[aria-current='page'] .nav-sheet-dot {
         background: linear-gradient(135deg, #fff 0%, #ddd1ff 55%, #a78bfa 100%);
         filter: drop-shadow(0 0 5px rgba(196, 181, 255, 0.9));
     }
+
     html.nav-open {
         overflow: hidden;
     }
@@ -644,92 +683,98 @@ html.planet-reveal body > *:not(.planet-fly) {
     .planet {
         animation: none;
     }
+
     .planet.is-active .planet-glow {
         animation: none;
     }
 }
 
-/* 거의 보이지 않는(흰색 2%) 큰 블러 + 무한 애니메이션 배경 장식은 GPU만 쓰므로 숨김 */
-.blur-3xl.animate-pulse-glow {
+.ambient-light.ambient-light {
     display: none;
 }
 
-/* 섹션 위 "// ..." 작은 설명: 메인 첫 화면(// portfolio.init())과 같은 민트색 */
 .kicker {
     color: #5eead4;
 }
-/* Keep orbiting links clear of project controls. */
+
 @media (min-width: 768px) {
     .planet--jupiter {
         --d: 4.5rem;
     }
+
     .planet--saturn {
         --d: 2.9rem;
     }
+
     .planet--uranus {
         --d: 3rem;
     }
+
     .planet--mercury {
         --d: 2.3rem;
     }
+
     #main {
         padding-inline: max(7rem - max(0px, (100vw - 80rem)/2), 2rem);
     }
 }
-@media (min-width: 1024px) {
-    #section-preview .bg-neutral-950.py-7 {
-        height: clamp(420px, calc(100dvh - 355px), 720px);
-    }
-}
 
-/* Native scrolling keeps wheel, touch and keyboard input on the same path. */
 html {
     scroll-snap-type: none;
 }
+
 #scrollProgress {
     transform-origin: left;
     width: 100% !important;
     transition: none;
     transform: scaleX(0);
 }
-.tab-content:not(.hidden),
-[role='tabpanel']:not(.hidden) {
+
+.tab-content:not(.is-hidden),
+[role='tabpanel']:not(.is-hidden) {
     animation: portfolioFade 0.36s ease-out;
 }
+
 @keyframes portfolioFade {
     from {
         opacity: 0;
     }
+
     to {
         opacity: 1;
     }
 }
+
 @media (prefers-reduced-motion: reduce) {
-    html.scroll-smooth {
+    html.smooth-scroll {
         scroll-behavior: auto;
     }
 }
 
-/* Numbered orbit menu and section shortcuts */
 @media (min-width: 768px) {
     .planet--jupiter {
         --d: 5.4rem;
     }
+
     .planet--saturn {
         --d: 3.5rem;
     }
+
     .planet--uranus {
         --d: 3.6rem;
     }
+
     .planet--mercury {
         --d: 2.8rem;
     }
+
     .planet-label {
         color: #b2bbd1;
         font-variant-numeric: tabular-nums;
         white-space: pre;
         text-shadow: 0 1px 5px #000;
     }
+
     .section-nav {
         right: 5px;
         z-index: 46;
@@ -740,23 +785,26 @@ html {
         border: 1px solid #484963;
         box-shadow: 0 4px 18px #0006;
     }
+
     .section-star {
         width: 40px;
         height: clamp(41px, 6vh, 50px);
         filter: drop-shadow(0 0 4px #9d8bff80);
     }
+
     .section-star-shape {
         width: 27px;
         height: 27px;
         background: #d4daff;
         clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
-        transition:
-            transform 0.22s ease,
+        transition: transform 0.22s ease,
             background 0.22s ease;
     }
+
     .section-star.is-active {
         filter: drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #b999ff) drop-shadow(0 0 12px #8e60ff);
     }
+
     .section-star.is-active .section-star-shape {
         background: white;
         transform: scale(1.42);
@@ -766,13 +814,13 @@ html {
         background: #75ffec;
         transform: scale(1.24);
     }
+
     .section-star::after {
         content: attr(data-name);
         position: absolute;
         right: calc(100% + 12px);
         white-space: nowrap;
-        font:
-            600 14px/1.45 'Noto Sans KR',
+        font: 600 14px/1.45 'Noto Sans KR',
             sans-serif;
         color: white;
         padding: 8px 14px;
@@ -784,118 +832,128 @@ html {
         pointer-events: none;
         transition: opacity 0.18s;
     }
+
     .section-star:is(:hover, :focus-visible)::after {
         opacity: 1;
         visibility: visible;
     }
+
     .section-star:not(.is-active):is(:hover, :focus-visible) {
         filter: drop-shadow(0 0 6px #75ffec);
     }
 }
+
 @media (min-width: 768px) {
     #main {
         --orbit-space: max(0px, (100vw - 80rem)/2);
         padding-left: max(2rem, 8.6rem - var(--orbit-space));
         padding-right: max(2rem, 8.6rem + 48px - var(--orbit-space));
     }
+
     .planet-label {
         font-size: 0.88rem;
     }
 }
+
 @media (min-width: 768px) and (max-width: 1023px) {
     .planet-label {
         font-size: 12px;
     }
+
     #main {
         padding-inline: 120px 165px;
     }
 }
 
 @media (min-width: 768px) {
+
     #main .page-section,
     #main .project-detail-spacer {
         padding-block: 9rem;
     }
-    #main #section-preview .bg-neutral-950.py-7 {
-        height: clamp(300px, calc(100dvh - 29rem), 720px);
-    }
 }
+
 @media (min-width: 1024px) {
-    #main .project-detail-spacer .grid {
+    #main .project-detail-spacer :is(.contact-layout, .detail-columns, .detail-list, .glance-grid, .project-metadata, .reflection-grid) {
         gap: 1rem;
     }
-    #main .project-detail-spacer .mb-10 {
+
+    #main .project-detail-spacer .subsection-heading {
         margin-bottom: 1.5rem;
     }
-    #main .project-detail-spacer .p-5 {
+
+    #main .project-detail-spacer :is(.feature-row, .issue-row) {
         padding: 1rem;
     }
-    #main [role='tabpanel'] .page-section .gap-8 {
+
+    #main [role='tabpanel'] .page-section .overview-layout {
         gap: 1rem;
     }
-    #main [role='tabpanel'] .page-section .p-8 {
+
+    #main [role='tabpanel'] .page-section :is(.overview-panel, .tech-panel) {
         padding: 1.25rem 2rem;
     }
-    #main [role='tabpanel'] .page-section .mb-6 {
+
+    #main [role='tabpanel'] .page-section :is(.overview-description, .overview-title, .tech-title) {
         margin-bottom: 1rem;
     }
 }
+
 @media (min-width: 1024px) {
-    #main .page-section.space-y-12 .h-64 {
-        height: 12rem;
-    }
-    #main .page-section.space-y-12 > :not(:first-child) {
-        margin-top: 2rem;
-    }
-    #main #section-preview > .flex:first-child {
+    #main #section-preview>.preview-heading:first-child {
         margin-bottom: 1rem;
     }
-    #main #section-preview .bg-neutral-950.py-7 {
-        height: max(14rem, 100dvh - 30rem);
-        padding-block: 1rem;
-    }
-    #main #section-preview .py-4 {
+
+    #main #section-preview .preview-toolbar {
         padding-block: 0.5rem;
     }
-    #main [role='tabpanel'] .page-section .pb-3 {
+
+    #main [role='tabpanel'] .page-section .tech-row {
         padding-bottom: 0.3rem;
     }
-    #main [role='tabpanel'] .page-section .pt-6 {
+
+    #main [role='tabpanel'] .page-section .project-metadata {
         padding-top: 1rem;
     }
-    #main #section-coverletter .mb-10 {
+
+    #main #section-coverletter .subsection-heading {
         margin-bottom: 1rem;
     }
-    #main #section-coverletter .p-6 {
+
+    #main #section-coverletter :is(.project-card-actions, .project-card-body) {
         padding-block: 0.9rem;
     }
-    #main #section-coverletter .space-y-4 > :not(:first-child) {
+
+    #main #section-coverletter :is(.contact-fields, .tech-list)> :not(:first-child) {
         margin-top: 0.9rem;
     }
 }
+
 @media (min-width: 1024px) and (max-width: 1199px) {
-    #main #section-preview .bg-neutral-950.py-7 {
-        height: max(14rem, 100dvh - 34rem);
-    }
-    #main .project-detail-spacer .p-7 {
+    #main .project-detail-spacer .detail-panel {
         padding: 1rem;
     }
-    #main .project-detail-spacer .p-5 {
+
+    #main .project-detail-spacer :is(.feature-row, .issue-row) {
         padding: 0.75rem;
     }
 }
+
 @media (min-width: 1024px) {
-    #main #section-coverletter .mb-4 {
+    #main #section-coverletter :is(.card-title, .page-title) {
         margin-bottom: 0.45rem;
     }
-    #main #section-coverletter .mb-2 {
+
+    #main #section-coverletter :is(.contact-form-title, .overview-heading, .overview-kicker, .preview-page-title) {
         margin-bottom: 0.2rem;
     }
 }
 
-/* Main tablet uses the compact hamburger menu; subpages retain their fixed navigation. */
 @media (min-width: 768px) and (max-width: 1279.98px) {
-    html:not(.is-subpage) :is(.planet-nav,.section-nav) { display:none !important; }
+    html:not(.is-subpage) :is(.planet-nav, .section-nav) {
+        display: none !important;
+    }
+
     html:not(.is-subpage) .nav-burger {
         position: fixed;
         top: 0.75rem;
@@ -914,12 +972,14 @@ html {
         cursor: pointer;
         -webkit-tap-highlight-color: transparent;
     }
+
     html:not(.is-subpage) .nav-burger-bars {
         position: relative;
         width: 20px;
         height: 14px;
         display: block;
     }
+
     html:not(.is-subpage) .nav-burger-bars i {
         position: absolute;
         left: 0;
@@ -927,27 +987,32 @@ html {
         height: 2px;
         border-radius: 2px;
         background: #e7e5ee;
-        transition:
-            transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+        transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
             opacity 0.2s ease,
             top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
     }
+
     html:not(.is-subpage) .nav-burger-bars i:nth-child(1) {
         top: 0;
     }
+
     html:not(.is-subpage) .nav-burger-bars i:nth-child(2) {
         top: 6px;
     }
+
     html:not(.is-subpage) .nav-burger-bars i:nth-child(3) {
         top: 12px;
     }
+
     html:not(.is-subpage) .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(1) {
         top: 6px;
         transform: rotate(45deg);
     }
+
     html:not(.is-subpage) .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(2) {
         opacity: 0;
     }
+
     html:not(.is-subpage) .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(3) {
         top: 6px;
         transform: rotate(-45deg);
@@ -968,16 +1033,17 @@ html {
         opacity: 0;
         visibility: hidden;
         pointer-events: none;
-        transition:
-            opacity 0.3s ease,
+        transition: opacity 0.3s ease,
             visibility 0s linear 0.3s;
     }
+
     html:not(.is-subpage) .nav-sheet.is-open {
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
         transition: opacity 0.3s ease;
     }
+
     html:not(.is-subpage) .nav-sheet a {
         display: flex;
         align-items: center;
@@ -990,27 +1056,32 @@ html {
         border-bottom: 1px solid rgba(139, 128, 189, 0.14);
         transform: translateY(10px);
         opacity: 0;
-        transition:
-            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+        transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
             opacity 0.35s ease,
             color 0.2s ease;
     }
+
     html:not(.is-subpage) .nav-sheet.is-open a {
         transform: none;
         opacity: 1;
     }
+
     html:not(.is-subpage) .nav-sheet.is-open a:nth-child(2) {
         transition-delay: 0.05s;
     }
+
     html:not(.is-subpage) .nav-sheet.is-open a:nth-child(3) {
         transition-delay: 0.1s;
     }
+
     html:not(.is-subpage) .nav-sheet.is-open a:nth-child(4) {
         transition-delay: 0.15s;
     }
+
     html:not(.is-subpage) .nav-sheet a[aria-current='page'] {
         color: #fff;
     }
+
     html:not(.is-subpage) .nav-sheet-dot {
         width: 14px;
         height: 14px;
@@ -1018,10 +1089,12 @@ html {
         background: #565c76;
         clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
     }
+
     html:not(.is-subpage) .nav-sheet a[aria-current='page'] .nav-sheet-dot {
         background: linear-gradient(135deg, #fff 0%, #ddd1ff 55%, #a78bfa 100%);
         filter: drop-shadow(0 0 5px rgba(196, 181, 255, 0.9));
     }
+
     html:not(.is-subpage).nav-open {
         overflow: hidden;
     }

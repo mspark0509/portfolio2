@@ -1,0 +1,1231 @@
+/* 공통 레이아웃 및 구성 요소 */
+.ambient-light {
+    pointer-events: none;
+    position: fixed;
+    left: 50%;
+    top: 25%;
+    z-index: 0;
+    height: 600px;
+    width: 600px;
+    transform: translate(-50%, -50%);
+    animation: pulseGlow 6s ease-in-out infinite;
+    border-radius: 9999px;
+    background-color: hsla(0, 0%, 100%, .02);
+    filter: blur(64px);
+}
+
+.grid-bg {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.star-field {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.toast-hidden {
+    pointer-events: none;
+    transform: translateY(1rem);
+    opacity: 0;
+}
+
+.contact-toast {
+    position: fixed;
+    bottom: 1.5rem;
+    right: 1.5rem;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border-radius: .75rem;
+    border-width: 1px;
+    border-color: rgb(64, 64, 64);
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(255, 255, 255);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, .1), 0 8px 10px -6px rgba(0, 0, 0, .1);
+}
+
+.scroll-progress {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 50;
+    height: 3px;
+    background-color: rgb(255, 255, 255);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.cover-caption {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.5rem;
+    z-index: 20;
+}
+
+.cover-fallback {
+    position: absolute;
+    inset: 0;
+}
+
+.personal-cover-image {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    width: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+    transition-duration: .7s;
+}
+
+.personal-cover-shade {
+    position: absolute;
+    inset: 0;
+    z-index: 10;
+    background-image: linear-gradient(to top, #0a0a0a, transparent, transparent);
+    opacity: .8;
+}
+
+.team-cover-caption {
+    position: absolute;
+    bottom: 1rem;
+    left: 1.5rem;
+    color: rgb(255, 255, 255);
+}
+
+.team-cover-shade {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(to top, #000, rgba(0, 0, 0, .2), transparent);
+}
+
+.main-content {
+    position: relative;
+    z-index: 10;
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 80rem;
+    padding-left: 1rem;
+    padding-right: 1rem;
+}
+
+.personal-cover {
+    position: relative;
+    height: 16rem;
+    overflow: hidden;
+    background-color: rgb(10, 10, 10);
+}
+
+.site-page {
+    position: relative;
+    min-height: 100vh;
+}
+
+.team-cover {
+    position: relative;
+    display: block;
+    height: 16rem;
+    overflow: hidden;
+    background-color: rgb(10, 10, 10);
+}
+
+.preview-divider {
+    margin-left: .25rem;
+    margin-right: .25rem;
+    height: 1rem;
+    width: 1px;
+    background-color: rgb(38, 38, 38);
+}
+
+.contact-description {
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 2rem;
+    max-width: 28rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgb(163, 163, 163);
+}
+
+.contact-panel {
+    margin-left: auto;
+    margin-right: auto;
+    width: 100%;
+    max-width: 32rem;
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(64, 64, 64);
+    background-color: hsla(0, 0%, 4%, .8);
+    padding: 2rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, .25);
+}
+
+.preview-panel {
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    width: 100%;
+    max-width: 80rem;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+}
+
+.contact-label {
+    margin-bottom: .25rem;
+    display: block;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(212, 212, 212);
+}
+
+.preview-kicker {
+    margin-bottom: .25rem;
+    display: block;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+.feature-title {
+    margin-bottom: .375rem;
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 600;
+    color: rgb(255, 255, 255);
+}
+
+.subsection-heading {
+    margin-bottom: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.contact-form-title {
+    margin-bottom: .5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+}
+
+.overview-heading {
+    margin-bottom: .5rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.overview-kicker {
+    margin-bottom: .5rem;
+    display: block;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+.preview-page-title {
+    margin-bottom: .5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    color: rgb(255, 255, 255);
+}
+
+.section-kicker {
+    margin-bottom: .75rem;
+    display: block;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+.card-title {
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+}
+
+.page-title {
+    margin-bottom: 1rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 800;
+    letter-spacing: -.025em;
+    color: rgb(255, 255, 255);
+}
+
+.contact-title {
+    margin-bottom: 1.25rem;
+    font-size: 3rem;
+    line-height: 1;
+    font-weight: 800;
+    line-height: 1.25;
+    color: rgb(255, 255, 255);
+}
+
+.detail-title {
+    margin-bottom: 1.25rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+}
+
+.contact-form-description {
+    margin-bottom: 1.5rem;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(163, 163, 163);
+}
+
+.overview-description {
+    margin-bottom: 1.5rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 300;
+    line-height: 1.625;
+    color: rgb(212, 212, 212);
+}
+
+.overview-title {
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+}
+
+.project-description {
+    margin-bottom: 1.5rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    line-height: 1.625;
+    color: rgb(163, 163, 163);
+}
+
+.project-tech-tags {
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+
+.tech-title {
+    margin-bottom: 1.5rem;
+    font-size: 1.25rem;
+    line-height: 1.75rem;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+}
+
+.preview-heading {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.direct-link-icon {
+    margin-left: .25rem;
+    font-size: 10px;
+}
+
+.repository-icon {
+    margin-right: .5rem;
+}
+
+.glance-section {
+    margin-top: 4rem;
+}
+
+.reflections-section {
+    margin-top: 4rem;
+}
+
+.repository-button {
+    margin-top: 1.5rem;
+    display: block;
+    width: 100%;
+    border-radius: .5rem;
+    border-width: 1px;
+    border-color: rgb(64, 64, 64);
+    background-color: rgb(23, 23, 23);
+    padding-top: .625rem;
+    padding-bottom: .625rem;
+    text-align: center;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(229, 229, 229);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.metadata-label {
+    display: block;
+    font-family: Fira Code, monospace;
+    font-size: 11px;
+    color: rgb(115, 115, 115);
+}
+
+.preview-dot {
+    display: inline-block;
+    height: .75rem;
+    width: .75rem;
+    border-radius: 9999px;
+}
+
+.contact-link {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    border-radius: .75rem;
+    border-width: 1px;
+    border-color: rgb(64, 64, 64);
+    padding-left: 1.25rem;
+    padding-right: 1.25rem;
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgb(229, 229, 229);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+}
+
+.contact-section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.contact-submit {
+    display: flex;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    border-radius: .5rem;
+    background-color: rgb(255, 255, 255);
+    padding-top: .875rem;
+    padding-bottom: .875rem;
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 700;
+    color: rgb(0, 0, 0);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.desktop-button {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    border-radius: .25rem;
+    background-color: rgb(38, 38, 38);
+    padding-left: .75rem;
+    padding-right: .75rem;
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.fallback-content {
+    display: flex;
+    height: 100%;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    text-align: center;
+}
+
+.feature-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border-radius: .75rem;
+    border-width: 1px;
+    border-color: rgba(38, 38, 38, .8);
+    background-color: rgb(10, 10, 10);
+    padding: 1.25rem;
+}
+
+.issue-row {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    border-radius: .75rem;
+    border-width: 1px;
+    border-color: rgba(38, 38, 38, .8);
+    background-color: rgb(10, 10, 10);
+    padding: 1.25rem;
+}
+
+.mobile-button {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    border-radius: .25rem;
+    padding-left: .75rem;
+    padding-right: .75rem;
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(163, 163, 163);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.mockup-viewport {
+    display: flex;
+    width: 100%;
+    max-width: 100%;
+    flex-direction: column;
+    padding-left: .5rem;
+    padding-right: .5rem;
+}
+
+.overview-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.overview-marker {
+    display: flex;
+    height: 2rem;
+    width: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: .5rem;
+    background-color: rgb(255, 255, 255);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 900;
+    color: rgb(0, 0, 0);
+}
+
+.preview-dots {
+    display: flex;
+    gap: .375rem;
+}
+
+.preview-identification {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+}
+
+.preview-link-row {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    border-radius: .5rem;
+    border-width: 1px;
+    border-color: rgb(64, 64, 64);
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: .5rem;
+    padding-bottom: .5rem;
+}
+
+.preview-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom-width: 1px;
+    border-color: rgb(38, 38, 38);
+    background-color: rgb(23, 23, 23);
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.project-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    border-radius: 1rem;
+}
+
+.project-card-actions {
+    display: flex;
+    align-items: center;
+    gap: .75rem;
+    padding: 1.5rem;
+    padding-top: 0;
+}
+
+.project-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom-width: 1px;
+    border-color: rgb(38, 38, 38);
+    background-color: rgb(23, 23, 23);
+    padding: 1rem;
+}
+
+.project-detail-button {
+    display: flex;
+    flex: 1 1 0%;
+    align-items: center;
+    justify-content: center;
+    gap: .5rem;
+    border-radius: .5rem;
+    background-color: rgb(255, 255, 255);
+    padding-top: .75rem;
+    padding-bottom: .75rem;
+    text-align: center;
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    color: rgb(0, 0, 0);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.project-platform {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+}
+
+.reflection-marker {
+    display: flex;
+    height: 2rem;
+    width: 2rem;
+    align-items: center;
+    justify-content: center;
+    border-radius: .5rem;
+    background-color: rgb(255, 255, 255);
+    font-size: 1rem;
+    line-height: 1.5rem;
+    font-weight: 800;
+    color: rgb(0, 0, 0);
+}
+
+.tablet-button {
+    display: flex;
+    align-items: center;
+    gap: .375rem;
+    border-radius: .25rem;
+    padding-left: .75rem;
+    padding-right: .75rem;
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(163, 163, 163);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.team-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom-width: 1px;
+    border-color: rgb(38, 38, 38);
+    background-color: rgb(23, 23, 23);
+    padding: 1rem;
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+.tech-panel {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding: 2rem;
+}
+
+.tech-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom-width: 1px;
+    border-color: rgba(38, 38, 38, .8);
+    padding-bottom: .75rem;
+}
+
+.contact-layout {
+    display: grid;
+    align-items: center;
+    gap: 2.5rem;
+}
+
+.detail-columns {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.detail-list {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1rem;
+}
+
+.glance-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 1.5rem;
+}
+
+.project-metadata {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5rem;
+    border-top-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding-top: 1.5rem;
+}
+
+.reflection-grid {
+    display: grid;
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+    gap: 2rem;
+}
+
+.is-hidden {
+    display: none;
+}
+
+.team-cover-image {
+    height: 100%;
+    width: 100%;
+    -o-object-fit: cover;
+    object-fit: cover;
+    -o-object-position: top;
+    object-position: top;
+    transition-property: transform;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+    transition-duration: .7s;
+}
+
+.contact-input {
+    width: 100%;
+    border-radius: .5rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    background-color: rgb(23, 23, 23);
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: .625rem;
+    padding-bottom: .625rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgb(255, 255, 255);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.contact-message {
+    width: 100%;
+    resize: none;
+    border-radius: .5rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    background-color: rgb(23, 23, 23);
+    padding-left: 1rem;
+    padding-right: 1rem;
+    padding-top: .625rem;
+    padding-bottom: .625rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgb(255, 255, 255);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.about-description {
+    max-width: 48rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgb(163, 163, 163);
+}
+
+.page-description {
+    max-width: 48rem;
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgb(163, 163, 163);
+}
+
+.preview-url {
+    align-items: center;
+    gap: .25rem;
+    font-family: Fira Code, monospace;
+    font-size: 11px;
+    color: rgb(115, 115, 115);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.smooth-scroll {
+    scroll-behavior: smooth;
+}
+
+.direct-site-button {
+    border-radius: .25rem;
+    background-color: rgb(255, 255, 255);
+    padding-left: .75rem;
+    padding-right: .75rem;
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 700;
+    color: rgb(0, 0, 0);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.project-kind {
+    border-radius: .25rem;
+    background-color: rgb(38, 38, 38);
+    padding-left: .5rem;
+    padding-right: .5rem;
+    padding-top: .125rem;
+    padding-bottom: .125rem;
+    font-family: Fira Code, monospace;
+    font-size: 10px;
+    color: rgb(212, 212, 212);
+}
+
+.detail-panel {
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding: 1.75rem;
+}
+
+.glance-card {
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding: 2rem;
+}
+
+.overview-panel {
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding: 2rem;
+}
+
+.reflection-card {
+    border-radius: 1rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding: 2.25rem;
+}
+
+.project-external-button {
+    border-radius: .5rem;
+    border-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding: .75rem;
+    color: rgb(212, 212, 212);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.section-heading {
+    border-bottom-width: 1px;
+    border-color: rgb(38, 38, 38);
+    padding-bottom: 2.5rem;
+    text-align: center;
+}
+
+.preview-iframe {
+    background-color: rgb(255, 255, 255);
+}
+
+.project-card-body {
+    padding: 1.5rem;
+}
+
+.fullscreen-button {
+    padding-left: .5rem;
+    padding-right: .5rem;
+    padding-top: .25rem;
+    padding-bottom: .25rem;
+    color: rgb(163, 163, 163);
+    transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+}
+
+.contact-intro {
+    text-align: center;
+}
+
+.preview-intro {
+    text-align: center;
+}
+
+.preview-title {
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+    font-weight: 600;
+    color: rgb(212, 212, 212);
+}
+
+.showcase-kicker {
+    font-family: Fira Code, monospace;
+}
+
+.tech-value {
+    font-family: Fira Code, monospace;
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(163, 163, 163);
+}
+
+.cover-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    color: rgb(255, 255, 255);
+}
+
+.subsection-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+    letter-spacing: -.025em;
+    color: rgb(255, 255, 255);
+}
+
+.team-cover-title {
+    font-size: 1.5rem;
+    line-height: 2rem;
+    font-weight: 700;
+}
+
+.fallback-brand {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 900;
+    letter-spacing: -.05em;
+    color: rgb(255, 255, 255);
+}
+
+.fallback-title {
+    font-size: 2.25rem;
+    line-height: 2.5rem;
+    font-weight: 800;
+    letter-spacing: .1em;
+    color: rgb(255, 255, 255);
+}
+
+.preview-link-icon {
+    font-size: 10px;
+}
+
+.card-icon {
+    font-size: 1rem;
+    line-height: 1.5rem;
+    color: rgb(163, 163, 163);
+}
+
+.card-description {
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 300;
+    line-height: 1.625;
+    color: rgb(212, 212, 212);
+}
+
+.feature-description {
+    font-size: .875rem;
+    line-height: 1.25rem;
+    line-height: 1.625;
+    color: rgb(163, 163, 163);
+}
+
+.metadata-value {
+    font-size: .875rem;
+    line-height: 1.25rem;
+    font-weight: 600;
+    color: rgb(255, 255, 255);
+}
+
+.toast-icon {
+    font-size: .875rem;
+    line-height: 1.25rem;
+    color: rgb(52, 211, 153);
+}
+
+.action-icon {
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+.fullscreen-icon {
+    font-size: .75rem;
+    line-height: 1rem;
+}
+
+.stack-label {
+    font-size: .75rem;
+    line-height: 1rem;
+    color: rgb(212, 212, 212);
+}
+
+.main-page {
+    transition-property: opacity;
+    transition-timing-function: cubic-bezier(.4, 0, .2, 1);
+    transition-duration: .15s;
+    transition-duration: .5s;
+}
+
+@keyframes pulseGlow {
+
+    0%,
+    to {
+        opacity: .4;
+        transform: scale(1)
+    }
+
+    50% {
+        opacity: .8;
+        transform: scale(1.05)
+    }
+}
+
+:is(.contact-fields, .tech-list)>:not([hidden])~:not([hidden]) {
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+.site-page ::-moz-selection {
+    background-color: rgb(255, 255, 255);
+}
+
+.site-page ::selection {
+    background-color: rgb(255, 255, 255);
+}
+
+.site-page ::-moz-selection {
+    color: rgb(0, 0, 0);
+}
+
+.site-page ::selection {
+    color: rgb(0, 0, 0);
+}
+
+.site-page::-moz-selection {
+    background-color: rgb(255, 255, 255);
+}
+
+.site-page::selection {
+    background-color: rgb(255, 255, 255);
+}
+
+.site-page::-moz-selection {
+    color: rgb(0, 0, 0);
+}
+
+.site-page::selection {
+    color: rgb(0, 0, 0);
+}
+
+.contact-link:hover {
+    border-color: rgb(115, 115, 115);
+}
+
+.project-external-button:hover {
+    border-color: rgb(82, 82, 82);
+}
+
+.repository-button:hover {
+    border-color: rgb(255, 255, 255);
+}
+
+:is(.contact-submit, .direct-site-button, .project-detail-button):hover {
+    background-color: rgb(229, 229, 229);
+}
+
+:is(.contact-link, .fullscreen-button, .mobile-button, .preview-url, .project-external-button, .repository-button):hover {
+    color: rgb(255, 255, 255);
+}
+
+:is(.contact-input, .contact-message):focus {
+    border-color: rgb(255, 255, 255);
+}
+
+:is(.contact-input, .contact-message):focus {
+    outline: 2px solid transparent;
+    outline-offset: 2px;
+}
+
+:is(.personal-cover, .project-card):hover :is(.personal-cover-image, .team-cover-image) {
+    transform: scale(1.05);
+}
+
+@media (min-width:640px) {
+    .preview-url {
+        display: inline-flex;
+    }
+
+    .glance-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .project-metadata {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .mockup-viewport {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+
+    .main-content {
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+    }
+
+    .page-title {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+    }
+
+    .preview-page-title {
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+    }
+}
+
+@media (min-width:768px) {
+    .reflection-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .issue-row {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+
+    .preview-intro {
+        text-align: left;
+    }
+
+    .section-heading {
+        text-align: left;
+    }
+}
+
+@media (min-width:1024px) {
+    .contact-description {
+        margin-left: 0;
+        margin-right: 0;
+    }
+
+    .contact-layout {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 4rem;
+    }
+
+    .detail-columns {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .glance-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .preview-heading {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+    }
+
+    .contact-links {
+        justify-content: flex-start;
+    }
+
+    .main-content {
+        padding-left: 2rem;
+        padding-right: 2rem;
+    }
+
+    .contact-intro {
+        text-align: left;
+    }
+}
+
+.scroll-progress {
+    width: 100%;
+    transform: scaleX(0);
+    transform-origin: left;
+}
+
+.about-description,
+.glance-card .card-description {
+    word-break: keep-all;
+}

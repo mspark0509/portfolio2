@@ -1,151 +1,195 @@
 <!doctype html>
-<html class="scroll-smooth" lang="ko">
-    <head>
-        <meta charset="utf-8">
-        <script>
-            try {
-                if (sessionStorage.getItem('planetArrive')) {
-                    document.documentElement.classList.add('planet-arriving');
-                    setTimeout(function () {
-                        document.documentElement.classList.remove('planet-arriving');
-                    }, 4000);
-                }
-            } catch (e) {}
-        </script>
+<html class="smooth-scroll" lang="ko">
 
-        <meta content="width=device-width, initial-scale=1.0" name="viewport">
-        <title>PORTFOLIO.DEV | 소감 &amp; 자기소개서</title>
-        <!-- Tailwind CSS -->
-        <link rel="stylesheet" href="./css/utilities.css?v=2">
-        <!-- Google Fonts -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-        <!-- FontAwesome Icons -->
-        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+<head>
+    <meta charset="utf-8">
+    <script src="./js/arrival.js"></script>
 
-        <link rel="stylesheet" href="./css/common.css?v=2">
-        <link href="./css/resume.css?v=2" rel="stylesheet">
-        <link href="./css/planets.css?v=13" rel="stylesheet">
-        <link href="./css/responsive-system.css?v=16" rel="stylesheet">
-    </head>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>PORTFOLIO.DEV | 소감 &amp; 자기소개서</title>
+    <!-- 기본 스타일 -->
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/layout.css">
+    <!-- Google Fonts -->
+    <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+    <!-- FontAwesome Icons -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
 
-    <body class="relative min-h-screen selection:bg-white selection:text-black">
-        <div aria-hidden="true" class="galaxy-bg"></div>
-        <canvas aria-hidden="true" class="fixed inset-0 z-0 pointer-events-none" id="stars"></canvas>
-        <a class="skip-link" href="#main">본문 바로가기</a>
-        <div class="fixed inset-0 grid-bg pointer-events-none z-0"></div>
-        <div class="fixed top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] rounded-full blur-3xl pointer-events-none animate-pulse-glow z-0"></div>
-        <!-- Scroll Progress Bar -->
-        <div aria-hidden="true" class="fixed top-0 left-0 h-[3px] bg-white z-50 transition-all duration-150" id="scrollProgress" style="width: 100%; transform: scaleX(0); transform-origin: left"></div>
-        <!-- Main Dynamic Content Wrapper -->
-        <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="main">
-            <section aria-labelledby="heading-3" class="tab-content" id="page-resume">
-                <!-- Section 1: 제목 + 프로젝트 제작 소감 -->
-                <div class="page-section" id="section-reflections">
-                    <div class="text-center md:text-left border-b border-neutral-800 pb-10">
-                        <span class="text-xs font-mono kicker block mb-3">// REFLECTION &amp; COVER LETTER</span>
-                        <h1 class="text-2xl sm:text-3xl font-extrabold text-white tracking-tight mb-4" id="heading-3">
-                            프로젝트 소감 및 자기소개서
-                        </h1>
-                        <p class="text-neutral-400 text-sm max-w-3xl">
-                            브랜드 사이트부터 쇼핑몰, OTT, 카드 게임까지 여섯 프로젝트에서 고민한 화면 설계와
-                            협업 경험을 소개합니다.
-                        </p>
+    <link rel="stylesheet" href="./css/common.css">
+    <link href="./css/resume.css" rel="stylesheet">
+    <link href="./css/planets.css" rel="stylesheet">
+    <link href="./css/responsive.css" rel="stylesheet">
+
+    <script defer src="./js/stars.js"></script>
+    <script defer src="./js/planets.js"></script>
+    <script defer src="./js/common.js"></script>
+</head>
+
+<body class="site-page">
+    <div aria-hidden="true" class="galaxy-bg"></div>
+    <canvas aria-hidden="true" class="star-field" id="stars"></canvas>
+    <a class="skip-link" href="#main">본문 바로가기</a>
+    <div class="grid-bg"></div>
+    <div class="ambient-light"></div>
+    <!-- 스크롤 진행 표시 -->
+    <div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
+    <!-- 본문 -->
+    <main class="main-content" id="main">
+        <section aria-labelledby="heading-3" class="tab-content" id="page-resume">
+            <!-- Section 1: 제목 + 프로젝트 제작 소감 -->
+            <div class="page-section" id="section-reflections">
+                <div class="section-heading">
+                    <span class="kicker section-kicker">// REFLECTION &amp; COVER LETTER</span>
+                    <h1 class="page-title" id="heading-3">
+                        프로젝트 소감 및 자기소개서
+                    </h1>
+                    <p class="page-description">
+                        브랜드 사이트부터 쇼핑몰, OTT, 카드 게임까지 여섯 프로젝트에서 고민한 화면 설계와
+                        협업 경험을 소개합니다.
+                    </p>
+                </div>
+                <!-- Part 1: Project Reflections (프로젝트 제작 소감) -->
+                <div class="reflections-section">
+                    <div class="subsection-heading">
+                        <span class="reflection-marker">◇</span>
+                        <h2 class="subsection-title">
+                            프로젝트 제작 소감
+                        </h2>
                     </div>
-                    <!-- Part 1: Project Reflections (프로젝트 제작 소감) -->
-                    <div class="mt-16">
-                        <div class="flex items-center gap-4 mb-10">
-                            <span class="w-8 h-8 rounded-lg bg-white text-black font-extrabold flex items-center justify-center text-base">◇</span>
-                            <h2 class="text-2xl font-bold text-white tracking-tight">
-                                프로젝트 제작 소감
-                            </h2>
+                    <div class="reflection-grid">
+                        <div class="glass-panel hover-glow reflection-card">
+                            <div class="card-title">
+                                디테일의 미학
+                            </div>
+                            <p class="card-description">
+                                '해비치'와 '바이헤이데이' 두 브랜드 웹사이트를 재구현하며 브랜드 고유의
+                                톤앤매너를 시각적으로 완성하는 법을 깊이 깨달았습니다. 1px의 여백, 폰트
+                                간격(letter-spacing), 색상의 명도 차이가 전체 사용자 경험에 얼마나 큰
+                                차이를 만드는지 직접 체감한 값진 시간이었습니다.
+                            </p>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                            <div class="glass-panel p-9 rounded-2xl border border-neutral-800 hover-glow">
-                                <div class="text-white text-xl mb-4 font-bold flex items-center gap-2">
-                                    디테일의 미학
-                                </div>
-                                <p class="text-sm text-neutral-300 leading-relaxed font-light">
-                                    '해비치'와 '바이헤이데이' 두 브랜드 웹사이트를 재구현하며 브랜드 고유의
-                                    톤앤매너를 시각적으로 완성하는 법을 깊이 깨달았습니다. 1px의 여백, 폰트
-                                    간격(letter-spacing), 색상의 명도 차이가 전체 사용자 경험에 얼마나 큰
-                                    차이를 만드는지 직접 체감한 값진 시간이었습니다.
-                                </p>
+                        <div class="glass-panel hover-glow reflection-card">
+                            <div class="card-title">
+                                선택에 대한 피드백
                             </div>
-                            <div class="glass-panel p-9 rounded-2xl border border-neutral-800 hover-glow">
-                                <div class="text-white text-xl mb-4 font-bold flex items-center gap-2">
-                                    선택에 대한 피드백
-                                </div>
-                                <p class="text-sm text-neutral-300 leading-relaxed font-light">
-                                    인디박스에서는 상품 옵션과 수량에 따라 금액이 어떻게 달라지는지, 카드
-                                    게임에서는 방금 선택한 카드가 어떤 결과로 이어지는지 바로 보여주는 데
-                                    집중했습니다. 두 작업을 하며 사용자가 다음 행동을 결정하는 순간에 필요한
-                                    정보를 먼저 배치하는 습관을 들였습니다.
-                                </p>
+                            <p class="card-description">
+                                인디박스에서는 상품 옵션과 수량에 따라 금액이 어떻게 달라지는지, 카드
+                                게임에서는 방금 선택한 카드가 어떤 결과로 이어지는지 바로 보여주는 데
+                                집중했습니다. 두 작업을 하며 사용자가 다음 행동을 결정하는 순간에 필요한
+                                정보를 먼저 배치하는 습관을 들였습니다.
+                            </p>
+                        </div>
+                        <div class="glass-panel hover-glow reflection-card">
+                            <div class="card-title">
+                                팀 작업과 일관성
                             </div>
-                            <div class="glass-panel p-9 rounded-2xl border border-neutral-800 hover-glow">
-                                <div class="text-white text-xl mb-4 font-bold flex items-center gap-2">
-                                    팀 작업과 일관성
-                                </div>
-                                <p class="text-sm text-neutral-300 leading-relaxed font-light">
-                                    쿠팡플레이와 광주요 리뉴얼에서는 여러 사람이 만든 화면이 하나의 서비스로
-                                    이어지는 경험을 했습니다. 특히 광주요의 장바구니와 주문 화면을 연결하면서
-                                    버튼 위치, 수량 표기, 모바일 여백처럼 페이지를 넘나드는 요소를 함께
-                                    점검했습니다.
-                                </p>
-                            </div>
+                            <p class="card-description">
+                                쿠팡플레이와 광주요 리뉴얼에서는 여러 사람이 만든 화면이 하나의 서비스로
+                                이어지는 경험을 했습니다. 특히 광주요의 장바구니와 주문 화면을 연결하면서
+                                버튼 위치, 수량 표기, 모바일 여백처럼 페이지를 넘나드는 요소를 함께
+                                점검했습니다.
+                            </p>
                         </div>
                     </div>
                 </div>
-                <!-- Section 2: 이력서 -->
-                <div id="section-resume" class="page-section resume-content" aria-labelledby="resume-title">
-<div class="resume-heading"><span class="resume-heading-icon" aria-hidden="true">◇</span><h2 id="resume-title">이력서</h2></div>
-<article class="resume-profile glass-panel">
-<span class="kicker">// PROFILE</span>
-<h3>박민수 · UI/UX Designer · Web Publisher · Frontend Developer</h3>
-<div class="resume-profile-body"><p>디지털 디자인 실무 3년 8개월과 UI/UX·웹 프론트엔드 교육 경험을 바탕으로 사용자 중심 화면 설계와 웹 구현을 함께 고민합니다.</p>
-<a href="mailto:id88600993@gmail.com">id88600993@gmail.com</a></div>
-<p class="resume-skills">핵심 역량&nbsp; Figma · Photoshop · Illustrator · UI/UX · HTML5 · CSS3 · SCSS · JavaScript · React · TypeScript · Git</p>
-</article>
-<div class="resume-timeline">
-<article class="resume-event glass-panel"><span class="kicker event-date">// 2015.04–2018.11</span><div>
-<h4>소프트온넷 · 사원</h4>
-<p>PPT, 제품·행사 배너, 팸플릿, 포스터 디자인. 소프트웨어 UI 디자인 보조 경험.</p>
-</div></article><article class="resume-event glass-panel"><span class="kicker event-date">// 2026.06–2026.12</span><div>
-<h4>이젠아카데미 DX교육센터</h4>
-<p>UX/UI 디자인 웹 프론트엔드 개발 부트캠프 (생성형 AI·Figma). 3차례 팀 프로젝트 경험.</p>
-</div></article><article class="resume-event glass-panel"><span class="kicker event-date">// 2019.11–2023.02</span><div>
-<h4>SBS게임아카데미</h4>
-<p>게임원화, 크리쳐 디자인, 게임 UI/UX 디자인 과정.</p>
-</div></article><article class="resume-event glass-panel"><span class="kicker event-date">// 2025.08–2026.01</span><div>
-<h4>세븐일레븐 도선카페점</h4>
-<p>편의점 아르바이트 · 6개월.</p>
-</div></article><article class="resume-event glass-panel"><span class="kicker event-date">// 2015.09–2015.11</span><div>
-<h4>인도 델리 체험학습</h4>
-<p>3D 그래픽·시각디자인 실습 및 영어회화 학습.</p>
-</div></article><article class="resume-event glass-panel"><span class="kicker event-date">// 2015.06</span><div>
-<h4>프로그래밍기능사</h4>
-<p>한국산업인력공단</p>
-</div></article><article class="resume-event glass-panel"><span class="kicker event-date">// 2015</span><div>
-<h4>서울디지텍고등학교</h4>
-<p>졸업 (이력서에는 2015년 졸업으로 표기)</p>
-</div></article>
-</div>
-</div>
-                <!-- Section 3: 자기소개서 -->
-                <div id="section-coverletter" class="page-section cover-letter-list" aria-labelledby="coverletter-title">
-<div class="cover-letter-heading"><div class="resume-heading"><span class="resume-heading-icon" aria-hidden="true">◇</span><h2 id="coverletter-title">자기소개서</h2></div></div>
-<article class="glass-panel resume-letter"><h4>01. 성장과정</h4>
-<p>20살에 소프트웨어 회사에 산업기능요원으로 입사해 3년 넘게 프레젠테이션, 배너, 팸플릿, 포스터 등 디자인 업무를 담당했습니다. 작업의 목적과 전달 대상을 먼저 파악하며 디자인은 정보를 효과적으로 표현하는 과정임을 배웠습니다. 소프트웨어 UI 디자인 보조 경험을 계기로 UI/UX에 관심을 갖고 6개월간 Figma, HTML, CSS, JavaScript, React, SCSS, TypeScript를 학습했습니다. 실무 디자인 경험과 새로운 웹 구현 역량을 연결하며 꾸준히 성장하고 있습니다.</p></article><article class="glass-panel resume-letter"><h4>02. 직무 경험</h4>
-<p>6개월의 교육 과정에서 3차례 팀 프로젝트를 진행했습니다. 바이헤이데이(5명·약 2개월 반)는 멤버십 페이지 UI 디자인·퍼블리싱에 약 70% 기여했고, 쿠팡플레이(6명·약 2개월)는 스포츠 페이지 UI/UX·React 구현에 약 60% 기여하며 리그별 상세·경기 일정·TV 탐색을 점검했습니다. 광주요(5명·약 1개월 반)는 이벤트 페이지 디자인에 약 60% 기여하고 전통 문양과 상품 이미지의 시각적 위계를 구성했습니다. 사용자의 이용 흐름과 실제 구현 가능성을 함께 고려하고, 팀원과 기준을 조율하는 방법을 배웠습니다.</p></article><article class="glass-panel resume-letter"><h4>03. 성격의 장단점</h4>
-<p>새로운 환경에 빠르게 적응하고 상대방의 의견을 경청하는 것이 강점입니다. 팀 프로젝트에서는 의견 차이를 조율하며 사용자 편의성과 프로젝트 목적에 맞는 방향을 찾기 위해 노력했습니다. 반면 정확하게 전달하려는 성향으로 생각을 정리하는 데 시간이 걸릴 때가 있습니다. 이를 보완하기 위해 핵심 의견을 먼저 전달하고 필요한 근거를 덧붙이는 방식으로 소통하며, 정확성과 신속성을 함께 높이고 있습니다.</p></article><article class="glass-panel resume-letter"><h4>04. 지원동기 및 포부</h4>
-<p>디자인 실무 경험에 웹 구현 역량을 더해 사용자가 편리하게 이용할 수 있는 서비스를 만들고 싶습니다. 입사 후 회사의 서비스와 업무 방식을 빠르게 파악하고, Figma 화면 설계와 HTML·CSS·JavaScript 구현 능력을 발전시키겠습니다. React·SCSS·TypeScript도 실무에 활용할 수 있도록 꾸준히 학습하며, 가독성·편의성·반응형 환경을 함께 고려해 맡은 업무의 완성도를 높이겠습니다. 장기적으로 기획 의도를 이해하고 화면 설계부터 웹 구현까지 폭넓게 기여하는 실무자가 되겠습니다.</p></article>
-</div>
-            </section>
-        </main>
-        <!-- Toast Notification Widget -->
+            </div>
+            <!-- Section 2: 이력서 -->
+            <div id="section-resume" class="page-section resume-content" aria-labelledby="resume-title">
+                <div class="resume-heading"><span class="resume-heading-icon" aria-hidden="true">◇</span>
+                    <h2 id="resume-title">이력서</h2>
+                </div>
+                <article class="resume-profile glass-panel">
+                    <span class="kicker">// PROFILE</span>
+                    <h3>박민수 · UI/UX Designer · Web Publisher · Frontend Developer</h3>
+                    <div class="resume-profile-body">
+                        <p>디지털 디자인 실무 3년 8개월과 UI/UX·웹 프론트엔드 교육 경험을 바탕으로 사용자 중심 화면 설계와 웹 구현을 함께 고민합니다.</p>
+                        <a href="mailto:id88600993@gmail.com">id88600993@gmail.com</a>
+                    </div>
+                    <p class="resume-skills">핵심 역량&nbsp; Figma · Photoshop · Illustrator · UI/UX · HTML5 · CSS3 · SCSS ·
+                        JavaScript · React · TypeScript · Git</p>
+                </article>
+                <div class="resume-timeline">
+                    <article class="resume-event glass-panel"><span class="kicker event-date">// 2015.04–2018.11</span>
+                        <div>
+                            <h4>소프트온넷 · 사원</h4>
+                            <p>PPT, 제품·행사 배너, 팸플릿, 포스터 디자인. 소프트웨어 UI 디자인 보조 경험.</p>
+                        </div>
+                    </article>
+                    <article class="resume-event glass-panel"><span class="kicker event-date">// 2026.06–2026.12</span>
+                        <div>
+                            <h4>이젠아카데미 DX교육센터</h4>
+                            <p>UX/UI 디자인 웹 프론트엔드 개발 부트캠프 (생성형 AI·Figma). 3차례 팀 프로젝트 경험.</p>
+                        </div>
+                    </article>
+                    <article class="resume-event glass-panel"><span class="kicker event-date">// 2019.11–2023.02</span>
+                        <div>
+                            <h4>SBS게임아카데미</h4>
+                            <p>게임원화, 크리쳐 디자인, 게임 UI/UX 디자인 과정.</p>
+                        </div>
+                    </article>
+                    <article class="resume-event glass-panel"><span class="kicker event-date">// 2025.08–2026.01</span>
+                        <div>
+                            <h4>세븐일레븐 도선카페점</h4>
+                            <p>편의점 아르바이트 · 6개월.</p>
+                        </div>
+                    </article>
+                    <article class="resume-event glass-panel"><span class="kicker event-date">// 2015.09–2015.11</span>
+                        <div>
+                            <h4>인도 델리 체험학습</h4>
+                            <p>3D 그래픽·시각디자인 실습 및 영어회화 학습.</p>
+                        </div>
+                    </article>
+                    <article class="resume-event glass-panel"><span class="kicker event-date">// 2015.06</span>
+                        <div>
+                            <h4>프로그래밍기능사</h4>
+                            <p>한국산업인력공단</p>
+                        </div>
+                    </article>
+                    <article class="resume-event glass-panel"><span class="kicker event-date">// 2015</span>
+                        <div>
+                            <h4>서울디지텍고등학교</h4>
+                            <p>졸업 (이력서에는 2015년 졸업으로 표기)</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+            <!-- Section 3: 자기소개서 -->
+            <div id="section-coverletter" class="page-section cover-letter-list" aria-labelledby="coverletter-title">
+                <div class="cover-letter-heading">
+                    <div class="resume-heading"><span class="resume-heading-icon" aria-hidden="true">◇</span>
+                        <h2 id="coverletter-title">자기소개서</h2>
+                    </div>
+                </div>
+                <article class="glass-panel resume-letter">
+                    <h4>01. 성장과정</h4>
+                    <p>20살에 소프트웨어 회사에 산업기능요원으로 입사해 3년 넘게 프레젠테이션, 배너, 팸플릿, 포스터 등 디자인 업무를 담당했습니다. 작업의 목적과 전달 대상을 먼저 파악하며
+                        디자인은 정보를 효과적으로 표현하는 과정임을 배웠습니다. 소프트웨어 UI 디자인 보조 경험을 계기로 UI/UX에 관심을 갖고 6개월간 Figma, HTML, CSS,
+                        JavaScript, React, SCSS, TypeScript를 학습했습니다. 실무 디자인 경험과 새로운 웹 구현 역량을 연결하며 꾸준히 성장하고 있습니다.</p>
+                </article>
+                <article class="glass-panel resume-letter">
+                    <h4>02. 직무 경험</h4>
+                    <p>6개월의 교육 과정에서 3차례 팀 프로젝트를 진행했습니다. 바이헤이데이(5명·약 2개월 반)는 멤버십 페이지 UI 디자인·퍼블리싱에 약 70% 기여했고, 쿠팡플레이(6명·약
+                        2개월)는 스포츠 페이지 UI/UX·React 구현에 약 60% 기여하며 리그별 상세·경기 일정·TV 탐색을 점검했습니다. 광주요(5명·약 1개월 반)는 이벤트 페이지
+                        디자인에 약 60% 기여하고 전통 문양과 상품 이미지의 시각적 위계를 구성했습니다. 사용자의 이용 흐름과 실제 구현 가능성을 함께 고려하고, 팀원과 기준을 조율하는 방법을
+                        배웠습니다.</p>
+                </article>
+                <article class="glass-panel resume-letter">
+                    <h4>03. 성격의 장단점</h4>
+                    <p>새로운 환경에 빠르게 적응하고 상대방의 의견을 경청하는 것이 강점입니다. 팀 프로젝트에서는 의견 차이를 조율하며 사용자 편의성과 프로젝트 목적에 맞는 방향을 찾기 위해
+                        노력했습니다. 반면 정확하게 전달하려는 성향으로 생각을 정리하는 데 시간이 걸릴 때가 있습니다. 이를 보완하기 위해 핵심 의견을 먼저 전달하고 필요한 근거를 덧붙이는
+                        방식으로 소통하며, 정확성과 신속성을 함께 높이고 있습니다.</p>
+                </article>
+                <article class="glass-panel resume-letter">
+                    <h4>04. 지원동기 및 포부</h4>
+                    <p>디자인 실무 경험에 웹 구현 역량을 더해 사용자가 편리하게 이용할 수 있는 서비스를 만들고 싶습니다. 입사 후 회사의 서비스와 업무 방식을 빠르게 파악하고, Figma 화면
+                        설계와 HTML·CSS·JavaScript 구현 능력을 발전시키겠습니다. React·SCSS·TypeScript도 실무에 활용할 수 있도록 꾸준히 학습하며,
+                        가독성·편의성·반응형 환경을 함께 고려해 맡은 업무의 완성도를 높이겠습니다. 장기적으로 기획 의도를 이해하고 화면 설계부터 웹 구현까지 폭넓게 기여하는 실무자가 되겠습니다.
+                    </p>
+                </article>
+            </div>
+        </section>
+    </main>
+</body>
 
-        <script defer src="./js/stars.js?v=2"></script>
-        <script defer src="./js/planets.js?v=16"></script>
-        <script defer src="./js/common.js?v=2"></script>
-    </body>
 </html>

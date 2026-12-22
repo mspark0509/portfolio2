@@ -19,10 +19,10 @@ contactForm.addEventListener('submit', (event) => {
         encodeURIComponent(body);
 
     toastMessage.textContent = '메일 앱에서 작성된 내용을 확인한 후 전송해 주세요.';
-    toast.classList.remove('opacity-0', 'translate-y-4', 'pointer-events-none');
+    toast.classList.remove('toast-hidden');
     clearTimeout(toastTimer);
     toastTimer = setTimeout(
-        () => toast.classList.add('opacity-0', 'translate-y-4', 'pointer-events-none'),
+        () => toast.classList.add('toast-hidden'),
         4500
     );
     window.location.href = mailto;
