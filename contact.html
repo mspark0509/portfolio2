@@ -1,90 +1,143 @@
 <!doctype html>
 
 <html class="smooth-scroll" lang="ko">
+    <head>
+        <meta charset="utf-8" />
+        <script src="./js/arrival.js"></script>
 
-<head>
-    <meta charset="utf-8" />
-    <script src="./js/arrival.js"></script>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+        <title>PORTFOLIO.DEV | 문의하기</title>
+        <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+        <!-- 기본 스타일 -->
+        <link rel="stylesheet" href="./css/reset.css" />
+        <link rel="stylesheet" href="./css/layout.css">
+        <!-- Google Fonts -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+        <!-- FontAwesome Icons -->
+        <link
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+            rel="stylesheet"
+        />
 
-    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>PORTFOLIO.DEV | 문의하기</title>
-    <!-- 기본 스타일 -->
-    <link rel="stylesheet" href="./css/reset.css" />
-    <link rel="stylesheet" href="./css/layout.css">
-    <!-- Google Fonts -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-    <!-- FontAwesome Icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+        <link rel="stylesheet" href="./css/common.css" />
+        <link href="./css/resume.css" rel="stylesheet" />
+        <link href="./css/planets.css" rel="stylesheet" />
+        <link href="./css/responsive.css" rel="stylesheet" />
 
-    <link rel="stylesheet" href="./css/common.css" />
-    <link href="./css/resume.css" rel="stylesheet" />
-    <link href="./css/planets.css" rel="stylesheet" />
-    <link href="./css/responsive.css" rel="stylesheet" />
+        <script defer src="./js/stars.js"></script>
+        <script defer src="./js/planets.js"></script>
+        <script defer src="./js/contact.js"></script>
+    </head>
 
-    <script defer src="./js/stars.js"></script>
-    <script defer src="./js/planets.js"></script>
-    <script defer src="./js/contact.js"></script>
-</head>
-
-<body class="site-page">
-    <div aria-hidden="true" class="galaxy-bg"></div>
-    <canvas aria-hidden="true" class="star-field" id="stars"></canvas>
-    <div class="grid-bg"></div>
-    <main class="main-content" id="main">
-        <section aria-labelledby="heading-contact">
-            <div class="page-section contact-section" id="section-contact">
-                <div class="contact-layout">
-                    <div class="contact-intro">
-                        <span class="kicker section-kicker">// GET IN TOUCH</span>
-                        <h1 class="contact-title" id="heading-contact">
-                            함께 멋진 프로젝트를<br />만들어갈 준비가 되셨나요?
-                        </h1>
-                        <p class="contact-description">
-                            프로젝트 문의, 채용 관련 논의, 혹은 기술 스터디 관련 언제든 편하게 연락 주시기
-                            바랍니다.
-                        </p>
-                        <div class="contact-links">
-                            <a class="contact-link" href="mailto:mspark0509@gmail.com"><i
-                                    class="fa-regular fa-envelope"></i> mspark0509@gmail.com</a>
-                            <a class="contact-link" href="https://github.com/mspark0509" rel="noopener noreferrer"
-                                target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+    <body class="site-page">
+        <div aria-hidden="true" class="galaxy-bg"></div>
+        <canvas aria-hidden="true" class="star-field" id="stars"></canvas>
+        <div class="grid-bg"></div>
+        <main class="main-content" id="main">
+            <section aria-labelledby="heading-contact">
+                <div class="page-section contact-section" id="section-contact">
+                    <div class="contact-layout">
+                        <div class="contact-intro">
+                            <span class="kicker section-kicker">// GET IN TOUCH</span>
+                            <h1
+                                class="contact-title"
+                                id="heading-contact"
+                            >
+                                함께 멋진 프로젝트를<br />만들어갈 준비가 되셨나요?
+                            </h1>
+                            <p class="contact-description">
+                                프로젝트 문의, 채용 관련 논의, 혹은 기술 스터디 관련 언제든 편하게 연락 주시기
+                                바랍니다.
+                            </p>
+                            <div class="contact-links">
+                                <a
+                                    class="contact-link"
+                                    href="mailto:mspark0509@gmail.com"
+                                    ><i class="fa-regular fa-envelope"></i> mspark0509@gmail.com</a
+                                >
+                                <a
+                                    class="contact-link"
+                                    href="https://github.com/mspark0509"
+                                    rel="noopener noreferrer"
+                                    target="_blank"
+                                    ><i class="fa-brands fa-github"></i> GitHub</a
+                                >
+                            </div>
+                        </div>
+                        <div
+                            class="glass-panel contact-panel"
+                        >
+                            <h2 class="contact-form-title">문의 및 메시지 전송</h2>
+                            <p class="contact-form-description">
+                                아래 양식을 입력해 주시면 확인 후 신속하게 답변드리겠습니다.
+                            </p>
+                            <form class="contact-fields" id="contactForm">
+                                <div>
+                                    <label
+                                        class="contact-label"
+                                        for="contact-name"
+                                        >성함 / 기업명</label
+                                    >
+                                    <input
+                                        autocomplete="name"
+                                        class="contact-input"
+                                        id="contact-name"
+                                        name="name"
+                                        placeholder="홍길동"
+                                        required=""
+                                        type="text"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        class="contact-label"
+                                        for="contact-email"
+                                        >이메일 주소</label
+                                    >
+                                    <input
+                                        autocomplete="email"
+                                        class="contact-input"
+                                        id="contact-email"
+                                        name="email"
+                                        placeholder="example@email.com"
+                                        required=""
+                                        type="email"
+                                    />
+                                </div>
+                                <div>
+                                    <label
+                                        class="contact-label"
+                                        for="contact-message"
+                                        >메시지 내용</label
+                                    >
+                                    <textarea
+                                        class="contact-message"
+                                        id="contact-message"
+                                        name="message"
+                                        placeholder="문의하실 내용을 자유롭게 작성해주세요..."
+                                        required=""
+                                        rows="5"
+                                    ></textarea>
+                                </div>
+                                <button
+                                    class="contact-submit"
+                                    type="submit"
+                                >
+                                    <i class="fa-solid fa-paper-plane action-icon"></i> 메일 앱에서 보내기
+                                </button>
+                            </form>
                         </div>
                     </div>
-                    <div class="glass-panel contact-panel">
-                        <h2 class="contact-form-title">문의 및 메시지 전송</h2>
-                        <p class="contact-form-description">
-                            아래 양식을 입력해 주시면 확인 후 신속하게 답변드리겠습니다.
-                        </p>
-                        <form class="contact-fields" id="contactForm">
-                            <div>
-                                <label class="contact-label" for="contact-name">성함 / 기업명</label>
-                                <input autocomplete="name" class="contact-input" id="contact-name" name="name"
-                                    placeholder="홍길동" required="" type="text" />
-                            </div>
-                            <div>
-                                <label class="contact-label" for="contact-email">이메일 주소</label>
-                                <input autocomplete="email" class="contact-input" id="contact-email" name="email"
-                                    placeholder="example@email.com" required="" type="email" />
-                            </div>
-                            <div>
-                                <label class="contact-label" for="contact-message">메시지 내용</label>
-                                <textarea class="contact-message" id="contact-message" name="message"
-                                    placeholder="문의하실 내용을 자유롭게 작성해주세요..." required="" rows="5"></textarea>
-                            </div>
-                            <button class="contact-submit" type="submit">
-                                <i class="fa-solid fa-paper-plane action-icon"></i> 메일 앱에서 보내기
-                            </button>
-                        </form>
-                    </div>
                 </div>
-            </div>
-        </section>
-    </main>
-    <div class="glass-panel contact-toast toast-hidden" id="toast" role="status">
-        <i class="fa-solid fa-circle-check toast-icon"></i>
-        <span id="toastMessage">메일 앱에서 전송을 완료해 주세요.</span>
-    </div>
-</body>
-
+            </section>
+        </main>
+        <div
+            class="glass-panel contact-toast toast-hidden"
+            id="toast"
+            role="status"
+        >
+            <i class="fa-solid fa-circle-check toast-icon"></i>
+            <span id="toastMessage">메일 앱에서 전송을 완료해 주세요.</span>
+        </div>
+    </body>
 </html>

@@ -60,10 +60,10 @@
         file === 'projects.html'
             ? 'projects'
             : file === 'resume.html'
-                ? 'resume'
-                : file === 'contact.html'
-                    ? 'contact'
-                    : 'main';
+              ? 'resume'
+              : file === 'contact.html'
+                ? 'contact'
+                : 'main';
 
     let travelling = false;
     const planetEls = {};
@@ -305,7 +305,7 @@
         });
 
         return a.finished
-            .catch(() => { })
+            .catch(() => {})
             .then(() => {
                 el.classList.remove('is-arriving', 'is-flying');
                 return new Promise((res) => requestAnimationFrame(() => requestAnimationFrame(res)));
@@ -315,7 +315,7 @@
                     duration: 180,
                     fill: 'forwards'
                 });
-                return fade.finished.catch(() => { });
+                return fade.finished.catch(() => {});
             })
             .then(() => fly.remove());
     }
@@ -354,7 +354,7 @@
         if (item.href) {
             try {
                 sessionStorage.setItem('planetArrive', item.key);
-            } catch (_) { }
+            } catch (_) {}
             location.href = item.href;
             // 이동이 오래 걸려도 화면은 행성으로 가득 찬 채 유지됩니다.
         }
@@ -375,7 +375,7 @@
         try {
             key = sessionStorage.getItem('planetArrive');
             sessionStorage.removeItem('planetArrive');
-        } catch (_) { }
+        } catch (_) {}
         const item = key && BY_KEY[key];
         const el = item && planetEls[item.key];
         if (!item || !el || reduce.matches) {
@@ -467,7 +467,7 @@
         }
         stops.sort((a, b) => a - b);
         // Avoid a trailing phantom step when the last section already reaches its content.
-        return stops.filter((v, i) => i === 0 || v - stops[i - 1] > 5);
+        return stops.filter((v,i) => i === 0 || v - stops[i-1] > 5);
     }
     function getWheelStops() {
         const y = window.scrollY;
@@ -534,7 +534,7 @@
         'section-main': '메인 화면',
         'section-more': '포트폴리오 소개',
         'section-showcase': '팀 프로젝트',
-
+        
         'showcase-05': '개인 프로젝트',
         'section-preview': '사이트 미리보기',
         'section-reflections': '프로젝트 제작 소감',
@@ -677,7 +677,7 @@
     // 크기/글자 크기는 리사이즈 때만 다시 읽습니다 (매 프레임 레이아웃 계산 방지).
     const cache = { fs: 16, w: {}, h: {}, lw: {}, lh: {}, lanes: false, tablet: false, left: 0, right: 0 };
     const labelState = {};
-    const compact = window.matchMedia(current === 'main' ? '(max-width: 1279px)' : '(max-width: 767px)'); // 메인 태블릿/모바일은 햄버거 메뉴
+    const compact = window.matchMedia('(max-width: 1279.98px)'); // 태블릿/모바일은 햄버거 메뉴
     function measure() {
         cache.fs = parseFloat(getComputedStyle(root).fontSize) || 16;
         const main = document.getElementById('main');
@@ -889,7 +889,7 @@
         if (current !== 'main') {
             root.classList.add('is-subpage');
             root.classList.remove('planet-arriving', 'planet-reveal', 'planet-cover');
-            try { sessionStorage.removeItem('planetArrive'); } catch (_) { }
+            try { sessionStorage.removeItem('planetArrive'); } catch (_) {}
         }
         buildPlanets();
         buildBurger();

@@ -1,169 +1,158 @@
 <!doctype html>
 <html class="smooth-scroll" lang="ko">
+    <head>
+        <meta charset="utf-8">
+        <script src="./js/arrival.js"></script>
 
-<head>
-    <meta charset="utf-8">
-    <script src="./js/arrival.js"></script>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <title>PORTFOLIO.DEV | 메인 페이지</title>
+        <link rel="icon" type="image/svg+xml" href="./images/icons/favicon.svg">
+        <!-- 기본 스타일 -->
+        <link rel="stylesheet" href="./css/reset.css">
+        <link rel="stylesheet" href="./css/layout.css">
+        <!-- Google Fonts -->
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
+        <!-- FontAwesome Icons -->
+        <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+        <link rel="stylesheet" href="./css/common.css">
+        <link href="./css/index.css" rel="stylesheet">
+        <link href="./css/planets.css" rel="stylesheet">
+        <link href="./css/responsive.css" rel="stylesheet">
 
-    <meta content="width=device-width, initial-scale=1.0" name="viewport">
-    <title>PORTFOLIO.DEV | 메인 페이지</title>
-    <!-- 기본 스타일 -->
-    <link rel="stylesheet" href="./css/reset.css">
-    <link rel="stylesheet" href="./css/layout.css">
-    <!-- Google Fonts -->
-    <link rel="stylesheet"
-        href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard-dynamic-subset.css">
-    <!-- FontAwesome Icons -->
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="./css/common.css">
-    <link href="./css/index.css" rel="stylesheet">
-    <link href="./css/planets.css" rel="stylesheet">
-    <link href="./css/responsive.css" rel="stylesheet">
+        <script defer src="./js/stars.js"></script>
+        <script defer src="./js/planets.js"></script>
+        <script defer src="./js/common.js"></script>
+        <script defer src="./js/showcase.js"></script>
+    </head>
 
-    <script defer src="./js/stars.js"></script>
-    <script defer src="./js/planets.js"></script>
-    <script defer src="./js/common.js"></script>
-    <script defer src="./js/showcase.js"></script>
-</head>
-
-<body class="site-page">
-    <div aria-hidden="true" class="galaxy-bg"></div>
-    <canvas aria-hidden="true" class="star-field" id="stars"></canvas>
-    <a class="skip-link" href="#main">본문 바로가기</a>
-    <div class="grid-bg"></div>
-    <div class="ambient-light"></div>
-    <!-- 스크롤 진행 표시 -->
-    <div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
-    <!-- 본문 -->
-    <main class="main-content" id="main">
-        <section aria-labelledby="heading-1" class="tab-content main-page" id="page-main">
-            <!-- Hero Section: 이름 중심 소개 -->
-            <div class="page-section intro-section" id="section-main">
-                <div class="intro-grid">
-                    <div class="intro-text">
-                        <p class="intro-kicker">// portfolio.init()</p>
-                        <h1 class="intro-name" id="heading-1">
-                            MIN<span class="intro-name-dim">SU</span><br>PARK
-                        </h1>
-                        <p class="intro-desc">
-                            <strong>React Developer</strong> — 디자인의 의도를 이해하고 사용자 경험으로
-                            연결되는 인터페이스를 만드는 프론트엔드 개발자입니다.
-                        </p>
-                        <div class="intro-actions">
-                            <a class="intro-btn intro-btn--primary" href="https://github.com/mspark0509"
-                                rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
-                            <a class="intro-btn" href="mailto:mspark0509@gmail.com"><i
-                                    class="fa-regular fa-envelope"></i> Email</a>
-                            <a class="intro-btn" href="#section-showcase">프로젝트 보기 <i
-                                    class="fa-solid fa-arrow-down"></i></a>
+    <body class="site-page">
+        <div aria-hidden="true" class="galaxy-bg"></div>
+        <canvas aria-hidden="true" class="star-field" id="stars"></canvas>
+        <a class="skip-link" href="#main">본문 바로가기</a>
+        <div class="grid-bg"></div>
+        <div class="ambient-light"></div>
+        <!-- 스크롤 진행 표시 -->
+        <div aria-hidden="true" class="scroll-progress" id="scrollProgress"></div>
+        <!-- 본문 -->
+        <main class="main-content" id="main">
+            <section aria-labelledby="heading-1" class="tab-content main-page" id="page-main">
+                <!-- Hero Section: 이름 중심 소개 -->
+                <div class="page-section intro-section" id="section-main">
+                    <div class="intro-grid">
+                        <div class="intro-text">
+                            <p class="intro-kicker">// portfolio.init()</p>
+                            <h1 class="intro-name" id="heading-1">
+                                MIN<span class="intro-name-dim">SU</span><br>PARK
+                            </h1>
+                            <p class="intro-desc">
+                                <strong>React Developer</strong> — 디자인의 의도를 이해하고 사용자 경험으로
+                                연결되는 인터페이스를 만드는 프론트엔드 개발자입니다.
+                            </p>
+                            <div class="intro-actions">
+                                <a class="intro-btn intro-btn--primary" href="https://github.com/mspark0509" rel="noopener noreferrer" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>
+                                <a class="intro-btn" href="mailto:mspark0509@gmail.com"><i class="fa-regular fa-envelope"></i> Email</a>
+                                <a class="intro-btn" href="#section-showcase">프로젝트 보기 <i class="fa-solid fa-arrow-down"></i></a>
+                            </div>
                         </div>
-                    </div>
-                    <div class="intro-code" aria-hidden="true">
-                        <div class="intro-code-dots">
-                            <span></span><span></span><span></span>
-                        </div>
-                        <pre><code><span class="c-kw">const</span> developer = {
+                        <div class="intro-code" aria-hidden="true">
+                            <div class="intro-code-dots">
+<span></span><span></span><span></span>
+</div>
+                            <pre><code><span class="c-kw">const</span> developer = {
   <span class="c-key">name</span>: <span class="c-str">"Minsu Park"</span>,
   <span class="c-key">role</span>: <span class="c-str">"UI/UX Designer"</span>,
   <span class="c-key">focus</span>: [<span class="c-str">"UI"</span>, <span class="c-str">"UX"</span>, <span class="c-str">"Responsive"</span>],
   <span class="c-key">projects</span>: <span class="c-num">6</span>,
   <span class="c-key">status</span>: <span class="c-str">"open_to_work"</span>
 };</code></pre>
-                    </div>
-                </div>
-            </div>
-            <!-- More Section: 포트폴리오 소개 (프로젝트 소개 / 소감 페이지 섹션과 같은 구성) -->
-            <div class="page-section" id="section-more">
-                <div class="section-heading">
-                    <span class="kicker section-kicker">// FRONTEND DEVELOPER PORTFOLIO 2026</span>
-                    <h2 class="page-title" id="heading-more">
-                        From Design to Experience
-                    </h2>
-                    <p class="about-copy about-description">디자인의 의도를 이해하고, 사용자 경험을 구현합니다.<br><br>웹 표준과 반응형 레이아웃을 기반으로
-                        디자인을 웹으로 구현하는 퍼블리셔 박민수입니다. HTML, CSS, JavaScript를 활용한 정교한 UI 구현부터 React 기반의 동적 인터페이스까지 경험하며,
-                        사용성과 유지보수성을 고려한 웹을 만들어갑니다.</p>
-                </div>
-                <div class="glance-section">
-                    <div class="subsection-heading">
-                        <h3 class="subsection-title">
-                            포트폴리오 한눈에 보기 (At a Glance)
-                        </h3>
-                    </div>
-                    <div class="glance-grid">
-                        <div class="glass-panel hover-glow glance-card">
-                            <span class="kicker section-kicker">// PROJECTS</span>
-                            <div class="card-title">
-                                <i class="fa-solid fa-layer-group card-icon"></i>
-                                6 Projects
-                            </div>
-                            <p class="card-description">브랜드 웹사이트, OTT, 쇼핑몰, 카드 게임을 포함한 개인·팀 프로젝트 6개를 소개하겠습니다.</p>
-                        </div>
-                        <div class="glass-panel hover-glow glance-card">
-                            <span class="kicker section-kicker">// RESPONSIVE</span>
-                            <div class="card-title">
-                                <i class="fa-solid fa-mobile-screen-button card-icon"></i>
-                                Responsive UI
-                            </div>
-                            <p class="card-description">
-                                데스크탑, 타블렛, 모바일 어느 화면에서도 의도한 레이아웃이 유지되도록
-                                Flex/Grid로 설계했습니다.
-                            </p>
-                        </div>
-                        <div class="glass-panel hover-glow glance-card">
-                            <span class="kicker section-kicker">// DESIGN CODE</span>
-                            <div class="card-title">
-                                <i class="fa-solid fa-ruler-combined card-icon"></i>
-                                Clean &amp; Modern
-                            </div>
-                            <p class="card-description">
-                                넉넉한 여백과 절제된 컬러로 브랜드 고유의 톤앤매너를 정갈하게 담았습니다.
-                            </p>
-                        </div>
-                        <div class="glass-panel hover-glow glance-card">
-                            <span class="kicker section-kicker">// INTERACTION</span>
-                            <div class="card-title">
-                                <i class="fa-solid fa-wand-magic-sparkles card-icon"></i>
-                                Smooth Motion
-                            </div>
-                            <p class="card-description">
-                                스크롤과 호버에 반응하는 목적 있는 마이크로 인터랙션을 Keyframes &amp;
-                                Transitions로 구현했습니다.
-                            </p>
                         </div>
                     </div>
                 </div>
-            </div>
-            <!-- Spotlight Showcase Cards -->
-            <div class="page-section project-section" id="section-showcase">
-                <div class="showcase-head">
-                    <div>
-                        <span class="kicker showcase-kicker">// SELECTED WORKS</span>
-                        <h2 class="portfolio-section-title">TEAM PROJECTS</h2>
+                <!-- More Section: 포트폴리오 소개 (프로젝트 소개 / 소감 페이지 섹션과 같은 구성) -->
+                <div class="page-section" id="section-more">
+                    <div class="section-heading">
+                        <span class="kicker section-kicker">// FRONTEND DEVELOPER PORTFOLIO 2026</span>
+                        <h2 class="page-title" id="heading-more">
+                            From Design to Experience
+                        </h2>
+                        <p class="about-copy about-description">디자인의 의도를 이해하고, 사용자 경험을 구현합니다.<br><br>웹 표준과 반응형 레이아웃을 기반으로 디자인을 웹으로 구현하는 퍼블리셔 박민수입니다. HTML, CSS, JavaScript를 활용한 정교한 UI 구현부터 React 기반의 동적 인터페이스까지 경험하며, 사용성과 유지보수성을 고려한 웹을 만들어갑니다.</p>
                     </div>
-                    <div class="slider-controls">
-                        <span id="team-position" aria-live="polite">01–02 / 04</span><button id="team-prev"
-                            class="carousel-arrow" type="button" aria-label="이전 팀 프로젝트">←</button><button id="team-next"
-                            class="carousel-arrow" type="button" aria-label="다음 팀 프로젝트">→</button>
+                    <div class="glance-section">
+                        <div class="subsection-heading">
+                            <h3 class="subsection-title">
+                                포트폴리오 한눈에 보기 (At a Glance)
+                            </h3>
+                        </div>
+                        <div class="glance-grid">
+                            <div class="glass-panel hover-glow glance-card">
+                                <span class="kicker section-kicker">// PROJECTS</span>
+                                <div class="card-title">
+                                    <i class="fa-solid fa-layer-group card-icon"></i>
+                                    6 Projects
+                                </div>
+                                <p class="card-description">브랜드 웹사이트, OTT, 쇼핑몰, 카드 게임을 포함한 개인·팀 프로젝트 6개를 소개하겠습니다.</p>
+                            </div>
+                            <div class="glass-panel hover-glow glance-card">
+                                <span class="kicker section-kicker">// RESPONSIVE</span>
+                                <div class="card-title">
+                                    <i class="fa-solid fa-mobile-screen-button card-icon"></i>
+                                    Responsive UI
+                                </div>
+                                <p class="card-description">
+                                    데스크탑, 타블렛, 모바일 어느 화면에서도 의도한 레이아웃이 유지되도록
+                                    Flex/Grid로 설계했습니다.
+                                </p>
+                            </div>
+                            <div class="glass-panel hover-glow glance-card">
+                                <span class="kicker section-kicker">// DESIGN CODE</span>
+                                <div class="card-title">
+                                    <i class="fa-solid fa-ruler-combined card-icon"></i>
+                                    Clean &amp; Modern
+                                </div>
+                                <p class="card-description">
+                                    넉넉한 여백과 절제된 컬러로 브랜드 고유의 톤앤매너를 정갈하게 담았습니다.
+                                </p>
+                            </div>
+                            <div class="glass-panel hover-glow glance-card">
+                                <span class="kicker section-kicker">// INTERACTION</span>
+                                <div class="card-title">
+                                    <i class="fa-solid fa-wand-magic-sparkles card-icon"></i>
+                                    Smooth Motion
+                                </div>
+                                <p class="card-description">
+                                    스크롤과 호버에 반응하는 목적 있는 마이크로 인터랙션을 Keyframes &amp;
+                                    Transitions로 구현했습니다.
+                                </p>
+                            </div>
+                        </div>
                     </div>
                 </div>
-                <div class="team-slider" id="team-slider" role="region" aria-roledescription="캐러셀" aria-label="팀 프로젝트">
-                    <div class="team-track" id="team-track">
-                        <div class="glass-panel hover-glow portfolio-project-card project-card" data-project="haevichi">
+                <!-- Spotlight Showcase Cards -->
+                <div class="page-section project-section" id="section-showcase">
+                    <div class="showcase-head">
+<div>
+<span class="kicker showcase-kicker">// SELECTED WORKS</span><h2 class="portfolio-section-title">TEAM PROJECTS</h2>
+</div>
+<div class="slider-controls">
+<span id="team-position" aria-live="polite">01–02 / 04</span><button id="team-prev" class="carousel-arrow" type="button" aria-label="이전 팀 프로젝트">←</button><button id="team-next" class="carousel-arrow" type="button" aria-label="다음 팀 프로젝트">→</button>
+</div>
+</div>
+                    <div class="team-slider" id="team-slider" role="region" aria-roledescription="캐러셀" aria-label="팀 프로젝트">
+                        <div class="team-track" id="team-track">
+<div class="glass-panel hover-glow portfolio-project-card project-card" data-project="haevichi">
                             <div>
                                 <!-- Mockup Header Bar -->
                                 <div class="project-card-header">
                                     <div class="project-platform">
-
-                                        <span class="deploy-icon" role="img" aria-label="GitHub Pages"><img
-                                                src="./images/icons/github.svg" width="22" height="22" alt=""></span>
+                                        
+                                        <span class="deploy-icon" role="img" aria-label="GitHub Pages"><img src="./images/icons/github.svg" width="22" height="22" alt=""></span>
                                     </div>
                                     <span class="project-kind">Team project</span>
                                 </div>
                                 <!-- Image Container / Visual Teaser -->
                                 <div class="personal-cover">
                                     <div class="personal-cover-shade"></div>
-                                    <img alt="해비치 호텔 &amp; 리조트 제주 대표 이미지" class="personal-cover-image" decoding="async"
-                                        loading="lazy" onerror="
+                                    <img alt="해비치 호텔 &amp; 리조트 제주 대표 이미지" class="personal-cover-image" decoding="async" loading="lazy" onerror="
                                             this.classList.add('hidden');
                                             this.nextElementSibling.classList.remove('hidden');
                                         " src="images/haevichi.webp">
@@ -186,10 +175,8 @@
                                         고급 리조트의 브랜드 경험을 감성적인 비주얼과 직관적인 객실 예약 UI로 구현했습니다.
                                     </p>
                                     <div class="project-tech-tags">
-                                        <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3
-                                            Grid/Flex</span><span class="tech-tag">JavaScript</span><span
-                                            class="tech-tag">Swiper.js</span>
-                                    </div>
+                                        <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3 Grid/Flex</span><span class="tech-tag">JavaScript</span><span class="tech-tag">Swiper.js</span>
+</div>
                                 </div>
                             </div>
                             <!-- Card Actions Footer -->
@@ -197,9 +184,7 @@
                                 <a class="btn-glow-sm project-detail-button" href="projects.html#haevichi">
                                     <i class="fa-solid fa-sliders action-icon"></i> 상세 분석 &amp; 미리보기
                                 </a>
-                                <a class="btn-glow-sm project-external-button"
-                                    href="https://mspark0509.github.io/haevichi-test-server/" rel="noopener noreferrer"
-                                    target="_blank" title="외부 사이트 열기">
+                                <a class="btn-glow-sm project-external-button" href="https://mspark0509.github.io/haevichi-test-server/" rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
@@ -209,17 +194,15 @@
                                 <!-- Mockup Header Bar -->
                                 <div class="project-card-header">
                                     <div class="project-platform">
-
-                                        <span class="deploy-icon" role="img" aria-label="GitHub Pages"><img
-                                                src="./images/icons/github.svg" width="22" height="22" alt=""></span>
+                                        
+                                        <span class="deploy-icon" role="img" aria-label="GitHub Pages"><img src="./images/icons/github.svg" width="22" height="22" alt=""></span>
                                     </div>
                                     <span class="project-kind">Team project</span>
                                 </div>
                                 <!-- Image Container / Visual Teaser -->
                                 <div class="personal-cover">
                                     <div class="personal-cover-shade"></div>
-                                    <img alt="바이헤이데이 사이트 메인 배너 이미지" class="personal-cover-image" decoding="async"
-                                        loading="lazy" onerror="
+                                    <img alt="바이헤이데이 사이트 메인 배너 이미지" class="personal-cover-image" decoding="async" loading="lazy" onerror="
                                             this.classList.add('hidden');
                                             this.nextElementSibling.classList.remove('hidden');
                                         " src="images/byheydey.webp">
@@ -240,9 +223,8 @@
                                         미니멀한 가구 브랜드의 분위기를 담아 상품 탐색과 필터링이 편리한 쇼룸을 구현했습니다.
                                     </p>
                                     <div class="project-tech-tags">
-                                        <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span
-                                            class="tech-tag">JavaScript</span><span class="tech-tag">CSS Grid</span>
-                                    </div>
+                                        <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span><span class="tech-tag">CSS Grid</span>
+</div>
                                 </div>
                             </div>
                             <!-- Card Actions Footer -->
@@ -250,39 +232,30 @@
                                 <a class="btn-glow-sm project-detail-button" href="projects.html#byheydey">
                                     <i class="fa-solid fa-sliders action-icon"></i> 상세 분석 &amp; 미리보기
                                 </a>
-                                <a class="btn-glow-sm project-external-button"
-                                    href="https://wjdqhal.github.io/byheydey-fin/" rel="noopener noreferrer"
-                                    target="_blank" title="외부 사이트 열기">
+                                <a class="btn-glow-sm project-external-button" href="https://wjdqhal.github.io/byheydey-fin/" rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
                         </div>
-                        <article class="glass-panel hover-glow portfolio-project-card project-card"
-                            data-project="coupangplay">
+                    <article class="glass-panel hover-glow portfolio-project-card project-card" data-project="coupangplay">
                             <div>
                                 <div class="team-card-header">
-                                    <span class="deploy-icon" role="img" aria-label="Vercel"><img
-                                            src="./images/icons/vercel.svg" width="22" height="22" alt=""></span><span
-                                        class="project-category">Team project</span>
+                                    <span class="deploy-icon" role="img" aria-label="Vercel"><img src="./images/icons/vercel.svg" width="22" height="22" alt=""></span><span class="project-category">Team project</span>
                                 </div>
                                 <a href="projects.html#coupangplay" class="team-cover">
-                                    <img alt="쿠팡플레이 메인 화면" loading="lazy" decoding="async" class="team-cover-image"
-                                        src="images/coupangplay.webp">
+                                    <img alt="쿠팡플레이 메인 화면" loading="lazy" decoding="async" class="team-cover-image" src="images/coupangplay.webp">
                                     <div class="team-cover-shade"></div>
                                     <div class="team-cover-caption">
                                         <h3 class="team-cover-title">쿠팡플레이</h3>
-                                    </div>
-                                </a>
+                                    </div></a>
                                 <div class="project-card-body">
                                     <p class="project-description">
                                         드라마와 영화, 키즈 콘텐츠를 한곳에서 탐색하고 짧은 클립으로 새로운
                                         작품을 발견하는 OTT 서비스입니다.
                                     </p>
                                     <div class="project-tech-tags">
-                                        <span class="tech-tag">React</span><span class="tech-tag">React
-                                            Router</span><span class="tech-tag">Swiper</span><span class="tech-tag">TMDB
-                                            · Firebase</span>
-                                    </div>
+                                        <span class="tech-tag">React</span><span class="tech-tag">React Router</span><span class="tech-tag">Swiper</span><span class="tech-tag">TMDB · Firebase</span>
+</div>
                                 </div>
                             </div>
                             <!-- Card Actions Footer -->
@@ -290,38 +263,30 @@
                                 <a class="btn-glow-sm project-detail-button" href="projects.html#coupangplay">
                                     <i class="fa-solid fa-sliders action-icon"></i> 상세 분석 &amp; 미리보기
                                 </a>
-                                <a class="btn-glow-sm project-external-button" href="https://cupangplay-ott.vercel.app/"
-                                    rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
+                                <a class="btn-glow-sm project-external-button" href="https://cupangplay-ott.vercel.app/" rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
                         </article>
-                        <article class="glass-panel hover-glow portfolio-project-card project-card"
-                            data-project="kwangjuyo">
+                        <article class="glass-panel hover-glow portfolio-project-card project-card" data-project="kwangjuyo">
                             <div>
                                 <div class="team-card-header">
-                                    <span class="deploy-icon" role="img" aria-label="Vercel"><img
-                                            src="./images/icons/vercel.svg" width="22" height="22" alt=""></span><span
-                                        class="project-category">Team project</span>
+                                    <span class="deploy-icon" role="img" aria-label="Vercel"><img src="./images/icons/vercel.svg" width="22" height="22" alt=""></span><span class="project-category">Team project</span>
                                 </div>
                                 <a href="projects.html#kwangjuyo" class="team-cover">
-                                    <img alt="광주요 메인 화면" loading="lazy" decoding="async" class="team-cover-image"
-                                        src="images/kwangjuyo.webp">
+                                    <img alt="광주요 메인 화면" loading="lazy" decoding="async" class="team-cover-image" src="images/kwangjuyo.webp">
                                     <div class="team-cover-shade"></div>
                                     <div class="team-cover-caption">
                                         <h3 class="team-cover-title">광주요</h3>
-                                    </div>
-                                </a>
+                                    </div></a>
                                 <div class="project-card-body">
                                     <p class="project-description">
                                         광주요의 도자기와 화요를 한곳에 담았습니다. 브랜드의 역사와 식탁 위
                                         연출을 살펴보고 상품을 선택해 주문하는 쇼핑몰입니다.
                                     </p>
                                     <div class="project-tech-tags">
-                                        <span class="tech-tag">React</span><span class="tech-tag">React
-                                            Router</span><span class="tech-tag">Zustand</span><span
-                                            class="tech-tag">Firebase · Three.js</span>
-                                    </div>
+                                        <span class="tech-tag">React</span><span class="tech-tag">React Router</span><span class="tech-tag">Zustand</span><span class="tech-tag">Firebase · Three.js</span>
+</div>
                                 </div>
                             </div>
                             <!-- Card Actions Footer -->
@@ -329,54 +294,37 @@
                                 <a class="btn-glow-sm project-detail-button" href="projects.html#kwangjuyo">
                                     <i class="fa-solid fa-sliders action-icon"></i> 상세 분석 &amp; 미리보기
                                 </a>
-                                <a class="btn-glow-sm project-external-button"
-                                    href="https://kwangjuyo-portfolio.vercel.app/" rel="noopener noreferrer"
-                                    target="_blank" title="외부 사이트 열기">
+                                <a class="btn-glow-sm project-external-button" href="https://kwangjuyo-portfolio.vercel.app/" rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
                         </article>
+                    </div></div>
+</div>
+                <div class="page-section project-section" id="showcase-05">
+                    <div class="showcase-head">
+                        <div><span class="kicker showcase-kicker">// SELECTED WORKS</span><h2 class="portfolio-section-title">PERSONAL PROJECTS</h2></div><div class="slider-controls personal-controls"><span id="personal-position" class="carousel-position" aria-live="polite">01 / 02</span><button id="personal-prev" class="carousel-arrow" type="button" aria-label="이전 개인 프로젝트">←</button><button id="personal-next" class="carousel-arrow" type="button" aria-label="다음 개인 프로젝트">→</button></div>
                     </div>
-                </div>
-            </div>
-            <div class="page-section project-section" id="showcase-05">
-                <div class="showcase-head">
-                    <div><span class="kicker showcase-kicker">// SELECTED WORKS</span>
-                        <h2 class="portfolio-section-title">PERSONAL PROJECTS</h2>
-                    </div>
-                    <div class="slider-controls personal-controls"><span id="personal-position"
-                            class="carousel-position" aria-live="polite">01 / 02</span><button id="personal-prev"
-                            class="carousel-arrow" type="button" aria-label="이전 개인 프로젝트">←</button><button
-                            id="personal-next" class="carousel-arrow" type="button" aria-label="다음 개인 프로젝트">→</button>
-                    </div>
-                </div>
-                <div class="personal-slider" id="personal-slider" role="region" aria-label="개인 프로젝트">
-                    <div class="personal-grid" id="personal-track">
-                        <article class="glass-panel hover-glow portfolio-project-card project-card"
-                            data-project="arcana">
+                    <div class="personal-slider" id="personal-slider" role="region" aria-label="개인 프로젝트"><div class="personal-grid" id="personal-track">
+                        <article class="glass-panel hover-glow portfolio-project-card project-card" data-project="arcana">
                             <div>
                                 <div class="team-card-header">
-                                    <span class="deploy-icon" role="img" aria-label="GitHub Pages"><img
-                                            src="./images/icons/github.svg" width="22" height="22" alt=""></span><span
-                                        class="project-category">Personal project</span>
+                                    <span class="deploy-icon" role="img" aria-label="GitHub Pages"><img src="./images/icons/github.svg" width="22" height="22" alt=""></span><span class="project-category">Personal project</span>
                                 </div>
                                 <a href="projects.html#arcana" class="team-cover">
-                                    <img alt="아르카나 메인 화면" loading="lazy" decoding="async" class="team-cover-image"
-                                        src="images/arcana.webp">
+                                    <img alt="아르카나 메인 화면" loading="lazy" decoding="async" class="team-cover-image" src="images/arcana.webp">
                                     <div class="team-cover-shade"></div>
                                     <div class="team-cover-caption">
                                         <h3 class="team-cover-title">아르카나</h3>
-                                    </div>
-                                </a>
+                                    </div></a>
                                 <div class="project-card-body">
                                     <p class="project-description">
                                         판타지 카드 게임 ‘균열의 서약’을 소개하는 웹사이트입니다. 첫 화면의
                                         캐릭터 일러스트에서 세계관과 게임 가이드로 이어집니다.
                                     </p>
                                     <div class="project-tech-tags">
-                                        <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span
-                                            class="tech-tag">JavaScript</span><span class="tech-tag">localStorage</span>
-                                    </div>
+                                        <span class="tech-tag">HTML5</span><span class="tech-tag">CSS3</span><span class="tech-tag">JavaScript</span><span class="tech-tag">localStorage</span>
+</div>
                                 </div>
                             </div>
                             <!-- Card Actions Footer -->
@@ -384,38 +332,30 @@
                                 <a class="btn-glow-sm project-detail-button" href="projects.html#arcana">
                                     <i class="fa-solid fa-sliders action-icon"></i> 상세 분석 &amp; 미리보기
                                 </a>
-                                <a class="btn-glow-sm project-external-button" href="https://mspark0509.github.io/game/"
-                                    rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
+                                <a class="btn-glow-sm project-external-button" href="https://mspark0509.github.io/game/" rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
                         </article>
-                        <article class="glass-panel hover-glow portfolio-project-card project-card"
-                            data-project="indebox">
+                        <article class="glass-panel hover-glow portfolio-project-card project-card" data-project="indebox">
                             <div>
                                 <div class="team-card-header">
-                                    <span class="deploy-icon" role="img" aria-label="Vercel"><img
-                                            src="./images/icons/vercel.svg" width="22" height="22" alt=""></span><span
-                                        class="project-category">Personal project</span>
+                                    <span class="deploy-icon" role="img" aria-label="Vercel"><img src="./images/icons/vercel.svg" width="22" height="22" alt=""></span><span class="project-category">Personal project</span>
                                 </div>
                                 <a href="projects.html#indebox" class="team-cover">
-                                    <img alt="인디박스 메인 화면" loading="lazy" decoding="async" class="team-cover-image"
-                                        src="images/indebox.webp">
+                                    <img alt="인디박스 메인 화면" loading="lazy" decoding="async" class="team-cover-image" src="images/indebox.webp">
                                     <div class="team-cover-shade"></div>
                                     <div class="team-cover-caption">
                                         <h3 class="team-cover-title">인디박스</h3>
-                                    </div>
-                                </a>
+                                    </div></a>
                                 <div class="project-card-body">
                                     <p class="project-description">
                                         추천 공간에서 마음에 드는 가구를 찾고, 크기와 색상을 비교한 뒤
                                         주문까지 이어가는 가구 쇼핑몰입니다.
                                     </p>
                                     <div class="project-tech-tags">
-                                        <span class="tech-tag">React</span><span class="tech-tag">React
-                                            Router</span><span class="tech-tag">Zustand</span><span
-                                            class="tech-tag">Firebase</span>
-                                    </div>
+                                        <span class="tech-tag">React</span><span class="tech-tag">React Router</span><span class="tech-tag">Zustand</span><span class="tech-tag">Firebase</span>
+</div>
                                 </div>
                             </div>
                             <!-- Card Actions Footer -->
@@ -423,18 +363,14 @@
                                 <a class="btn-glow-sm project-detail-button" href="projects.html#indebox">
                                     <i class="fa-solid fa-sliders action-icon"></i> 상세 분석 &amp; 미리보기
                                 </a>
-                                <a class="btn-glow-sm project-external-button"
-                                    href="https://indebox-portfolio-theta.vercel.app/" rel="noopener noreferrer"
-                                    target="_blank" title="외부 사이트 열기">
+                                <a class="btn-glow-sm project-external-button" href="https://indebox-portfolio-theta.vercel.app/" rel="noopener noreferrer" target="_blank" title="외부 사이트 열기">
                                     <i class="fa-solid fa-arrow-up-right-from-square"></i>
                                 </a>
                             </div>
                         </article>
-                    </div>
+                    </div></div>
                 </div>
-            </div>
-        </section>
-    </main>
-</body>
-
+            </section>
+            </main>
+    </body>
 </html>
