@@ -1128,3 +1128,22 @@ html.is-subpage #main #section-coverletter.cover-letter-list {
  margin-top:0; padding-top:var(--subsection-half);
  grid-template-columns:minmax(0,1fr); justify-content:stretch;
 }
+
+/* v18 — compact action controls: reduce vertical size by 8px.
+   Keep navigation targets, widths, font size and existing breakpoints unchanged. */
+#main :is(.btn-glow-sm,#direct-site-btn,#contactForm button,#section-contact .flex.flex-wrap>a,[role=tabpanel] a.mt-6.w-full) {
+    min-height:calc(var(--action-button-height) - 8px);
+    padding-block:max(0px,calc(var(--action-button-padding-y) - 4px));
+}
+#main .intro-actions .intro-btn {
+    min-height:32px; padding-block:3px!important;
+}
+#main .work-tabs button {padding-block:4px;}
+#main #section-preview .viewport-controls button {
+    min-height:36px; padding-block:4px;
+}
+#main .carousel-arrow {height:calc(var(--action-button-height) - 8px);}
+@media(max-width:767.98px) {
+    #main .intro-actions .intro-btn {min-height:36px;padding-block:2px!important;}
+    #main #section-preview .viewport-controls button {padding-block:2px;}
+}
