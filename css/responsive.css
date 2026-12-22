@@ -2231,14 +2231,14 @@ button :is(span,i),
     }
 }
 :root {
-    --mp-detail-title: 1.75em;
+    --mp-detail-title: 2.5em;
     --mp-detail-card-title: 1.25em;
     --mp-detail-body: 1em;
     --mp-reflection-card-title: 1.125em;
 }
 #main [role="tabpanel"] .project-detail-spacer > :is(.detail-columns, .detail-list, .project-metadata) > .glass-panel > h3,
 #main [role="tabpanel"] .project-review > h3,
-#main [role="tabpanel"] .glass-panel:is(.overview-panel, .tech-panel) h3:is(.detail-title, .tech-title) {
+#main [role="tabpanel"] .glass-panel:is(.overview-panel, .tech-panel) h3:is(.overview-title, .detail-title, .tech-title) {
     font-size: var(--mp-detail-title);
     line-height: 1.3;
     font-weight: 700;
@@ -2290,7 +2290,7 @@ button :is(span,i),
 }
 @media(max-width:1279.98px) {
         :root {
-        --mp-detail-title: 1.5em;
+        --mp-detail-title: 2.125em;
         --mp-detail-card-title: 1.125em;
         --mp-detail-body: .9375em;
         --mp-reflection-card-title: 1.0625em;
@@ -2298,7 +2298,7 @@ button :is(span,i),
 }
 @media(max-width:767.98px) {
         :root {
-        --mp-detail-title: 1.3125em;
+        --mp-detail-title: 1.625em;
         --mp-detail-card-title: 1em;
         --mp-detail-body: .875em;
         --mp-reflection-card-title: 1em;
@@ -2600,5 +2600,26 @@ html.is-subpage #main #section-coverletter.cover-letter-list {
     }
         #main #section-preview .viewport-controls button {
         padding-block: 2px;
+    }
+}
+
+/* Section heading sizes (16px base). */
+:root {
+    --mp-subsection-title-size: 2.875em;
+}
+#main :is(.subsection-title, .contact-form-title),
+#main .resume-heading h2,
+#main #section-contact .glass-panel > h2 {
+    font-size: var(--mp-subsection-title-size);
+    line-height: 1.25;
+}
+@media (max-width: 1279.98px) {
+    :root {
+        --mp-subsection-title-size: 2.5em;
+    }
+}
+@media (max-width: 767.98px) {
+    :root {
+        --mp-subsection-title-size: 1.875em;
     }
 }
