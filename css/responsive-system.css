@@ -899,7 +899,7 @@ html.is-subpage #main [role="tabpanel"]>.project-detail-spacer{padding-top:var(-
 #main [role="tabpanel"] .page-section .glass-panel.p-8 { padding-block:32px; }
 #main [role="tabpanel"] .page-section .glass-panel.p-8 > h3 { margin-bottom:24px; }
 #main [role="tabpanel"] .page-section .glass-panel.p-8 > p { margin-bottom:24px; }
-html.is-subpage #main #section-coverletter { padding-top:calc(var(--subsection-half) + 48px); }
+html.is-subpage #main #section-resume { padding-top:calc(var(--subsection-half) + 48px); }
 #main .cover-letter-list { margin-top:40px; }
 @media(min-width:768px){
  #main #page-main>#section-main { min-height:100dvh; }
@@ -1121,4 +1121,10 @@ html.is-subpage #main .project-detail-spacer .p-5 p {margin:0;color:#c8c6d0;}
  #main #section-reflections .grid > .glass-panel {padding:22px;gap:14px;}
  #main .resume-event > div {gap:12px;}
  #main .resume-heading-icon,#main #section-reflections .flex.items-center.gap-4 > span {flex-basis:28px;width:28px;height:28px;}
+}
+
+/* v16: Three independently navigable resume sections, with consistent gaps. */
+html.is-subpage #main #section-coverletter.cover-letter-list {
+ margin-top:0; padding-top:var(--subsection-half);
+ grid-template-columns:minmax(0,1fr); justify-content:stretch;
 }

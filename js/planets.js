@@ -531,13 +531,14 @@
     reduce.addEventListener('change', syncWheel);
     syncWheel();
     const sectionNames = {
-        'section-main': '첫 화면',
+        'section-main': '메인 화면',
         'section-more': '포트폴리오 소개',
         'section-showcase': '팀 프로젝트',
         
         'showcase-05': '개인 프로젝트',
         'section-preview': '사이트 미리보기',
         'section-reflections': '프로젝트 제작 소감',
+        'section-resume': '이력서',
         'section-coverletter': '자기소개서'
     };
     function buildSectionNav() {
@@ -585,6 +586,7 @@
 
         observer = new IntersectionObserver(
             (entries) => {
+                if (current === 'resume') { syncResumeActive(); return; }
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) setActive(sections.indexOf(entry.target));
                 });
@@ -592,6 +594,28 @@
             { rootMargin: '-45% 0px -45% 0px' }
         );
         sections.forEach((sec) => observer.observe(sec));
+    }
+
+    function syncResumeActive() {
+        if (!sections.length) return;
+        const maximum = pageMaxScroll();
+        if (maximum > 0 && window.scrollY >= maximum - 2) {
+            setActive(sections.length - 1);
+            return;
+        }
+        const mid = viewportHeight() / 2;
+        const index = sections.findIndex(sec => sec.getBoundingClientRect().bottom > mid);
+        setActive(index < 0 ? sections.length - 1 : index);
+    }
+    if (current === 'resume') {
+        let resumeScrollFrame = 0;
+        window.addEventListener('scroll', () => {
+            if (resumeScrollFrame) return;
+            resumeScrollFrame = requestAnimationFrame(() => {
+                resumeScrollFrame = 0;
+                syncResumeActive();
+            });
+        }, { passive: true });
     }
 
     function queueRebuild() {
