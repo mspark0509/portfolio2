@@ -57,44 +57,69 @@ function selectProjectDetail(projectKey) {
     }
 }
 
+// Scale a fixed logical device viewport into its available content box.
 let viewportMode = 'desktop';
+let manualViewport = false;
 const viewportWidths = { desktop: 1216, tablet: 1040, mobile: 390 };
+const viewportHeights = { desktop: 920, tablet: 760, mobile: 844 };
 const viewportButtons = Object.fromEntries(Object.keys(viewportWidths).map(key => [key, document.getElementById('vp-btn-'+key)]));
+const preferredViewport = () => innerWidth < 768 ? 'mobile' : innerWidth < 1280 ? 'tablet' : 'desktop';
+let layoutRaf = 0;
 function layoutPreview() {
     const viewer = document.querySelector('.preview-viewer');
     const container = document.getElementById('mockup-container');
     const iframe = document.getElementById('project-iframe');
-    if (!viewer || !container || !iframe) return;
-    const available = Math.max(1, viewer.clientWidth - 24);
-    const width = viewportMode === 'desktop' && available >= 1040 ? available : viewportWidths[viewportMode];
-    const scale = Math.min(1, available / width);
-    const displayHeight = Math.round(Math.min(1180, Math.max(620, innerHeight * 1.12)));
-    container.style.width = Math.min(width, available) + 'px';
+    if (!viewer || !container || !iframe || !viewer.clientWidth) return;
+    const css = getComputedStyle(viewer);
+    const available = Math.max(1, Math.floor(viewer.clientWidth - parseFloat(css.paddingLeft) - parseFloat(css.paddingRight)));
+    const logicalWidth = viewportMode === 'desktop' ? Math.max(viewportWidths.desktop, available) : viewportWidths[viewportMode];
+    const displayWidth = Math.min(logicalWidth, available);
+    const scale = displayWidth / logicalWidth;
+    const heightLimit = parseFloat(getComputedStyle(container).getPropertyValue('--responsive-preview-image-height')) || 920;
+    // PC/tablet modes should not show a long white space on a narrow mobile screen.
+    const displayHeight = Math.max(1, Math.min(heightLimit, Math.round(viewportHeights[viewportMode] * scale)));
+    const logicalHeight = displayHeight / scale;
+    container.style.width = displayWidth + 'px';
     container.style.height = displayHeight + 'px';
-    iframe.style.width = width + 'px';
-    iframe.style.height = Math.round(displayHeight / scale) + 'px';
-    iframe.style.transformOrigin = 'top left';
+    iframe.style.width = logicalWidth + 'px';
+    iframe.style.height = logicalHeight + 'px';
     iframe.style.transform = 'scale(' + scale + ')';
+    container.dataset.viewport = viewportMode;
 }
-function setViewportMode(mode) {
+function schedulePreviewLayout() {
+    if (layoutRaf) return;
+    layoutRaf = requestAnimationFrame(() => { layoutRaf = 0; layoutPreview(); });
+}
+function setViewportMode(mode, manual = false) {
     if (!Object.hasOwn(viewportWidths, mode)) return;
     viewportMode = mode;
+    if (manual) manualViewport = true;
     Object.entries(viewportButtons).forEach(([key,btn]) => {
-        if(!btn) return;
+        if (!btn) return;
         btn.setAttribute('aria-pressed',String(key===mode));
         btn.classList.toggle('is-selected',key===mode);
     });
-    layoutPreview();
+    schedulePreviewLayout();
 }
 function toggleFullscreenIframe() {
     const url = projectsData[currentActiveProject].url;
     window.open(url, '_blank', 'noopener,noreferrer');
 }
 
-Object.entries(viewportButtons).forEach(([key,btn]) => btn?.addEventListener('click',()=>setViewportMode(key)));
+Object.entries(viewportButtons).forEach(([key,btn]) => btn?.addEventListener('click',()=>setViewportMode(key, true)));
 const previewViewer = document.querySelector('.preview-viewer');
-if (previewViewer) new ResizeObserver(layoutPreview).observe(previewViewer);
-setViewportMode(innerWidth < 768 ? 'mobile' : innerWidth < 1280 ? 'tablet' : 'desktop');
+if (previewViewer && typeof ResizeObserver !== 'undefined') new ResizeObserver(schedulePreviewLayout).observe(previewViewer);
+const deviceQueries = [matchMedia('(max-width: 767px)'), matchMedia('(max-width: 1279px)')];
+deviceQueries.forEach(query => query.addEventListener('change', () => {
+    // Reset to the appropriate view only when the host moves to a different breakpoint.
+    manualViewport = false;
+    setViewportMode(preferredViewport());
+}));
+window.addEventListener('resize', () => {
+    if (!manualViewport && viewportMode !== preferredViewport()) setViewportMode(preferredViewport());
+    else schedulePreviewLayout();
+}, { passive: true });
+setViewportMode(preferredViewport());
 document.getElementById('preview-fullscreen').addEventListener('click', toggleFullscreenIframe);
 
 const buttons = Array.from(document.querySelectorAll('.work-tabs button'));

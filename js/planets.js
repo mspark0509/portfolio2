@@ -87,11 +87,11 @@
 
     /* ---------- 모서리 자리 배정: 현재 페이지 = 왼쪽 위, 나머지는 시계 방향 ---------- */
     function assignSlots() {
-        const others = ['tr', 'br', 'bl'];
+        const positions = ['tl', 'tr', 'br', 'bl'];
         const slots = {};
-        slots[current] = 'tl';
-        MENU.filter((m) => m.key !== current).forEach((m, i) => {
-            slots[m.key] = others[i];
+        const activeIndex = MENU.findIndex((m) => m.key === current);
+        positions.forEach((slot, i) => {
+            slots[MENU[(activeIndex + i) % MENU.length].key] = slot;
         });
         return slots;
     }
@@ -497,7 +497,7 @@
         }
         jumpFrame = requestAnimationFrame(step);
     }
-    const desktop = matchMedia('(min-width: 768px) and (min-height: 560px) and (any-pointer: fine)');
+    const desktop = matchMedia(current === 'main' ? '(min-width: 1280px) and (min-height: 560px) and (any-pointer: fine)' : '(min-width: 768px) and (min-height: 560px) and (any-pointer: fine)');
     function sectionWheel(e) {
         if (!desktop.matches || reduce.matches || e.ctrlKey || e.metaKey || e.shiftKey ||
             Math.abs(e.deltaY) <= Math.abs(e.deltaX) || !e.cancelable ||
@@ -602,12 +602,12 @@
 
     /* ---------- 배경의 별처럼: 네 행성이 화면 가장자리를 따라 중심 기준 시계 방향(오른쪽 방향)으로 공전 ---------- */
     const BASE_OMEGA = (Math.PI * 2) / 85; // 기준 속도 (약 85초에 한 바퀴)
-    const SPEED_BIAS = 0.2; // 오른쪽 끝 = 1.2배, 왼쪽 끝 = 0.8배 (차이 1.5배)
+    const SPEED_BIAS = 0.12; // 전체 궤도에 같은 속도 변화를 적용해 순서와 간격 유지
     const N = 30; // 궤도 모양: 위쪽에 모인 납작한 둥근 사각형
     const deg = (v) => (v * Math.PI) / 180;
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
     // 시작 자리: 왼쪽 / 위 왼쪽 / 위 오른쪽 / 오른쪽 (화면 좌표계: 시계 방향이 +)
-    const HOME = [deg(188), deg(243), deg(297), deg(352)];
+    const HOME = [deg(153), deg(243), deg(333), deg(423)];
     let orbitFrozen = root.classList.contains('planet-arriving');
     let amp = orbitFrozen ? 0 : 1; // 둥둥 흔들림 세기 (도착 안착 중에는 0)
     let lastT = 0;
@@ -618,8 +618,9 @@
 
     function setupOrbit() {
         // 현재 페이지 행성은 "위 왼쪽" 자리에서 불이 켜진 채 시작합니다.
-        const rest = MENU.map((m) => m.key).filter((k) => k !== current);
-        const order = [rest[0], current, rest[1], rest[2]];
+        const activeIndex = MENU.findIndex((m) => m.key === current);
+        // 시작 위치만 회전시키고 01 → 02 → 03 → 04의 순환 순서는 유지.
+        const order = MENU.map((_, i) => MENU[(activeIndex + i + MENU.length - 1) % MENU.length].key);
         order.forEach((k, i) => {
             theta[k] = HOME[i];
         });
@@ -652,7 +653,7 @@
     // 크기/글자 크기는 리사이즈 때만 다시 읽습니다 (매 프레임 레이아웃 계산 방지).
     const cache = { fs: 16, w: {}, h: {}, lw: {}, lh: {}, lanes: false, tablet: false, left: 0, right: 0 };
     const labelState = {};
-    const compact = window.matchMedia('(max-width: 767px)'); // 모바일에서는 행성이 숨겨져 있으므로 계산 생략
+    const compact = window.matchMedia(current === 'main' ? '(max-width: 1279px)' : '(max-width: 767px)'); // 메인 태블릿/모바일은 햄버거 메뉴
     function measure() {
         cache.fs = parseFloat(getComputedStyle(root).fontSize) || 16;
         const main = document.getElementById('main');
@@ -769,21 +770,12 @@
             };
         });
 
-        // 속도 조절: 앞 행성과 가까워지면 뒤 행성이 속도를 늦춰 서로 만나지 않게 합니다.
+        // 모든 행성에 같은 각속도를 적용: 장시간 실행해도 추월하거나 순서가 뒤바뀌지 않습니다.
         const tt = t / 1000;
-        ring.forEach((key, i) => {
-            const me = geo[key];
-            const ahead = geo[ring[(i + 1) % ring.length]];
-            if (!me || !ahead) return;
-            if (moving && !still) {
-                const gap = Math.hypot(ahead.x - me.x, ahead.y - me.y);
-                const rr = me.r + ahead.r;
-                const hard = rr + 2.2 * fs; // 이 거리 안에서는 멈춤 (흔들림 여유 포함)
-                const soft = rr + 6 * fs; // 이 거리부터 서서히 감속
-                const slow = Math.min(1, Math.max(0, (gap - hard) / (soft - hard)));
-                theta[key] += dt * BASE_OMEGA * (1 + SPEED_BIAS * me.ca) * slow;
-            }
-        });
+        if (moving && !still && ring.length) {
+            const step = dt * BASE_OMEGA * (1 + SPEED_BIAS * Math.cos(theta[ring[0]]));
+            ring.forEach((key) => { theta[key] = (theta[key] + step) % (Math.PI * 2); });
+        }
 
         MENU.forEach((item) => {
             const g = geo[item.key];
@@ -861,7 +853,7 @@
             if (e.key === 'Escape') setOpen(false);
         });
         window.addEventListener('resize', () => {
-            if (window.innerWidth > 767) setOpen(false);
+            if (!compact.matches) setOpen(false);
         });
         window.addEventListener('pageshow', () => setOpen(false));
 

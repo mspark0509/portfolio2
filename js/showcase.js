@@ -1,11 +1,14 @@
 (() => {
- const viewport=document.getElementById('team-slider'), track=document.getElementById('team-track');
- const prev=document.getElementById('team-prev'), next=document.getElementById('team-next'), pos=document.getElementById('team-position');
+ function initCarousel(prefix, mobileOnly = false) {
+ const viewport=document.getElementById(prefix+'-slider'), track=document.getElementById(prefix+'-track');
+ const prev=document.getElementById(prefix+'-prev'), next=document.getElementById(prefix+'-next'), pos=document.getElementById(prefix+'-position');
  if(!viewport||!track||!prev||!next||!pos) return;
  const cards=[...track.children]; if(!cards.length)return;
  let index=0, timer=0, raf=0, moving=false;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const count=()=>matchMedia('(max-width: 767px)').matches?1:2;
+ const mobile=matchMedia('(max-width: 767.98px)');
+ const count=()=>mobile.matches?1:2;
+ const enabled=()=>!mobileOnly||mobile.matches;
  const max=()=>Math.max(0,cards.length-count());
  const offset=i=>cards[i].offsetLeft-cards[0].offsetLeft;
  function update(){
@@ -22,7 +25,7 @@
    clearTimeout(timer);cancelAnimationFrame(raf);raf=0;moving=false;viewport.classList.remove('is-sliding');
  }
  function go(i, smooth=true){
-   cancel();index=Math.max(0,Math.min(i,max()));update();
+   cancel();if(!enabled()){index=0;viewport.scrollLeft=0;update();return;}index=Math.max(0,Math.min(i,max()));update();
    const start=viewport.scrollLeft, end=offset(index);
    if(!smooth||reduced.matches||Math.abs(end-start)<1){viewport.scrollLeft=end;return;}
    moving=true;viewport.classList.add('is-sliding');
@@ -40,8 +43,12 @@
  viewport.addEventListener('scroll',()=>{if(moving)return;clearTimeout(timer);timer=setTimeout(closest,100);},{passive:true});
  viewport.addEventListener('pointerdown',()=>{if(moving){cancel();closest();}},{passive:true});
  viewport.addEventListener('wheel',e=>{if(moving&&Math.abs(e.deltaX)>Math.abs(e.deltaY)){cancel();closest();}},{passive:true});
- viewport.tabIndex=0;
- viewport.addEventListener('keydown',e=>{if(e.target!==viewport)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}});
+ function syncMode(){viewport.tabIndex=enabled()?0:-1;if(mobileOnly){if(enabled())viewport.setAttribute('aria-roledescription','캐러셀');else viewport.removeAttribute('aria-roledescription');}go(index,false);}
+ mobile.addEventListener('change',syncMode);
+ viewport.addEventListener('keydown',e=>{if(e.target!==viewport||!enabled())return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(index+(e.key==='ArrowRight'?1:-1));}});
  new ResizeObserver(()=>go(index,false)).observe(viewport);
- update();
+ syncMode();
+ }
+ initCarousel('team');
+ initCarousel('personal',true);
 })();

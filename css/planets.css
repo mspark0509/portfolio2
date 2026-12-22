@@ -892,3 +892,137 @@ html {
         margin-bottom: 0.2rem;
     }
 }
+
+/* Main tablet uses the compact hamburger menu; subpages retain their fixed navigation. */
+@media (min-width: 768px) and (max-width: 1279.98px) {
+    html:not(.is-subpage) :is(.planet-nav,.section-nav) { display:none !important; }
+    html:not(.is-subpage) .nav-burger {
+        position: fixed;
+        top: 0.75rem;
+        right: 0.75rem;
+        z-index: 70;
+        width: 46px;
+        height: 46px;
+        padding: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        border: 1px solid rgba(139, 128, 189, 0.3);
+        background: rgba(18, 18, 30, 0.72);
+        -webkit-backdrop-filter: blur(8px);
+        backdrop-filter: blur(8px);
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+    }
+    html:not(.is-subpage) .nav-burger-bars {
+        position: relative;
+        width: 20px;
+        height: 14px;
+        display: block;
+    }
+    html:not(.is-subpage) .nav-burger-bars i {
+        position: absolute;
+        left: 0;
+        width: 100%;
+        height: 2px;
+        border-radius: 2px;
+        background: #e7e5ee;
+        transition:
+            transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 0.2s ease,
+            top 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    html:not(.is-subpage) .nav-burger-bars i:nth-child(1) {
+        top: 0;
+    }
+    html:not(.is-subpage) .nav-burger-bars i:nth-child(2) {
+        top: 6px;
+    }
+    html:not(.is-subpage) .nav-burger-bars i:nth-child(3) {
+        top: 12px;
+    }
+    html:not(.is-subpage) .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(1) {
+        top: 6px;
+        transform: rotate(45deg);
+    }
+    html:not(.is-subpage) .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(2) {
+        opacity: 0;
+    }
+    html:not(.is-subpage) .nav-burger[aria-expanded='true'] .nav-burger-bars i:nth-child(3) {
+        top: 6px;
+        transform: rotate(-45deg);
+    }
+
+    html:not(.is-subpage) .nav-sheet {
+        position: fixed;
+        inset: 0;
+        z-index: 65;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        gap: 0.4rem;
+        padding: 5rem 2rem 2rem;
+        background: rgba(4, 4, 12, 0.94);
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+            opacity 0.3s ease,
+            visibility 0s linear 0.3s;
+    }
+    html:not(.is-subpage) .nav-sheet.is-open {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition: opacity 0.3s ease;
+    }
+    html:not(.is-subpage) .nav-sheet a {
+        display: flex;
+        align-items: center;
+        gap: 0.9rem;
+        padding: 0.95rem 0.25rem;
+        font-size: 1.35rem;
+        font-weight: 700;
+        color: #9aa0b8;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(139, 128, 189, 0.14);
+        transform: translateY(10px);
+        opacity: 0;
+        transition:
+            transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+            opacity 0.35s ease,
+            color 0.2s ease;
+    }
+    html:not(.is-subpage) .nav-sheet.is-open a {
+        transform: none;
+        opacity: 1;
+    }
+    html:not(.is-subpage) .nav-sheet.is-open a:nth-child(2) {
+        transition-delay: 0.05s;
+    }
+    html:not(.is-subpage) .nav-sheet.is-open a:nth-child(3) {
+        transition-delay: 0.1s;
+    }
+    html:not(.is-subpage) .nav-sheet.is-open a:nth-child(4) {
+        transition-delay: 0.15s;
+    }
+    html:not(.is-subpage) .nav-sheet a[aria-current='page'] {
+        color: #fff;
+    }
+    html:not(.is-subpage) .nav-sheet-dot {
+        width: 14px;
+        height: 14px;
+        flex: none;
+        background: #565c76;
+        clip-path: polygon(50% 0, 59% 41%, 100% 50%, 59% 59%, 50% 100%, 41% 59%, 0 50%, 41% 41%);
+    }
+    html:not(.is-subpage) .nav-sheet a[aria-current='page'] .nav-sheet-dot {
+        background: linear-gradient(135deg, #fff 0%, #ddd1ff 55%, #a78bfa 100%);
+        filter: drop-shadow(0 0 5px rgba(196, 181, 255, 0.9));
+    }
+    html:not(.is-subpage).nav-open {
+        overflow: hidden;
+    }
+}
